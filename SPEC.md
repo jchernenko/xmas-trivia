@@ -18,12 +18,13 @@ A desk display for an old Samsung tablet that shows nearby aircraft as a live, A
    (callsign; flight level, climb/descent arrow, ground speed). Tags avoid overlapping where practical.
 3. **Live updates.** The web app polls the API every ~5 s and animates blips between updates (dead-reckon from heading and speed so motion looks smooth, not jumpy).
 4. **API proxy with cache.** `GET /api/aircraft` returns aircraft inside the configured radius, normalized to the shared schema. The API calls the upstream feed at most once per cache window (~5 s) no matter how many clients are open, and keeps serving the last good response (flagged stale) if upstream fails.
-5. **Tablet-friendly.** Works as a home-screen/fullscreen web app on the tablet: no scrolling, no UI chrome, screen kept awake (Wake Lock API where supported), handles landscape and portrait. A small corner readout shows aircraft count, range and "last updated" / stale state.
+5. **Adjustable range.** Tapping the range readout cycles the scope range: 10 / 20 / 30 / 60 nm (default 30). Rings rescale to suit (e.g. every 5 nm at 10–20 nm, every 10 nm at 30 nm, every 20 nm at 60 nm). The choice is saved in `localStorage`, so it survives reloads. The API always fetches out to the largest range and the client filters, so changing range is instant and costs no extra upstream calls.
+6. **Tablet-friendly.** Works as a home-screen/fullscreen web app on the tablet: no scrolling, no UI chrome, screen kept awake (Wake Lock API where supported), handles landscape and portrait. A small corner readout shows aircraft count, range and "last updated" / stale state.
 
 ## Out of scope for v1
 - Database, persistence, history beyond the in-memory trail.
 - Auth or user accounts (the display is read-only; the API only exposes public ADS-B data).
-- Settings UI. Location, radius and range are env vars.
+- A full settings screen. Home location and fetch radius are env vars; the only in-app control is the range toggle.
 - Tap-to-select aircraft details, airport/airspace/runway overlays, map tiles, sound.
 - Multiple locations or multiple users.
 
@@ -40,21 +41,19 @@ None.
 
 ## Config (API env vars, Zod-validated at startup)
 - `PORT` (Railway sets it)
-- `HOME_LAT`, `HOME_LON`, `RADIUS_NM`
-- `FEED_URL` and `FEED_API_KEY` (if the chosen source needs one)
+- `HOME_LAT`, `HOME_LON` (kept out of the repo)
+- `FETCH_RADIUS_NM` (default 60, the largest in-app range)
+- `FEED_PROVIDER` (default `adsblol`), `FEED_URL`, `FEED_API_KEY` (only if a provider needs one)
 - `CACHE_TTL_MS` (default 5000)
 
-## Open questions for Jeff
-> These block the API work. Defaults in brackets are what Claude will assume if there's no answer.
-
-- [ ] **Location.** What lat/lon should the scope be centered on? It only needs to be roughly right (a nearby intersection is fine), and it goes in env vars, not the repo. [none, must be provided]
-- [ ] **Radius / range.** How far out should the scope show? A typical desk view near an airport is 20–40 nm; farther shows more traffic but smaller blips. [30 nm, rings every 10 nm]
-- [ ] **Data source.** Which feed to proxy:
-  - *adsb.lol* or *airplanes.live*: free, no key, community ADS-B, simple "aircraft within N nm of a point" endpoints. Rate limits are informal. [default: adsb.lol]
-  - *OpenSky Network*: free with an account, OAuth client credentials, bounding-box queries, coarser update rate and daily credit limits.
-  - *ADS-B Exchange via RapidAPI*: paid, most complete.
-  - *Your own receiver*: an RTL-SDR stick on a Raspberry Pi running readsb/dump1090, exposing `aircraft.json` on the LAN. Best data and no rate limits, but the API would need to reach the Pi (or run on it instead of Railway).
-- [ ] **Tablet model / Android version.** Old Samsung tablets can ship old Chrome/WebView. Knowing the model tells us which browser features (Canvas performance, Wake Lock, modern JS) we can rely on. [assume Chrome 90+ and target an ES2019 build]
+## Decisions
+- **Location:** Maple Ridge, BC. Exact lat/lon goes in `HOME_LAT`/`HOME_LON`, not the repo. Pitt Meadows airport (CYPK) is a few km west, so expect lots of low, slow GA traffic close in; YVR is roughly 25 nm west, so its arrivals and departures show at the 30 nm default.
+- **Range:** default 30 nm, user-adjustable in the app (see feature 5).
+- **Data source:** [adsb.lol](https://api.adsb.lol) to start. It's free, needs no key, has a "within N nm of a point" endpoint, and returns the readsb/tar1090 aircraft format. That's the same format a home RTL-SDR receiver running readsb produces, so the API keeps the feed behind a small provider interface (`fetchAircraft(center, radiusNm)`) and switching to Jeff's own receiver later is a new provider plus an env var change, not a rewrite.
+- **Tablet:** Samsung Galaxy Tab A 10.1 (2019, SM-T510/T515). It shipped on Android 9 and can be updated to Android 11, which still gets current Chrome. It's a low-end chip with 2–3 GB RAM, so:
+  - Update it to Android 11 and current Chrome before testing. Build target ES2020.
+  - Keep drawing cheap: one canvas, redraw at most ~30 fps, no per-frame allocations or canvas `shadowBlur` for the glow (pre-render the glow sprite once instead), and cap trails at ~10 points.
+  - Install it to the home screen (PWA manifest with `display: fullscreen`) so there's no browser UI.
 
 ## Notes
 - **Where the stack defaults don't fit:** the web app is one canvas page with no forms, so React Router, React Hook Form and most shadcn/ui components aren't needed for v1. TanStack Query still handles polling and loading/error/stale states. Tailwind is only for the small overlay readout.
