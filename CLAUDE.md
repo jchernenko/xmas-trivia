@@ -47,10 +47,30 @@ src/
 - Frontend: no data fetching in `useEffect` — use TanStack Query. Handle loading, error, and empty states.
 - Full-stack: shared Zod schemas/types live in `packages/shared`; use Hono's RPC client (`hc`) for typed API calls.
 - Never commit secrets. Never read or print `.env` contents.
+- Before adding a new npm package, say what it is and why. Check that the name is real and widely used (not a lookalike or a name you're unsure exists).
+
+## Security baseline (build these in from the walking skeleton)
+- **Auth is default-deny.** Every API route requires the auth middleware unless it is explicitly listed as public (e.g. `/health`, login, signup). Users can only read or change their own data; check ownership in the service, not just "is logged in".
+- **Health route:** `GET /health` returns `{ success: true, data: { status: "ok" } }` without touching auth. `/deploy` uses it.
+- **Rate limiting** on login, signup, password reset, and any public or AI-backed endpoint.
+- **CORS** allows only the app's own origin(s), read from an env var. Never `*` on an API with auth.
+- **Secure headers** via Hono's `secureHeaders()` middleware.
+- **Logging:** one structured log line per request (method, path, status, duration, request id). Never log request bodies, passwords, tokens, or API keys.
+- **Error tracking:** wire up Sentry (or similar) once the app is deployed somewhere real. DSN goes in env vars.
+- **Errors to users** never include stack traces or internal messages in production.
+
+## AI features (only when the app calls an LLM)
+- Model API keys stay server-side. The frontend never calls the model provider directly.
+- Remind me to set a spend limit and billing alert on the provider account before the first deploy.
+- Every model call has a timeout and a fallback: a friendly error state in the UI, not a crash or endless spinner.
+- Cap user input length and handle token-limit errors explicitly.
+- Treat user text as untrusted inside prompts: keep instructions in the system prompt, never let model output trigger privileged actions (DB writes, emails, payments) without validation.
+- Rate-limit AI endpoints per user.
 
 ## Workflow
 - Plan before coding anything non-trivial. Confirm the plan with me first.
 - Build one feature at a time, end to end (DB → API → UI).
 - After a feature works: run typecheck + tests, then suggest a commit.
 - Use the `code-reviewer` agent before committing larger changes.
-- Skills available: `/new-feature`, `/add-endpoint`, `/deploy`.
+- Keep `README.md` current: what the app does, how to run it locally, env vars needed, how to deploy.
+- Skills available: `/new-feature`, `/add-endpoint`, `/deploy`, `/launch-check` (before real users).
