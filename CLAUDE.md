@@ -1,8 +1,8 @@
 # Project rules
 
-Read `SPEC.md` first. It describes what this project is (and its design direction, once agreed).
+Read `SPEC.md` first. It describes what this project is (and its design direction, once agreed). If it's still the blank template, suggest running `/ioco:spec` before building anything. If its type is **Prototype**, the lighter rules in the plugin's skills apply.
 
-How I build things (stack, structure, security, UI design, AI features) lives in the `ioco` plugin, loaded via `.claude/settings.json`. Its skills: `project-architecture`, `security-baseline`, `ui-design`, `ai-features`, plus `/ioco:new-feature`, `/ioco:add-endpoint`, `/ioco:deploy`, `/ioco:launch-check` and the `code-reviewer` agent. If they aren't available, say so before starting work.
+How I build things (stack, structure, security, UI design, AI features) lives in the `ioco` plugin, loaded via `.claude/settings.json`. Its skills: `project-architecture`, `security-baseline`, `ui-design`, `ai-features`, `testing`, plus `/ioco:spec`, `/ioco:new-feature`, `/ioco:add-endpoint`, `/ioco:deploy`, `/ioco:launch-check` and the `code-reviewer` agent. If they aren't available, say so before starting work.
 
 These are defaults. If the project or my request doesn't fit them, say so instead of forcing it. Project-specific rules go at the bottom of this file.
 
@@ -20,6 +20,7 @@ These are defaults. If the project or my request doesn't fit them, say so instea
 - After a feature works: run typecheck + tests, then suggest a commit.
 - Use the `code-reviewer` agent before committing larger changes.
 - Keep `README.md` current: what the app does, how to run it locally, env vars, how to deploy.
+- When I correct you on something that would apply to other projects too (a convention, a mistake to avoid, a better way), say so and offer to add it to `iocodigital/claude-toolkit`.
 
 ## Project-specific
 <!-- Add rules that apply only to this project. -->

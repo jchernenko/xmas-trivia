@@ -4,10 +4,11 @@ Claude Code starter for new projects. Click **Use this template** on GitHub to s
 
 ## Starting a new project
 1. Create a repo from this template.
-2. Fill in `SPEC.md` (or have Claude interview you and write it).
+2. Run `/ioco:spec` in Claude Code. It interviews you and writes `SPEC.md`, including the project type (mark throwaways as **Prototype** for lighter rules) and design direction.
 3. Start a Claude Code session on the new repo and use plan mode:
    > Read SPEC.md and CLAUDE.md. Propose the project structure, DB schema, and build order. Don't write code yet.
 4. Build a walking skeleton (frontend → API → DB → deployed on Railway), then one feature at a time with `/ioco:new-feature`.
+5. After the first production deploy: set the Railway healthcheck path to `/api/health` and add the app to [site-monitor](https://github.com/iocodigital/site-monitor)'s `sites.json`.
 
 ## What's included
 | File | Purpose |
@@ -17,13 +18,17 @@ Claude Code starter for new projects. Click **Use this template** on GitHub to s
 | `.claude/settings.json` | Loads the `ioco` plugin from [claude-toolkit](https://github.com/iocodigital/claude-toolkit), auto-allows routine commands, asks before `npm install`, blocks reading `.env`, formats files after edits |
 | `.github/workflows/ci.yml` | Typecheck, lint, test, build, and `npm audit` on every push and PR (skips until a `package.json` exists) |
 | `.github/dependabot.yml` | Weekly dependency update PRs |
+| `.prettierrc`, `.prettierignore`, `.editorconfig` | Same formatting in every project (the format-on-edit hook uses Prettier once it's installed) |
+| `.nvmrc` | Node 22, matching CI and Railway |
 
-Skills, the code reviewer, and the architecture, security, design and AI rules live in the **ioco plugin** in [iocodigital/claude-toolkit](https://github.com/iocodigital/claude-toolkit), so improvements reach every project. Claude Code registers it the first time you trust the folder; run `/plugin` to check it loaded.
+Skills, the code reviewer, the secret-check commit hook, and the architecture, security, design, AI and testing rules live in the **ioco plugin** in [iocodigital/claude-toolkit](https://github.com/iocodigital/claude-toolkit), so improvements reach every project. Claude Code registers it the first time you trust the folder; run `/plugin` to check it loaded.
 
 ## One-time GitHub settings for each new repo
 Templates don't copy repo settings, so turn these on in **Settings → Code security**:
 - Secret scanning and **push protection** (blocks commits containing API keys)
 - Dependabot alerts and security updates
+
+And in **Settings → Rules → Rulesets**, add a branch ruleset for `main` that requires the **check** status check (from the CI workflow) to pass and blocks force pushes. (Add it after CI has run once, so the check shows up in the list.)
 
 ## Keeping it current
 - Improving how you build things (a skill, design or security rule)? Change it in **claude-toolkit**. Every project gets it.
