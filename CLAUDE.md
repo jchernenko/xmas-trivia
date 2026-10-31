@@ -67,6 +67,17 @@ src/
 - Treat user text as untrusted inside prompts: keep instructions in the system prompt, never let model output trigger privileged actions (DB writes, emails, payments) without validation.
 - Rate-limit AI endpoints per user.
 
+## Design (avoid the "vibe-coded" look)
+Before building UI for a new project, propose a short design direction (palette, type pairing, radius, tone of voice) based on SPEC.md and confirm it with me. Then follow it everywhere.
+- **Customize shadcn.** Set the project's own colors, radius, and font in the theme tokens on day one. Never ship the default zinc/slate look untouched.
+- **Spacing and type scale:** use Tailwind's scale consistently (pick a small set, e.g. 4/6/8/12/16/24) and no more than 4–5 text sizes. No one-off pixel values.
+- **Contrast:** text meets WCAG AA in both light and dark mode. Dark mode means dark grey backgrounds with properly light text, not grey on grey.
+- **Copy:** write specific, plain copy about what the app actually does for this user. No "Supercharge / Seamless / Unlock / Elevate / Revolutionize". No emojis in headings. Avoid em dashes in UI text.
+- **Effects are opt-in, not default.** Don't add these unless I ask or the design direction calls for one on purpose: purple-to-blue gradients, gradient headline text, glassmorphism, grain over gradients, cursor-following glows, fade-in-on-scroll everywhere, colored-border cards, a pill badge above every hero headline.
+- **Layout:** don't default to a row of 3 icon cards for features. Show the real product (screenshot, demo, example data) instead.
+- **Hover/focus states** change something meaningful (color, background, underline), not just opacity. Visible focus rings for keyboard users.
+- Lucide icons and Inter are fine as tools; just use icons sparingly and pick type deliberately per project rather than by default.
+
 ## Workflow
 - Plan before coding anything non-trivial. Confirm the plan with me first.
 - Build one feature at a time, end to end (DB → API → UI).

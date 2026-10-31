@@ -37,6 +37,7 @@ Check each item by looking at the code, config, or live URL. Don't fix anything 
 - Real 404 and 500 pages; loading, error, and empty states everywhere.
 - Works on a phone and on a throttled "Slow 4G" connection.
 - Basic accessibility: keyboard navigation, labels on form fields, alt text, readable contrast.
+- Doesn't look template-generated: pass over the CLAUDE.md Design section (theme customized, consistent spacing, specific copy, no default AI-landing-page effects). List the 3 most generic-looking spots.
 - Favicon and OG image/meta tags (title, description).
 - Public sites: `sitemap.xml`, `robots.txt`, sensible page titles.
 - Images optimized; static assets cached.
