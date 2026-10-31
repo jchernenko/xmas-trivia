@@ -35,6 +35,8 @@
       "Read(./.env)",
       "Read(./.env.*)",
       "Read(./**/.env)",
+      "Bash(infisical export *)",
+      "Bash(infisical secrets *)",
       "Bash(git push --force *)",
       "Bash(rm -rf *)"
     ]

@@ -8,7 +8,7 @@ These are defaults. If the project or my request doesn't fit them, say so instea
 
 ## Always
 - **Auth is default-deny.** Every API route requires auth unless explicitly listed as public. Users can only read or change their own data.
-- **Secrets:** never commit them, never read or print `.env` contents. Keep `.env.example` up to date.
+- **Secrets:** live in Infisical (one project per app, `dev` and `prod` environments). Never commit them, never read or print `.env` contents or secret values (no `infisical export` / `infisical secrets`). Keep `.env.example` up to date with variable names only. The `dev` script runs through `infisical run --env=dev --`.
 - **Database:** every schema change goes through a Drizzle migration. Never edit the DB by hand.
 - **New packages:** say what it is and why before adding one, and check the name is real and widely used.
 - **AI features:** model API keys stay server-side, every model call has a timeout and fallback, and model output never triggers privileged actions without validation.
