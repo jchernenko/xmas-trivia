@@ -1,4 +1,16 @@
 {
+  "extraKnownMarketplaces": {
+    "iocodigital": {
+      "source": {
+        "source": "github",
+        "repo": "iocodigital/claude-toolkit"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "ioco@iocodigital": true
+  },
   "permissions": {
     "allow": [
       "Bash(npm run *)",
