@@ -23,12 +23,17 @@ Claude Code starter for new projects. Click **Use this template** on GitHub to s
 
 Skills, the code reviewer, the secret-check commit hook, and the architecture, security, design, AI and testing rules live in the **ioco plugin** in [iocodigital/claude-toolkit](https://github.com/iocodigital/claude-toolkit), so improvements reach every project. Claude Code registers it the first time you trust the folder; run `/plugin` to check it loaded.
 
-## One-time GitHub settings for each new repo
-Templates don't copy repo settings, so turn these on in **Settings → Code security**:
-- Secret scanning and **push protection** (blocks commits containing API keys)
-- Dependabot alerts and security updates
+## GitHub settings
+**Already on account-wide** (Settings → Code security on your account, with auto-enable for new repos), so new repos get them automatically:
+- Dependency graph, Dependabot alerts, Dependabot security updates, grouped security updates
+- Push protection for yourself (public repos only)
 
-And in **Settings → Rules → Rulesets**, add a branch ruleset for `main` that requires the **check** status check (from the CI workflow) to pass and blocks force pushes. (Add it after CI has run once, so the check shows up in the list.)
+On free GitHub, private repos get neither secret scanning push protection nor enforced branch rules. For private projects:
+- Claude's commits are covered by the `ioco` plugin's secret-check hook.
+- Commits you make by hand aren't scanned, so keep secrets in `.env`.
+- CI still runs on every push and emails you when it fails; it just can't block merges.
+
+**Optional, for public repos or a paid GitHub Team plan:** in **Settings → Rules → Rulesets**, add a branch ruleset for `main` that requires the **check** status check (from the CI workflow) and blocks force pushes. Add it after CI has run once, so the check shows up in the list. Worth it once you have collaborators or client repos.
 
 ## Keeping it current
 - Improving how you build things (a skill, design or security rule)? Change it in **claude-toolkit**. Every project gets it.
