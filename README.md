@@ -7,21 +7,18 @@ Claude Code starter for new projects. Click **Use this template** on GitHub to s
 2. Fill in `SPEC.md` (or have Claude interview you and write it).
 3. Start a Claude Code session on the new repo and use plan mode:
    > Read SPEC.md and CLAUDE.md. Propose the project structure, DB schema, and build order. Don't write code yet.
-4. Build a walking skeleton (frontend → API → DB → deployed on Railway), then one feature at a time.
+4. Build a walking skeleton (frontend → API → DB → deployed on Railway), then one feature at a time with `/ioco:new-feature`.
 
 ## What's included
 | File | Purpose |
 | --- | --- |
-| `CLAUDE.md` | Stack, structure and rules Claude follows every session |
+| `CLAUDE.md` | Always-on rules and workflow; project-specific rules go at the bottom |
 | `SPEC.md` | What this specific project is |
-| `.claude/skills/new-feature` | `/new-feature <description>` builds a feature DB → API → UI |
-| `.claude/skills/add-endpoint` | `/add-endpoint <description>` adds one API endpoint |
-| `.claude/skills/deploy` | `/deploy` runs pre-flight checks and deploys to Railway (manual only) |
-| `.claude/agents/code-reviewer.md` | Reviews changes before you commit |
-| `.claude/skills/launch-check` | `/launch-check` audits the app before real users (manual only) |
-| `.claude/settings.json` | Auto-allows routine commands, asks before `npm install`, blocks reading `.env`, formats files after edits |
+| `.claude/settings.json` | Loads the `ioco` plugin from [claude-toolkit](https://github.com/iocodigital/claude-toolkit), auto-allows routine commands, asks before `npm install`, blocks reading `.env`, formats files after edits |
 | `.github/workflows/ci.yml` | Typecheck, lint, test, build, and `npm audit` on every push and PR (skips until a `package.json` exists) |
 | `.github/dependabot.yml` | Weekly dependency update PRs |
+
+Skills, the code reviewer, and the architecture, security, design and AI rules live in the **ioco plugin** in [iocodigital/claude-toolkit](https://github.com/iocodigital/claude-toolkit), so improvements reach every project. Claude Code registers it the first time you trust the folder; run `/plugin` to check it loaded.
 
 ## One-time GitHub settings for each new repo
 Templates don't copy repo settings, so turn these on in **Settings → Code security**:
@@ -29,4 +26,5 @@ Templates don't copy repo settings, so turn these on in **Settings → Code secu
 - Dependabot alerts and security updates
 
 ## Keeping it current
-When you improve a rule or skill in a real project, copy it back here so future projects get it.
+- Improving how you build things (a skill, design or security rule)? Change it in **claude-toolkit**. Every project gets it.
+- Improving repo files (CI, settings, `.gitignore`, the always-on rules)? Change it here. Only new projects get it.
