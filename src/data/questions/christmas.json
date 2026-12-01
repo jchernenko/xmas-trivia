@@ -1,0 +1,802 @@
+[
+  {
+    "id": "xmas-001",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In Home Alone (1990), the McCallister family accidentally leaves Kevin behind while flying to which city?",
+    "choices": [
+      "London",
+      "Rome",
+      "Paris",
+      "Miami"
+    ],
+    "answer": 2,
+    "fact": "The whole family overslept after a storm knocked out the power and reset their alarm clocks.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-002",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Who played Kevin McCallister in Home Alone?",
+    "choices": [
+      "Macaulay Culkin",
+      "Elijah Wood",
+      "Jonathan Taylor Thomas",
+      "Devon Sawa"
+    ],
+    "answer": 0,
+    "fact": "Culkin was just 10 when Home Alone came out, and it became the top-grossing live-action comedy for years.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-003",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "What do Harry and Marv call themselves in the first Home Alone?",
+    "choices": [
+      "The Sticky Bandits",
+      "The Wet Bandits",
+      "The Holiday Crooks",
+      "The Flood Brothers"
+    ],
+    "answer": 1,
+    "fact": "The name comes from Marv's habit of flooding every house they rob by leaving the faucets running.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-004",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In Home Alone 2: Lost in New York, Harry and Marv rename themselves what?",
+    "choices": [
+      "The Wet Bandits",
+      "The Slippery Bandits",
+      "The Big Apple Bandits",
+      "The Sticky Bandits"
+    ],
+    "answer": 3,
+    "fact": "Marv's new calling card was gluing his hands to stuff he stole... it didn't go well.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-005",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Kevin ends up in which city in Home Alone 2 after boarding the wrong flight?",
+    "choices": [
+      "New York City",
+      "Chicago",
+      "Los Angeles",
+      "Boston"
+    ],
+    "answer": 0,
+    "fact": "The rest of the family flew to Miami while Kevin followed a man in a similar coat onto the New York plane.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-006",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which famous New York hotel does Kevin check into in Home Alone 2?",
+    "choices": [
+      "The Waldorf Astoria",
+      "The Ritz-Carlton",
+      "The Plaza Hotel",
+      "The Four Seasons"
+    ],
+    "answer": 2,
+    "fact": "Kevin paid with his dad's credit card, which tipped off Tim Curry's suspicious concierge.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-007",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which future U.S. president has a cameo giving Kevin directions in Home Alone 2?",
+    "choices": [
+      "Bill Clinton",
+      "Ronald Reagan",
+      "George W. Bush",
+      "Donald Trump"
+    ],
+    "answer": 3,
+    "fact": "Trump owned the Plaza Hotel at the time of filming.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-008",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "What's the name of the gangster movie Kevin plays to scare off the pizza guy in Home Alone?",
+    "choices": [
+      "Angels with Filthy Souls",
+      "Gangsters of Chicago",
+      "Dirty Rotten Hoods",
+      "Bullets for Christmas"
+    ],
+    "answer": 0,
+    "fact": "The fake film-within-a-film gave us the immortal line \"Keep the change, ya filthy animal.\"",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-009",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "What does Kevin famously slap on his face before screaming in Home Alone?",
+    "choices": [
+      "Aftershave",
+      "Snow",
+      "Shaving cream",
+      "Ice water"
+    ],
+    "answer": 0,
+    "fact": "That hands-on-cheeks scream became the movie's iconic poster image.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-010",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "What is the name of Kevin's mean older brother in Home Alone?",
+    "choices": [
+      "Buzz",
+      "Fuller",
+      "Jeff",
+      "Rod"
+    ],
+    "answer": 0,
+    "fact": "Buzz's pet tarantula, Axl, ends up on Marv's face during the house battle.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-011",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In Home Alone 2, who does Kevin befriend in Central Park?",
+    "choices": [
+      "A street Santa",
+      "The Pigeon Lady",
+      "A hot dog vendor",
+      "A carriage driver"
+    ],
+    "answer": 1,
+    "fact": "Kevin gives her one of a pair of turtle doves as a token of friendship.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-012",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Who wrote the screenplay for Home Alone?",
+    "choices": [
+      "John Hughes",
+      "Chris Columbus",
+      "Steven Spielberg",
+      "Harold Ramis"
+    ],
+    "answer": 0,
+    "fact": "Hughes also wrote Christmas Vacation, and supposedly got the Home Alone idea while writing it.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-013",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which gadget did Kevin use in Home Alone 2, sparking a real toy craze?",
+    "choices": [
+      "Game Boy",
+      "Walkman",
+      "Talkboy",
+      "Speak & Spell"
+    ],
+    "answer": 2,
+    "fact": "Tiger Electronics turned the movie prop into a real cassette recorder, and it was a hot 1992 gift.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-014",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Who stars as Scott Calvin, the dad who becomes Santa, in The Santa Clause (1994)?",
+    "choices": [
+      "Steve Martin",
+      "Robin Williams",
+      "Chevy Chase",
+      "Tim Allen"
+    ],
+    "answer": 3,
+    "fact": "Allen was starring in Home Improvement on TV at the same time.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-015",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In The Santa Clause, how does Scott Calvin become Santa?",
+    "choices": [
+      "He signs a contract",
+      "He puts on Santa's suit",
+      "He makes a wish",
+      "He eats magic cookies"
+    ],
+    "answer": 1,
+    "fact": "Putting on the suit after Santa falls off his roof legally binds him under \"the Santa Clause.\"",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-016",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "What's the name of the head elf in The Santa Clause?",
+    "choices": [
+      "Bernard",
+      "Buddy",
+      "Hermey",
+      "Jingle"
+    ],
+    "answer": 0,
+    "fact": "Bernard was played by David Krumholtz, later of the TV series Numb3rs.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-017",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which action star tries to buy a sold-out toy on Christmas Eve in Jingle All the Way (1996)?",
+    "choices": [
+      "Sylvester Stallone",
+      "Arnold Schwarzenegger",
+      "Bruce Willis",
+      "Jean-Claude Van Damme"
+    ],
+    "answer": 1,
+    "fact": "The plot was inspired by real-life holiday toy frenzies like Cabbage Patch Kids and Power Rangers.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-018",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "What's the must-have action figure in Jingle All the Way?",
+    "choices": [
+      "Max Power",
+      "Captain Turbo",
+      "Robo-Ranger",
+      "Turbo-Man"
+    ],
+    "answer": 3,
+    "fact": "Turbo-Man's sidekick is Booster, and his archenemy is Dementor.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-019",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "What is Turbo-Man's catchphrase in Jingle All the Way?",
+    "choices": [
+      "Turbo, away!",
+      "Time to Turbo!",
+      "Full throttle!",
+      "It's Turbo Time!"
+    ],
+    "answer": 3,
+    "fact": "Arnold ends up wearing the Turbo-Man suit himself during the big parade finale.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-020",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Comedian Sinbad plays Arnold's rival dad in Jingle All the Way. What's his job?",
+    "choices": [
+      "Mall Santa",
+      "Mailman",
+      "Taxi driver",
+      "Toy store clerk"
+    ],
+    "answer": 1,
+    "fact": "Sinbad's Myron famously rants about the stress of working in the post office at Christmas.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-021",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In The Nightmare Before Christmas, Jack Skellington is known as the what?",
+    "choices": [
+      "Skeleton Lord",
+      "Pumpkin King",
+      "Prince of Fright",
+      "Bone Baron"
+    ],
+    "answer": 1,
+    "fact": "Jack rules Halloween Town but gets bored and tries to take over Christmas.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-022",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "What is the name of Jack Skellington's ghost dog?",
+    "choices": [
+      "Spooky",
+      "Bones",
+      "Casper",
+      "Zero"
+    ],
+    "answer": 3,
+    "fact": "Zero's glowing jack-o'-lantern nose lights the way for Jack's sleigh.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-023",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Who directed The Nightmare Before Christmas (1993)?",
+    "choices": [
+      "Tim Burton",
+      "Danny Elfman",
+      "Henry Selick",
+      "Chris Columbus"
+    ],
+    "answer": 2,
+    "fact": "Tim Burton created the story and produced it, but Selick directed the stop-motion film.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-024",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Who provided Jack Skellington's singing voice in The Nightmare Before Christmas?",
+    "choices": [
+      "Tim Burton",
+      "Chris Sarandon",
+      "Danny Elfman",
+      "Paul Reubens"
+    ],
+    "answer": 2,
+    "fact": "Elfman also wrote the songs and score; Chris Sarandon did Jack's speaking voice.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-025",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which trio of trick-or-treaters kidnaps Santa for Oogie Boogie?",
+    "choices": [
+      "Huey, Dewey and Louie",
+      "Snap, Crackle and Pop",
+      "Larry, Moe and Curly",
+      "Lock, Shock and Barrel"
+    ],
+    "answer": 3,
+    "fact": "Paul Reubens, aka Pee-wee Herman, voiced Lock.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-026",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Who plays Ebenezer Scrooge in The Muppet Christmas Carol (1992)?",
+    "choices": [
+      "Patrick Stewart",
+      "Bill Murray",
+      "Albert Finney",
+      "Michael Caine"
+    ],
+    "answer": 3,
+    "fact": "Caine said he played Scrooge completely straight, as if acting with real people.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-027",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which Muppet narrates The Muppet Christmas Carol as Charles Dickens?",
+    "choices": [
+      "Kermit",
+      "Gonzo",
+      "Fozzie",
+      "Rizzo the Rat"
+    ],
+    "answer": 1,
+    "fact": "Rizzo the Rat tags along as Gonzo's sidekick, mostly worried about food.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-028",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In National Lampoon's Christmas Vacation, what is Clark's Christmas bonus?",
+    "choices": [
+      "A fruitcake",
+      "A gift card",
+      "Jelly of the Month Club",
+      "A turkey"
+    ],
+    "answer": 2,
+    "fact": "Cousin Eddie: \"Clark, that's the gift that keeps on giving the whole year.\"",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-029",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In what year was National Lampoon's Christmas Vacation released?",
+    "choices": [
+      "1991",
+      "1987",
+      "1993",
+      "1989"
+    ],
+    "answer": 3,
+    "fact": "Technically an 80s movie, but it's been a 90s family-TV staple ever since.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-030",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which relative shows up uninvited in an RV in Christmas Vacation?",
+    "choices": [
+      "Cousin Eddie",
+      "Uncle Lewis",
+      "Aunt Bethany",
+      "Grandpa Art"
+    ],
+    "answer": 0,
+    "fact": "Eddie also kidnaps Clark's boss, Frank Shirley, as a Christmas present.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-031",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In Jack Frost (1998), Michael Keaton's character comes back to life as what?",
+    "choices": [
+      "A reindeer",
+      "A snowman",
+      "An elf",
+      "A Christmas tree"
+    ],
+    "answer": 1,
+    "fact": "Keaton's character, a musician dad, returns to spend time with his son.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-032",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Who stars in I'll Be Home for Christmas (1998), stranded in the desert in a Santa suit?",
+    "choices": [
+      "Devon Sawa",
+      "Freddie Prinze Jr.",
+      "Jonathan Taylor Thomas",
+      "Ryan Phillippe"
+    ],
+    "answer": 2,
+    "fact": "JTT was a huge teen idol from his role on Home Improvement.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-033",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Who plays Kris Kringle in the 1994 remake of Miracle on 34th Street?",
+    "choices": [
+      "Richard Attenborough",
+      "Edmund Gwenn",
+      "Ed Asner",
+      "Paul Giamatti"
+    ],
+    "answer": 0,
+    "fact": "Mara Wilson, who played Matilda two years later, plays the young skeptic Susan.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-034",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In which year was Mariah Carey's \"All I Want for Christmas Is You\" released?",
+    "choices": [
+      "1991",
+      "1994",
+      "1997",
+      "1999"
+    ],
+    "answer": 1,
+    "fact": "It's on her album Merry Christmas, and it earns millions in royalties every holiday season.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-035",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "When did \"All I Want for Christmas Is You\" first reach No. 1 on the Billboard Hot 100?",
+    "choices": [
+      "1994",
+      "2004",
+      "2014",
+      "2019"
+    ],
+    "answer": 3,
+    "fact": "It took 25 years, mostly thanks to streaming.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-036",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Who co-wrote \"All I Want for Christmas Is You\" with Mariah Carey?",
+    "choices": [
+      "David Foster",
+      "Babyface",
+      "Walter Afanasieff",
+      "Diane Warren"
+    ],
+    "answer": 2,
+    "fact": "Afanasieff co-wrote and produced many of Mariah's 90s hits.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-037",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which group released \"Christmas Eve/Sarajevo 12/24\" in 1996?",
+    "choices": [
+      "Mannheim Steamroller",
+      "Boyz II Men",
+      "The Piano Guys",
+      "Trans-Siberian Orchestra"
+    ],
+    "answer": 3,
+    "fact": "It's the rock version of \"Carol of the Bells\" made famous by countless 90s light shows.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-038",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which toy caused stampedes in stores during the 1996 holiday season?",
+    "choices": [
+      "Furby",
+      "Tickle Me Elmo",
+      "Tamagotchi",
+      "Teddy Ruxpin"
+    ],
+    "answer": 1,
+    "fact": "Some Tickle Me Elmos reportedly resold for hundreds of dollars that year.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-039",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which company made Tickle Me Elmo?",
+    "choices": [
+      "Hasbro",
+      "Mattel",
+      "Tyco",
+      "Fisher-Price"
+    ],
+    "answer": 2,
+    "fact": "Mattel later bought Tyco, so it ended up with the Elmo too.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-040",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which furry, big-eyed toy that seemed to 'learn' English was the hot gift of 1998?",
+    "choices": [
+      "Furby",
+      "Tickle Me Elmo",
+      "Giga Pet",
+      "Poo-Chi"
+    ],
+    "answer": 0,
+    "fact": "Furbies \"spoke\" their own language, Furbish, and switched to more English over time.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-041",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "What company made Beanie Babies, the hottest collectible of the late 90s?",
+    "choices": [
+      "Mattel",
+      "Ty",
+      "Hasbro",
+      "Russ Berrie"
+    ],
+    "answer": 1,
+    "fact": "Ty Warner founded the company, and his name is on every heart-shaped tag.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-042",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "What drink brand's polar bears debuted in a 1993 holiday-season ad called \"Northern Lights\"?",
+    "choices": [
+      "Pepsi",
+      "Coca-Cola",
+      "Sprite",
+      "7 Up"
+    ],
+    "answer": 1,
+    "fact": "The bears were computer-animated and watched the northern lights like a movie, Coke in hand.",
+    "difficulty": "medium",
+    "confidence": "check"
+  },
+  {
+    "id": "xmas-043",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In Seinfeld, what is the Festivus pole made of?",
+    "choices": [
+      "Aluminum",
+      "Wood",
+      "Steel",
+      "Copper"
+    ],
+    "answer": 0,
+    "fact": "Frank Costanza prefers it because of its \"very high strength-to-weight ratio.\"",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-044",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which Seinfeld character invented Festivus?",
+    "choices": [
+      "Frank Costanza",
+      "Kramer",
+      "George Costanza",
+      "Morty Seinfeld"
+    ],
+    "answer": 0,
+    "fact": "\"A Festivus for the rest of us!\"",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-045",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which Festivus tradition involves telling family how they've disappointed you?",
+    "choices": [
+      "Feats of Strength",
+      "Pole Raising",
+      "Airing of Grievances",
+      "Festivus Miracle"
+    ],
+    "answer": 2,
+    "fact": "Frank kicks it off with: \"I got a lot of problems with you people!\"",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-046",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "What is the title of the 1997 Seinfeld episode that introduced Festivus?",
+    "choices": [
+      "The Festivus",
+      "The Strike",
+      "The Pole",
+      "The Grievance"
+    ],
+    "answer": 1,
+    "fact": "In it, Kramer finally goes back to work after a 12-year strike at H&H Bagels.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-047",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "On Friends, Ross dresses as the 'Holiday ___' to teach his son about Hanukkah.",
+    "choices": [
+      "Dreidel",
+      "Moose",
+      "Penguin",
+      "Armadillo"
+    ],
+    "answer": 3,
+    "fact": "Every Santa suit was rented out, and Chandler and Joey (as Superman) crash in their costumes.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-048",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "The Simpsons' first full episode (1989) was a Christmas special. What pet do they get?",
+    "choices": [
+      "Snowball II",
+      "Stampy",
+      "Santa's Little Helper",
+      "Laddie"
+    ],
+    "answer": 2,
+    "fact": "Homer and Bart adopt the greyhound after he loses a race they bet on.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-049",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In that first Simpsons Christmas episode, what job does Homer take?",
+    "choices": [
+      "Toy store clerk",
+      "Snowplow driver",
+      "Mall Santa",
+      "Christmas tree seller"
+    ],
+    "answer": 2,
+    "fact": "Homer secretly took the job because his Christmas bonus got cancelled.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-050",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which Nickelodeon cartoon aired a much-loved Hanukkah special in 1996?",
+    "choices": [
+      "Rugrats",
+      "Hey Arnold!",
+      "Doug",
+      "Rocko's Modern Life"
+    ],
+    "answer": 0,
+    "fact": "In \"A Rugrats Chanukah,\" Tommy and the babies imagine they're in the Hanukkah story.",
+    "difficulty": "easy",
+    "confidence": "high"
+  }
+]

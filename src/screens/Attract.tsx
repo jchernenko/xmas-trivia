@@ -1,0 +1,35 @@
+import { useEffect, useState } from "react";
+import { Board } from "../components/Board";
+import { Win } from "../components/Win";
+import { topScores } from "../game/scores";
+import type { Category, ScoreEntry } from "../types";
+
+const BOARDS: (Category | "all")[] = ["all", "general", "music", "tvmovies", "christmas"];
+
+export function Attract({ scores, onPlay }: { scores: ScoreEntry[]; onPlay: () => void }) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const id = window.setInterval(() => setI((n) => (n + 1) % BOARDS.length), 6000);
+    return () => window.clearInterval(id);
+  }, []);
+  const cat = BOARDS[i];
+
+  return (
+    <div className="screen attract" onClick={onPlay}>
+      <h1 className="logo">
+        <span className="logo-line">TOTALLY 90's</span>
+        <span className="logo-line xmas">XMAS TRIVIA</span>
+      </h1>
+      <Win title="HISCORES.EXE" icon="🏆" tone="green" className="attract-win">
+        <Board entries={topScores(scores, cat)} category={cat} />
+      </Win>
+      <button className="btn btn-huge blink">▶ TOUCH TO PLAY</button>
+      <div className="marquee">
+        <span>
+          ★ Welcome to the information superhighway ★ Pick a category, answer 10 questions, get on
+          the board ★ Faster answers = more points ★ Don't have a cow, man ★
+        </span>
+      </div>
+    </div>
+  );
+}

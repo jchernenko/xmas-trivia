@@ -1,0 +1,54 @@
+import type { Question } from "../types";
+
+export const ROUND_LENGTH = 10;
+export const QUESTION_MS = 15_000;
+export const BASE_POINTS = 100;
+export const MAX_SPEED_BONUS = 100;
+
+type Rng = () => number;
+
+export function shuffle<T>(items: readonly T[], rng: Rng = Math.random): T[] {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/** Shuffle a question's choices so replays look different, keeping the answer index correct. */
+export function shuffleChoices(q: Question, rng: Rng = Math.random): Question {
+  const order = shuffle([0, 1, 2, 3].slice(0, q.choices.length), rng);
+  return { ...q, choices: order.map((i) => q.choices[i]), answer: order.indexOf(q.answer) };
+}
+
+/**
+ * Pick a round. Questions seen recently (by earlier players) are only used once the fresh ones run
+ * out, so back-to-back players at a party mostly get different questions.
+ */
+export function pickRound(
+  pool: readonly Question[],
+  recentIds: readonly string[] = [],
+  n = ROUND_LENGTH,
+  rng: Rng = Math.random,
+): Question[] {
+  const recent = new Set(recentIds);
+  const fresh = shuffle(
+    pool.filter((q) => !recent.has(q.id)),
+    rng,
+  );
+  // Oldest-seen first among the recent ones, so the most recent are the last resort.
+  const stale = recentIds
+    .map((id) => pool.find((q) => q.id === id))
+    .filter((q): q is Question => !!q);
+  return [...fresh, ...stale].slice(0, n).map((q) => shuffleChoices(q, rng));
+}
+
+/** 100 points for a correct answer plus up to 100 for speed. Wrong or timed out: 0. */
+export function scoreAnswer(correct: boolean, msLeft: number, totalMs = QUESTION_MS): number {
+  if (!correct) return 0;
+  const frac = Math.min(1, Math.max(0, msLeft / totalMs));
+  return BASE_POINTS + Math.round(MAX_SPEED_BONUS * frac);
+}
+
+export const MAX_ROUND_SCORE = ROUND_LENGTH * (BASE_POINTS + MAX_SPEED_BONUS);

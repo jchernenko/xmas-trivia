@@ -1,0 +1,116 @@
+// Build-time audio generation with ElevenLabs. Never runs on the kiosk.
+//   infisical run --env=dev -- node scripts/gen-audio.mjs voices     list voices on the account
+//   ... audition [outDir]   one sample line per voice in audio-config.json "auditionVoices"
+//   ... host                host lines  -> src/assets/audio/host/<kind>-<n>.mp3
+//   ... questions           voice Qs    -> src/assets/audio/voice/<id>.mp3
+// Existing files are skipped, so re-running only pays for what's new. Delete a file to redo it.
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const root = new URL("..", import.meta.url).pathname;
+const config = JSON.parse(readFileSync(join(root, "scripts/audio-config.json"), "utf8"));
+const API = "https://api.elevenlabs.io/v1";
+const KEY = process.env.ELEVENLABS_API_KEY;
+const TIMEOUT_MS = 30_000;
+
+if (!KEY) {
+  console.error("ELEVENLABS_API_KEY is not set (run via: infisical run --env=dev -- ...)");
+  process.exit(1);
+}
+
+async function api(path, init = {}) {
+  const res = await fetch(API + path, {
+    ...init,
+    headers: { "xi-api-key": KEY, "content-type": "application/json", ...init.headers },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (!res.ok) throw new Error(`${res.status} ${await res.text().catch(() => "")}`.slice(0, 300));
+  return res;
+}
+
+// Voice settings per comic style: lower stability = more expressive.
+const STYLE_SETTINGS = {
+  host: { stability: 0.35, similarity_boost: 0.8, style: 0.6 },
+  deadpan: { stability: 0.9, similarity_boost: 0.8, style: 0 },
+  butler: { stability: 0.75, similarity_boost: 0.8, style: 0.2 },
+  dramatic: { stability: 0.25, similarity_boost: 0.8, style: 0.9 },
+  trailer: { stability: 0.4, similarity_boost: 0.8, style: 0.8 },
+};
+
+async function tts(voiceId, text, outFile, settings = STYLE_SETTINGS.host) {
+  if (existsSync(outFile)) return console.log(`  skip  ${outFile.replace(root, "")}`);
+  try {
+    const res = await api(`/text-to-speech/${voiceId}?output_format=mp3_44100_128`, {
+      method: "POST",
+      body: JSON.stringify({ text, model_id: config.model, voice_settings: settings }),
+    });
+    writeFileSync(outFile, Buffer.from(await res.arrayBuffer()));
+    console.log(`  ok    ${outFile.replace(root, "")}`);
+  } catch (e) {
+    // Fallback: no file. The game copes (host stays quiet, voice questions show text).
+    console.error(`  FAIL  ${outFile.replace(root, "")}: ${e.message}`);
+  }
+}
+
+const need = (v, name) => {
+  if (!v) {
+    console.error(`Set "${name}" in scripts/audio-config.json first.`);
+    process.exit(1);
+  }
+  return v;
+};
+
+const [cmd, arg] = process.argv.slice(2);
+
+if (cmd === "voices") {
+  const { voices } = await (await api("/voices")).json();
+  for (const v of voices) {
+    const l = v.labels ?? {};
+    console.log(
+      `${v.voice_id}  ${v.name.padEnd(28)} ${[l.gender, l.age, l.accent, l.description ?? l.descriptive, l.use_case].filter(Boolean).join(", ")}`,
+    );
+  }
+} else if (cmd === "audition") {
+  const out = arg ?? join(root, "audition");
+  mkdirSync(out, { recursive: true });
+  const line =
+    "Booyah! All that and a bag of chips. Ten questions, fifteen seconds each. Let's get jiggy with it.";
+  for (const v of config.auditionVoices) {
+    await tts(
+      v.id,
+      line,
+      join(out, `${v.name.replace(/\W+/g, "-")}.mp3`),
+      STYLE_SETTINGS[v.style ?? "host"],
+    );
+  }
+} else if (cmd === "host") {
+  const voice = need(config.hostVoice, "hostVoice");
+  const lines = JSON.parse(readFileSync(join(root, "scripts/host-lines.json"), "utf8"));
+  const dir = join(root, "src/assets/audio/host");
+  mkdirSync(dir, { recursive: true });
+  for (const [kind, texts] of Object.entries(lines)) {
+    for (const [i, text] of texts.entries())
+      await tts(voice, text, join(dir, `${kind}-${i + 1}.mp3`));
+  }
+} else if (cmd === "questions") {
+  const qdir = join(root, "src/data/questions");
+  const dir = join(root, "src/assets/audio/voice");
+  mkdirSync(dir, { recursive: true });
+  for (const f of readdirSync(qdir).filter((x) => x.endsWith(".json"))) {
+    for (const q of JSON.parse(readFileSync(join(qdir, f), "utf8"))) {
+      if (q.type !== "voice") continue;
+      const voice = need(
+        config.styleVoices[q.voiceStyle] || config.hostVoice,
+        `styleVoices.${q.voiceStyle}`,
+      );
+      await tts(
+        voice,
+        q.script,
+        join(dir, `${q.id}.mp3`),
+        STYLE_SETTINGS[q.voiceStyle] ?? STYLE_SETTINGS.host,
+      );
+    }
+  }
+} else {
+  console.log("Usage: node scripts/gen-audio.mjs voices | audition [dir] | host | questions");
+}

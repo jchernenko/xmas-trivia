@@ -1,0 +1,11 @@
+{
+  "model": "eleven_multilingual_v2",
+  "hostVoice": "",
+  "styleVoices": {
+    "deadpan": "",
+    "dramatic": "",
+    "butler": "",
+    "trailer": ""
+  },
+  "auditionVoices": []
+}
