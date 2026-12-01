@@ -1,58 +1,49 @@
-# Starter template
+# Totally 90's Xmas Trivia
 
-Claude Code starter for new projects. Click **Use this template** on GitHub to start a new repo.
+A touchscreen trivia station for a 90's-Christmas house party. Guests walk up to the scoreboard, pick a category (General 90's, Music, TV & Movies, 90's Christmas), play a 10-question timed round, and put their initials on the board. Win95-meets-Christmas look. Runs fully offline: questions and voice audio are bundled at build time.
 
-## Starting a new project
-1. Create a repo from this template.
-2. Run `/ioco:spec` in Claude Code. It interviews you and writes `SPEC.md`, including the project type (mark throwaways as **Prototype** for lighter rules) and design direction.
-3. Start a Claude Code session on the new repo and use plan mode:
-   > Read SPEC.md and CLAUDE.md. Propose the project structure, DB schema, and build order. Don't write code yet.
-4. Set up secrets in Infisical (see **Secrets** below).
-5. Build a walking skeleton (frontend → API → DB → deployed on Railway), then one feature at a time with `/ioco:new-feature`.
-6. After the first production deploy: set the Railway healthcheck path to `/api/health` and add the app to [site-monitor](https://github.com/iocodigital/site-monitor)'s `sites.json`.
+See `SPEC.md` for the full scope.
 
-## What's included
-| File | Purpose |
-| --- | --- |
-| `CLAUDE.md` | Always-on rules and workflow; project-specific rules go at the bottom |
-| `SPEC.md` | What this specific project is |
-| `.claude/settings.json` | Loads the `ioco` plugin from [claude-toolkit](https://github.com/iocodigital/claude-toolkit), auto-allows routine commands, asks before `npm install`, blocks reading `.env` and printing Infisical secrets, formats files after edits |
-| `.github/workflows/ci.yml` | Typecheck, lint, test, build, and `npm audit` on every push and PR (skips until a `package.json` exists) |
-| `.github/dependabot.yml` | Weekly dependency update PRs |
-| `.prettierrc`, `.prettierignore`, `.editorconfig` | Same formatting in every project (the format-on-edit hook uses Prettier once it's installed) |
-| `.nvmrc` | Node 22, matching CI and Railway |
+## Run locally
 
-Skills, the code reviewer, the secret-check commit hook, and the architecture, security, design, AI and testing rules live in the **ioco plugin** in [iocodigital/claude-toolkit](https://github.com/iocodigital/claude-toolkit), so improvements reach every project. Claude Code registers it the first time you trust the folder; run `/plugin` to check it loaded.
+```bash
+npm ci
+npm run dev        # http://localhost:5173
+```
 
-## Secrets (Infisical)
-All API keys and env vars live in [Infisical](https://app.infisical.com), not in `.env` files or host dashboards.
+Other scripts:
 
-1. In Infisical, create a project named after the repo. Add secrets to `dev` and `prod`.
-2. In the repo, run `infisical login` (once per machine), then `infisical init` and pick the project. Commit the generated `.infisical.json`: it holds only the project ID, no secrets.
-3. Wrap the dev script so local runs get `dev` secrets:
-   ```json
-   "dev": "infisical run --env=dev -- <your dev command>"
-   ```
-4. In the Infisical project, go to **Integrations → Secret Syncs** and add a **Railway** sync (or Vercel) from `prod` to the service. Change a value in Infisical and check it appears on the host.
-5. List every variable name (no values) in `.env.example` so the app's needs are documented.
+| Script                           | What it does                                                                    |
+| -------------------------------- | ------------------------------------------------------------------------------- |
+| `npm run build` / `npm start`    | Production build, then serve it on http://localhost:4173                        |
+| `npm run typecheck` / `npm test` | TypeScript check / unit tests (scoring, scoreboard)                             |
+| `npm run check:questions`        | Validate every question bank in `src/data/questions`                            |
+| `npm run audio:voices`           | List ElevenLabs voices on the account                                           |
+| `npm run audio:audition`         | Generate one sample line per voice in `scripts/audio-config.json` → `audition/` |
+| `npm run audio:host`             | Generate host voice lines → `src/assets/audio/host/`                            |
+| `npm run audio:questions`        | Generate the Music "voice" question readings → `src/assets/audio/voice/`        |
 
-Tips:
-- No GitHub sync needed unless a GitHub Actions workflow needs secrets. If you add one, install the Infisical GitHub App on **only select repositories**.
-- Rotate any key that was ever committed or pasted somewhere, and store only the new one.
-- Claude is blocked from `infisical export` and `infisical secrets` so it can't print values.
+Audio scripts skip files that already exist, so re-running only pays for new lines. Delete a file to regenerate it.
 
-## GitHub settings
-**Already on account-wide** (Settings → Code security on your account, with auto-enable for new repos), so new repos get them automatically:
-- Dependency graph, Dependabot alerts, Dependabot security updates, grouped security updates
-- Push protection for yourself (public repos only)
+## Content
 
-On free GitHub, private repos get neither secret scanning push protection nor enforced branch rules. For private projects:
-- Claude's commits are covered by the `ioco` plugin's secret-check hook.
-- Commits you make by hand aren't scanned, so keep secrets in `.env`.
-- CI still runs on every push and emails you when it fails; it just can't block merges.
+- **Questions:** `src/data/questions/<category>.json`. Types: `mc` (multiple choice), `voice` (AI voice reads `script`; shown as text if no recording), `clip` (song intro from `src/assets/audio/clips/<audio>`; skipped until the file exists).
+- **Host lines:** `scripts/host-lines.json`.
+- **Voices:** set `hostVoice` and `styleVoices` in `scripts/audio-config.json`.
 
-**Optional, for public repos or a paid GitHub Team plan:** in **Settings → Rules → Rulesets**, add a branch ruleset for `main` that requires the **check** status check (from the CI workflow) and blocks force pushes. Add it after CI has run once, so the check shows up in the list. Worth it once you have collaborators or client repos.
+## Env vars
 
-## Keeping it current
-- Improving how you build things (a skill, design or security rule)? Change it in **claude-toolkit**. Every project gets it.
-- Improving repo files (CI, settings, `.gitignore`, the always-on rules)? Change it here. Only new projects get it.
+| Name                 | Used by                  | Notes                                              |
+| -------------------- | ------------------------ | -------------------------------------------------- |
+| `VITE_ADMIN_PIN`     | kiosk app, at build time | Admin panel PIN. Defaults to `1225`. Not a secret. |
+| `ELEVENLABS_API_KEY` | `audio:*` scripts only   | In Infisical (`dev`). Never bundled into the app.  |
+
+## At the party (Windows 10 kiosk)
+
+1. Install Node 22 on the PC, copy the repo over, run `npm ci && npm run build`.
+2. Start the server: `npm start`.
+3. Open Edge full screen: `msedge --kiosk http://localhost:4173 --edge-kiosk-type=fullscreen`.
+
+**Admin panel:** hold the taskbar clock for 3 seconds, then enter the PIN. From there you can mute, export or reset scores, and disable a bad question.
+
+Scores live in the kiosk browser's local storage. Export them before clearing browser data.
