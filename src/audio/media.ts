@@ -27,6 +27,19 @@ const byPath = new Map(
 );
 
 export type Speaker = "santa" | "elf";
+
+/**
+ * Playback speed per speaker. Santa's voice is slow, so he's played faster; the browser keeps
+ * his pitch, so he still sounds like Santa. Change the number here to taste (1 = as recorded).
+ */
+export const SPEAKER_RATE: Record<Speaker, number> = { santa: 1.2, elf: 1 };
+
+/** Remembers who speaks each recording, so playUrl() can use the right speed. */
+const rateFor = new Map<string, number>();
+function withSpeaker<T extends { speaker: Speaker; url?: string }>(line: T): T {
+  if (line.url) rateFor.set(line.url, SPEAKER_RATE[line.speaker]);
+  return line;
+}
 export type SantaKind = keyof typeof lines.santa;
 export type ElfKind = keyof typeof lines.elf;
 
@@ -45,11 +58,11 @@ export function pickLine(speaker: Speaker, kind: string): Line {
   const texts = special?.length ? special : (lines[speaker] as Record<string, string[]>)[kind];
   const prefix = special?.length ? (kids ? "kids-" : "naughty-") : "";
   const i = Math.floor(Math.random() * texts.length);
-  return {
+  return withSpeaker({
     speaker,
     text: texts[i],
     url: byPath.get(`host/${prefix}${speaker}-${kind}-${i + 1}.mp3`),
-  };
+  });
 }
 
 /** Adults-only host lines (Naughty mode on the category screen). */
@@ -71,18 +84,22 @@ export function quipFor(questionId: string): Line | undefined {
   ];
   if (!q || kids) return undefined;
   const mode = naughty ? "naughty" : "nice";
-  return {
+  return withSpeaker({
     speaker: q.speaker,
     text: q[mode],
     url: byPath.get(`host/quip-${questionId}-${mode}.mp3`),
-  };
+  });
 }
 
 /** A line from the awards ceremony script (src/data/ceremony.json). */
 export function ceremonyLine(mode: "nice" | "naughty", key: string): Line | undefined {
   const text = (ceremony[mode] as Record<string, string>)[key];
   if (!text) return undefined;
-  return { speaker: "santa", text, url: byPath.get(`host/ceremony-${mode}-${key}.mp3`) };
+  return withSpeaker({
+    speaker: "santa" as Speaker,
+    text,
+    url: byPath.get(`host/ceremony-${mode}-${key}.mp3`),
+  });
 }
 
 export const promptUrl = (questionId: string) => byPath.get(`prompt/${questionId}.mp3`);
@@ -132,6 +149,8 @@ export function playUrl(url: string | undefined, done?: () => void, silentMs = 0
     return;
   }
   const el = new Audio(url);
+  el.playbackRate = rateFor.get(url) ?? 1;
+  el.preservesPitch = true;
   current = el;
   el.onended = finish;
   el.onerror = finish;

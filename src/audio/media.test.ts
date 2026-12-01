@@ -51,3 +51,11 @@ describe("heckles", () => {
     for (let i = 0; i < 30; i++) expect(clean.elf.heckle).toContain(pickLine("elf", "heckle").text);
   });
 });
+
+describe("speaker speed", () => {
+  it("Santa plays faster than recorded, the elf at normal speed", async () => {
+    const { SPEAKER_RATE } = await import("./media");
+    expect(SPEAKER_RATE.santa).toBeGreaterThan(1);
+    expect(SPEAKER_RATE.elf).toBe(1);
+  });
+});

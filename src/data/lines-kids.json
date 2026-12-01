@@ -47,10 +47,7 @@
       "So close! You'll get the next one!",
       "Not quite! Good guess, though!"
     ],
-    "timeout": [
-      "Time's up! That was a tricky one!",
-      "Oh no, out of time! Let's try the next one!"
-    ],
+    "timeout": ["Time's up! That was a tricky one!", "Oh no, out of time! Let's try the next one!"],
     "lifeline": [
       "Here's a hint! I took away two wrong answers!",
       "Elf magic! Two wrong answers are gone. You can do it!"
