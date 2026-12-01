@@ -175,7 +175,7 @@ export function Round({ category, questions, onDone }: RoundProps) {
   return (
     <div className="screen center">
       <Win
-        title={`Question ${index + 1} of ${questions.length} — ${categoryLabel(category)}`}
+        title={`Question ${index + 1} of ${questions.length} — ${categoryLabel(category)}${category === "mixtape" ? ` · ${categoryLabel(q.category)}` : ""}`}
         icon="❓"
         tone="red"
         className="round-win"

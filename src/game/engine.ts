@@ -1,6 +1,10 @@
 import type { Question } from "../types";
 
-export const ROUND_LENGTH = 10;
+export const ROUND_LENGTH = 15;
+/** Santa's halfway check-in comes after this (0-based) question: after question 8 of 15. */
+export const MIDWAY_INDEX = Math.ceil(ROUND_LENGTH / 2) - 1;
+/** Share of questions right for Santa's nice-list verdict (9 of 15). */
+export const NICE_SHARE = 0.6;
 export const QUESTION_MS = 15_000;
 export const BASE_POINTS = 100;
 export const MAX_SPEED_BONUS = 100;

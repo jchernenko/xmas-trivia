@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Win } from "../components/Win";
 import { sfx } from "../audio/sfx";
 import { makeMathCheck } from "../game/ageCheck";
+import { QUESTION_MS, ROUND_LENGTH } from "../game/engine";
 import { CATEGORIES, type Category } from "../types";
 
 interface PickProps {
@@ -34,7 +35,7 @@ export function Pick({ onPick, onBack, available, naughty, onNaughtyChange }: Pi
         icon="📂"
         tone="navy"
         className="pick-win"
-        status="10 questions · 15 seconds each · faster = more points"
+        status={`${ROUND_LENGTH} questions · ${QUESTION_MS / 1000} seconds each · faster = more points`}
       >
         <div className="mode-switch" role="radiogroup" aria-label="Host mode">
           <button
@@ -60,7 +61,7 @@ export function Pick({ onPick, onBack, available, naughty, onNaughtyChange }: Pi
             return (
               <button
                 key={c.id}
-                className="btn pick-tile"
+                className={c.id === "mixtape" ? "btn pick-tile wide" : "btn pick-tile"}
                 disabled={n === 0}
                 onClick={() => {
                   sfx.click();

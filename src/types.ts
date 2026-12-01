@@ -1,4 +1,7 @@
-export type Category = "general" | "music" | "tvmovies" | "christmas";
+/** The four question banks. */
+export type QuestionCategory = "general" | "music" | "tvmovies" | "christmas";
+/** What a player can pick: a bank, or the Mixtape that draws from all of them. */
+export type Category = QuestionCategory | "mixtape";
 
 export const CATEGORIES: { id: Category; label: string; icon: string; blurb: string }[] = [
   { id: "general", label: "General 90's", icon: "📼", blurb: "Pogs, dial-up & Dunkaroos" },
@@ -10,16 +13,22 @@ export const CATEGORIES: { id: Category; label: string; icon: string; blurb: str
     icon: "🎄",
     blurb: "Keep the change, ya filthy animal",
   },
+  {
+    id: "mixtape",
+    label: "Mixtape",
+    icon: "📻",
+    blurb: "A little bit of everything, all mixed up",
+  },
 ];
 
-export const categoryLabel = (c: Category | "all") =>
+export const categoryLabel = (c: Category | "all"): string =>
   c === "all" ? "Overall" : (CATEGORIES.find((x) => x.id === c)?.label ?? c);
 
 export type QuestionType = "mc" | "clip" | "voice";
 
 export interface Question {
   id: string;
-  category: Category;
+  category: QuestionCategory;
   type: QuestionType;
   prompt: string;
   choices: string[];

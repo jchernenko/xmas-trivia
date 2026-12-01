@@ -4,12 +4,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Tamagotchi, the pocket virtual pet, was first released in which country?",
-    "choices": [
-      "United States",
-      "South Korea",
-      "Japan",
-      "Germany"
-    ],
+    "choices": ["United States", "South Korea", "Japan", "Germany"],
     "answer": 2,
     "fact": "Bandai launched Tamagotchi in Japan in 1996; it reached the US the following year.",
     "difficulty": "easy",
@@ -20,12 +15,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "What did AOL's famous voice greeting announce when you logged on with new messages?",
-    "choices": [
-      "You've got mail!",
-      "Welcome back!",
-      "Mail's here!",
-      "New message!"
-    ],
+    "choices": ["You've got mail!", "Welcome back!", "Mail's here!", "New message!"],
     "answer": 0,
     "fact": "The voice belonged to Elwood Edwards, who recorded it for a small fee and became an internet legend.",
     "difficulty": "easy",
@@ -36,12 +26,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Which Rolling Stones song soundtracked the Windows 95 launch ads?",
-    "choices": [
-      "Satisfaction",
-      "Start Me Up",
-      "Paint It Black",
-      "Brown Sugar"
-    ],
+    "choices": ["Satisfaction", "Start Me Up", "Paint It Black", "Brown Sugar"],
     "answer": 1,
     "fact": "A perfect fit: Windows 95 introduced the Start button.",
     "difficulty": "medium",
@@ -52,12 +37,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Which company made Beanie Babies?",
-    "choices": [
-      "Mattel",
-      "Hasbro",
-      "Tyco",
-      "Ty"
-    ],
+    "choices": ["Mattel", "Hasbro", "Tyco", "Ty"],
     "answer": 3,
     "fact": "Collectors obsessed over the heart-shaped 'Ty' tag, often protecting it with plastic tag covers.",
     "difficulty": "easy",
@@ -68,12 +48,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "What animal was the mascot of Dunkaroos, the cookies you dunked in frosting?",
-    "choices": [
-      "Kangaroo",
-      "Koala",
-      "Platypus",
-      "Wallaby"
-    ],
+    "choices": ["Kangaroo", "Koala", "Platypus", "Wallaby"],
     "answer": 0,
     "fact": "The name says it all: dunk + kangaroo = Dunkaroos.",
     "difficulty": "easy",
@@ -84,12 +59,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Pogs got their name from a juice blend of passion fruit, orange and what?",
-    "choices": [
-      "Grape",
-      "Pineapple",
-      "Guava",
-      "Grapefruit"
-    ],
+    "choices": ["Grape", "Pineapple", "Guava", "Grapefruit"],
     "answer": 2,
     "fact": "The milk-cap game took off in Hawaii, where POG juice caps were the original game pieces.",
     "difficulty": "medium",
@@ -100,12 +70,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "What made Crystal Pepsi different from regular Pepsi?",
-    "choices": [
-      "It had no sugar",
-      "It was cherry-flavored",
-      "It had no fizz",
-      "It was clear"
-    ],
+    "choices": ["It had no sugar", "It was cherry-flavored", "It had no fizz", "It was clear"],
     "answer": 3,
     "fact": "Crystal Pepsi launched in 1992 and was gone within about two years, despite its cult following.",
     "difficulty": "easy",
@@ -116,12 +81,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Complete the 90's brush-off: \"Talk to the ___\"",
-    "choices": [
-      "Hand",
-      "Wall",
-      "Phone",
-      "Mirror"
-    ],
+    "choices": ["Hand", "Wall", "Phone", "Mirror"],
     "answer": 0,
     "fact": "The full version: 'Talk to the hand, 'cause the face ain't listening.'",
     "difficulty": "easy",
@@ -132,12 +92,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Furby speaks its own language. What is it called?",
-    "choices": [
-      "Furbish",
-      "Furbese",
-      "Furblish",
-      "Furbonic"
-    ],
+    "choices": ["Furbish", "Furbese", "Furblish", "Furbonic"],
     "answer": 0,
     "fact": "Furbys start out speaking Furbish and gradually 'learn' English phrases.",
     "difficulty": "medium",
@@ -148,12 +103,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Which 1995 movie made \"As if!\" a catchphrase?",
-    "choices": [
-      "Clueless",
-      "Mean Girls",
-      "She's All That",
-      "Never Been Kissed"
-    ],
+    "choices": ["Clueless", "Mean Girls", "She's All That", "Never Been Kissed"],
     "answer": 0,
     "fact": "Alicia Silverstone's Cher Horowitz delivered the line, along with plenty of plaid.",
     "difficulty": "easy",
@@ -164,12 +114,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "The screeching, beeping sound of getting online came from what device?",
-    "choices": [
-      "Router",
-      "Modem",
-      "Pager",
-      "Fax tray"
-    ],
+    "choices": ["Router", "Modem", "Pager", "Fax tray"],
     "answer": 1,
     "fact": "Those squeals were two modems negotiating a connection over your phone line.",
     "difficulty": "easy",
@@ -180,12 +125,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "How many NBA championships did Michael Jordan's Chicago Bulls win in the 90's?",
-    "choices": [
-      "6",
-      "4",
-      "5",
-      "3"
-    ],
+    "choices": ["6", "4", "5", "3"],
     "answer": 0,
     "fact": "Two three-peats: 1991 to 1993, then 1996 to 1998.",
     "difficulty": "easy",
@@ -196,12 +136,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Which Sesame Street toy sparked a holiday shopping frenzy in 1996?",
-    "choices": [
-      "Talking Big Bird",
-      "Cookie Monster Plush",
-      "Tickle Me Elmo",
-      "Oscar in a Can"
-    ],
+    "choices": ["Talking Big Bird", "Cookie Monster Plush", "Tickle Me Elmo", "Oscar in a Can"],
     "answer": 2,
     "fact": "Shoppers fought over the giggling Elmo, and resale prices soared far above retail.",
     "difficulty": "easy",
@@ -212,12 +147,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Super Mario 64 launched alongside which console?",
-    "choices": [
-      "Super Nintendo",
-      "GameCube",
-      "Sega Saturn",
-      "Nintendo 64"
-    ],
+    "choices": ["Super Nintendo", "GameCube", "Sega Saturn", "Nintendo 64"],
     "answer": 3,
     "fact": "It was one of the first hit 3D platformers and helped define 3D game cameras.",
     "difficulty": "easy",
@@ -228,12 +158,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Wide-leg jeans with leg openings big enough to hide your shoes were the trademark of which brand?",
-    "choices": [
-      "Gap",
-      "JNCO",
-      "Guess",
-      "Levi's"
-    ],
+    "choices": ["Gap", "JNCO", "Guess", "Levi's"],
     "answer": 1,
     "fact": "Some JNCO styles had leg openings over 30 inches wide.",
     "difficulty": "medium",
@@ -244,12 +169,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Flannel shirts, ripped jeans and combat boots were the look of which 90's music scene?",
-    "choices": [
-      "Grunge",
-      "Disco",
-      "Ska",
-      "New wave"
-    ],
+    "choices": ["Grunge", "Disco", "Ska", "New wave"],
     "answer": 0,
     "fact": "Grunge grew out of the Seattle scene with bands like Nirvana and Pearl Jam.",
     "difficulty": "easy",
@@ -260,12 +180,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Hypercolor T-shirts changed color in response to what?",
-    "choices": [
-      "Sunlight",
-      "Heat",
-      "Water",
-      "Sound"
-    ],
+    "choices": ["Sunlight", "Heat", "Water", "Sound"],
     "answer": 1,
     "fact": "Heat-sensitive dye meant every hug or sweaty armpit left a colorful mark.",
     "difficulty": "medium",
@@ -276,12 +191,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "What do you call the fabric-covered elastic hair tie that was everywhere in the 90's?",
-    "choices": [
-      "Snood",
-      "Bobby band",
-      "Twister",
-      "Scrunchie"
-    ],
+    "choices": ["Snood", "Bobby band", "Twister", "Scrunchie"],
     "answer": 3,
     "fact": "The scrunchie was patented in 1987 by Rommy Revson, who named it the \"Scunci\" after her pet poodle.",
     "difficulty": "easy",
@@ -292,12 +202,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Bill Clinton famously played which instrument on The Arsenio Hall Show in 1992?",
-    "choices": [
-      "Trumpet",
-      "Guitar",
-      "Harmonica",
-      "Saxophone"
-    ],
+    "choices": ["Trumpet", "Guitar", "Harmonica", "Saxophone"],
     "answer": 3,
     "fact": "Wearing sunglasses, he played 'Heartbreak Hotel' during his first presidential campaign.",
     "difficulty": "easy",
@@ -308,12 +213,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Who scored the winning penalty kick in the 1999 Women's World Cup final?",
-    "choices": [
-      "Mia Hamm",
-      "Brandi Chastain",
-      "Julie Foudy",
-      "Kristine Lilly"
-    ],
+    "choices": ["Mia Hamm", "Brandi Chastain", "Julie Foudy", "Kristine Lilly"],
     "answer": 1,
     "fact": "Over 90,000 fans watched the USA beat China at the Rose Bowl in Pasadena.",
     "difficulty": "medium",
@@ -324,12 +224,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Dolly, the first mammal cloned from an adult cell, was what animal?",
-    "choices": [
-      "Cow",
-      "Sheep",
-      "Goat",
-      "Pig"
-    ],
+    "choices": ["Cow", "Sheep", "Goat", "Pig"],
     "answer": 1,
     "fact": "Dolly was born in Scotland in 1996 and was named after Dolly Parton.",
     "difficulty": "easy",
@@ -340,12 +235,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "In 1998, Mark McGwire raced which slugger to break the single-season home run record?",
-    "choices": [
-      "Ken Griffey Jr.",
-      "Barry Bonds",
-      "Frank Thomas",
-      "Sammy Sosa"
-    ],
+    "choices": ["Ken Griffey Jr.", "Barry Bonds", "Frank Thomas", "Sammy Sosa"],
     "answer": 3,
     "fact": "McGwire finished with 70 home runs and Sosa with 66, both topping Roger Maris's 61.",
     "difficulty": "medium",
@@ -356,12 +246,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Larry Page and Sergey Brin founded which company in 1998?",
-    "choices": [
-      "Yahoo!",
-      "AltaVista",
-      "Google",
-      "Ask Jeeves"
-    ],
+    "choices": ["Yahoo!", "AltaVista", "Google", "Ask Jeeves"],
     "answer": 2,
     "fact": "Before Google, their search engine project at Stanford was nicknamed 'BackRub'.",
     "difficulty": "easy",
@@ -372,12 +257,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Microsoft Office's paperclip helper \"Clippy\" was officially named what?",
-    "choices": [
-      "Paperclip Pal",
-      "Mr. Clip",
-      "Clippit",
-      "Office Assistant Ed"
-    ],
+    "choices": ["Paperclip Pal", "Mr. Clip", "Clippit", "Office Assistant Ed"],
     "answer": 2,
     "fact": "Clippit debuted in Office 97 and quickly became one of tech's most mocked mascots.",
     "difficulty": "hard",
@@ -388,12 +268,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "What did Amazon.com sell when it launched in 1995?",
-    "choices": [
-      "Music CDs",
-      "Electronics",
-      "Toys",
-      "Books"
-    ],
+    "choices": ["Music CDs", "Electronics", "Toys", "Books"],
     "answer": 3,
     "fact": "Jeff Bezos started the company in his garage, pitching it as 'Earth's biggest bookstore'.",
     "difficulty": "easy",
@@ -404,12 +279,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Which handheld toy shouted commands like \"Twist it!\" and \"Pull it!\"?",
-    "choices": [
-      "Simon",
-      "Brain Warp",
-      "Lights Out",
-      "Bop It"
-    ],
+    "choices": ["Simon", "Brain Warp", "Lights Out", "Bop It"],
     "answer": 3,
     "fact": "The original 1996 Bop It had just three moves (bop, twist and pull), and a perfect score was 100.",
     "difficulty": "medium",
@@ -420,12 +290,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Which US city hosted the 1996 Summer Olympics?",
-    "choices": [
-      "Los Angeles",
-      "Atlanta",
-      "Chicago",
-      "Houston"
-    ],
+    "choices": ["Los Angeles", "Atlanta", "Chicago", "Houston"],
     "answer": 1,
     "fact": "The 1996 Games marked 100 years of the modern Olympics.",
     "difficulty": "easy",
@@ -436,12 +301,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Wayne Gretzky, who retired in 1999, wore what jersey number?",
-    "choices": [
-      "66",
-      "9",
-      "99",
-      "11"
-    ],
+    "choices": ["66", "9", "99", "11"],
     "answer": 2,
     "fact": "The NHL retired number 99 for every team, so no one can ever wear it again.",
     "difficulty": "easy",
@@ -468,12 +328,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "In 1997, IBM's chess computer beat world champion Garry Kasparov. What was its name?",
-    "choices": [
-      "Deep Blue",
-      "Deep Thought",
-      "Big Mind",
-      "ThinkMaster"
-    ],
+    "choices": ["Deep Blue", "Deep Thought", "Big Mind", "ThinkMaster"],
     "answer": 0,
     "fact": "Kasparov had beaten the machine in 1996, but lost the 1997 rematch.",
     "difficulty": "medium",
@@ -484,12 +339,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Which phone maker's handsets came with the addictive game Snake?",
-    "choices": [
-      "Motorola",
-      "Nokia",
-      "Ericsson",
-      "Samsung"
-    ],
+    "choices": ["Motorola", "Nokia", "Ericsson", "Samsung"],
     "answer": 1,
     "fact": "Snake first appeared on Nokia phones in 1997 and ended up on hundreds of millions of devices.",
     "difficulty": "easy",
@@ -500,12 +350,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Surge, the neon-green citrus soda, was made by which company?",
-    "choices": [
-      "PepsiCo",
-      "Dr Pepper",
-      "Coca-Cola",
-      "Snapple"
-    ],
+    "choices": ["PepsiCo", "Dr Pepper", "Coca-Cola", "Snapple"],
     "answer": 2,
     "fact": "Surge was Coca-Cola's 1997 answer to Mountain Dew, and fans later campaigned to bring it back.",
     "difficulty": "medium",
@@ -516,12 +361,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "What iconic button debuted with Windows 95?",
-    "choices": [
-      "Start",
-      "Home",
-      "Menu",
-      "Go"
-    ],
+    "choices": ["Start", "Home", "Menu", "Go"],
     "answer": 0,
     "fact": "Ironically, you clicked 'Start' to shut down your computer.",
     "difficulty": "easy",
@@ -532,12 +372,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "eBay launched in 1995 under what original name?",
-    "choices": [
-      "BidNet",
-      "AuctionWeb",
-      "eAuction",
-      "SellIt.com"
-    ],
+    "choices": ["BidNet", "AuctionWeb", "eAuction", "SellIt.com"],
     "answer": 1,
     "fact": "Founder Pierre Omidyar's first listing was reportedly a broken laser pointer, which actually sold.",
     "difficulty": "hard",
@@ -548,12 +383,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Which rolled-up fruit snack stretched three feet long?",
-    "choices": [
-      "Fruit Roll-Ups",
-      "Gushers",
-      "Fruit String Thing",
-      "Fruit by the Foot"
-    ],
+    "choices": ["Fruit Roll-Ups", "Gushers", "Fruit String Thing", "Fruit by the Foot"],
     "answer": 3,
     "fact": "General Mills introduced Fruit by the Foot in 1991, sold under its Betty Crocker brand.",
     "difficulty": "easy",
@@ -564,12 +394,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Complete the 90's compliment: \"All that and a bag of ___\"",
-    "choices": [
-      "Fries",
-      "Candy",
-      "Chips",
-      "Popcorn"
-    ],
+    "choices": ["Fries", "Candy", "Chips", "Popcorn"],
     "answer": 2,
     "fact": "The phrase even inspired a teen sketch show: Nickelodeon's 'All That'.",
     "difficulty": "easy",
@@ -580,12 +405,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "The euro launched in 1999. When did euro bills and coins actually reach people's wallets?",
-    "choices": [
-      "1999",
-      "2000",
-      "2005",
-      "2002"
-    ],
+    "choices": ["1999", "2000", "2005", "2002"],
     "answer": 3,
     "fact": "For its first three years, the euro existed only electronically.",
     "difficulty": "medium",
@@ -596,12 +416,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "\"Schwing!\" and \"Party on!\" were catchphrases from which 1992 movie?",
-    "choices": [
-      "Bill & Ted",
-      "Wayne's World",
-      "Encino Man",
-      "Dazed and Confused"
-    ],
+    "choices": ["Bill & Ted", "Wayne's World", "Encino Man", "Dazed and Confused"],
     "answer": 1,
     "fact": "Wayne's World started life as a Saturday Night Live sketch.",
     "difficulty": "easy",
@@ -612,12 +427,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Which fast-food chain's ads starred a chihuahua saying \"Yo quiero...\"?",
-    "choices": [
-      "Del Taco",
-      "Chi-Chi's",
-      "Taco Bell",
-      "Chipotle"
-    ],
+    "choices": ["Del Taco", "Chi-Chi's", "Taco Bell", "Chipotle"],
     "answer": 2,
     "fact": "The talking chihuahua became one of the late 90's most quoted ad mascots.",
     "difficulty": "easy",
@@ -628,12 +438,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Which instant messenger famously announced new messages with an \"Uh-oh!\"?",
-    "choices": [
-      "ICQ",
-      "AIM",
-      "MSN Messenger",
-      "Yahoo! Messenger"
-    ],
+    "choices": ["ICQ", "AIM", "MSN Messenger", "Yahoo! Messenger"],
     "answer": 0,
     "fact": "ICQ, short for 'I seek you', launched in 1996.",
     "difficulty": "hard",
@@ -644,12 +449,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Celebrities in 90's milk ads famously sported what?",
-    "choices": [
-      "A cow costume",
-      "A milk mustache",
-      "A milk carton hat",
-      "A cereal bowl"
-    ],
+    "choices": ["A cow costume", "A milk mustache", "A milk carton hat", "A cereal bowl"],
     "answer": 1,
     "fact": "The 'Got Milk?' slogan debuted in 1993 and was later paired with the milk-mustache ads.",
     "difficulty": "easy",
@@ -660,12 +460,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Which 90's poster craze hid 3D images inside colorful patterns?",
-    "choices": [
-      "Lite-Brite",
-      "Magic Eye",
-      "Spirograph",
-      "Hologram Art"
-    ],
+    "choices": ["Lite-Brite", "Magic Eye", "Spirograph", "Hologram Art"],
     "answer": 1,
     "fact": "The trick was to relax your eyes and 'look through' the poster until the image popped out.",
     "difficulty": "medium",
@@ -676,12 +471,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "What was the name of Sega's speedy blue mascot?",
-    "choices": [
-      "Sonic",
-      "Spike",
-      "Blur",
-      "Dash"
-    ],
+    "choices": ["Sonic", "Spike", "Blur", "Dash"],
     "answer": 0,
     "fact": "Sonic the Hedgehog debuted in 1991 to challenge Nintendo's Mario.",
     "difficulty": "easy",
@@ -692,12 +482,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "The 1992 US basketball \"Dream Team\" played at which Olympics?",
-    "choices": [
-      "Barcelona",
-      "Atlanta",
-      "Seoul",
-      "Sydney"
-    ],
+    "choices": ["Barcelona", "Atlanta", "Seoul", "Sydney"],
     "answer": 0,
     "fact": "It was the first Olympics where NBA pros could play, and the team won every game easily.",
     "difficulty": "medium",
@@ -708,12 +493,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "What was the name of the little rover NASA landed on Mars in 1997?",
-    "choices": [
-      "Spirit",
-      "Curiosity",
-      "Sojourner",
-      "Opportunity"
-    ],
+    "choices": ["Spirit", "Curiosity", "Sojourner", "Opportunity"],
     "answer": 2,
     "fact": "Sojourner was the first wheeled rover on Mars, landing with the Mars Pathfinder mission.",
     "difficulty": "hard",
@@ -724,12 +504,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "The Channel Tunnel, opened in 1994, connects England with which country?",
-    "choices": [
-      "Belgium",
-      "France",
-      "Netherlands",
-      "Ireland"
-    ],
+    "choices": ["Belgium", "France", "Netherlands", "Ireland"],
     "answer": 1,
     "fact": "The 'Chunnel' runs about 31 miles, much of it under the seabed.",
     "difficulty": "easy",
@@ -740,12 +515,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Which quarterback won back-to-back Super Bowls to close out the 90's?",
-    "choices": [
-      "Brett Favre",
-      "Troy Aikman",
-      "Dan Marino",
-      "John Elway"
-    ],
+    "choices": ["Brett Favre", "Troy Aikman", "Dan Marino", "John Elway"],
     "answer": 3,
     "fact": "Elway's Broncos won in January 1998 and 1999, and he then retired on top.",
     "difficulty": "medium",
@@ -772,12 +542,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "Which artist's rainbow dolphins and neon leopards covered 90's school supplies?",
-    "choices": [
-      "Lisa Loeb",
-      "Sandra Boynton",
-      "Lisa Frank",
-      "Mary Engelbreit"
-    ],
+    "choices": ["Lisa Loeb", "Sandra Boynton", "Lisa Frank", "Mary Engelbreit"],
     "answer": 2,
     "fact": "Lisa Frank folders and stickers were a must-have in many 90's backpacks.",
     "difficulty": "medium",
@@ -788,12 +553,7 @@
     "category": "general",
     "type": "mc",
     "prompt": "In 1995, Cal Ripken Jr. broke whose record for consecutive games played?",
-    "choices": [
-      "Lou Gehrig",
-      "Babe Ruth",
-      "Joe DiMaggio",
-      "Ty Cobb"
-    ],
+    "choices": ["Lou Gehrig", "Babe Ruth", "Joe DiMaggio", "Ty Cobb"],
     "answer": 0,
     "fact": "Ripken played game 2,131 in a row, passing Gehrig's record that had stood since 1939.",
     "difficulty": "hard",

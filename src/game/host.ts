@@ -1,4 +1,5 @@
 import { pickLine, type Line } from "../audio/media";
+import { MIDWAY_INDEX, NICE_SHARE } from "./engine";
 
 export interface AnswerContext {
   /** 0-based question index */
@@ -20,9 +21,10 @@ export type Reaction =
 
 /** Santa interjects on streaks, cold runs and at the halfway point; otherwise the elf reacts. */
 export function chooseReaction(ctx: AnswerContext, rng: () => number = Math.random): Reaction {
-  if (ctx.isRight && (ctx.right === 3 || ctx.right === 6)) return { speaker: "santa", kind: "streak" };
+  if (ctx.isRight && (ctx.right === 3 || ctx.right === 6))
+    return { speaker: "santa", kind: "streak" };
   if (!ctx.isRight && ctx.wrong === 3) return { speaker: "santa", kind: "cold" };
-  if (ctx.index === 4) return { speaker: "santa", kind: "midway" };
+  if (ctx.index === MIDWAY_INDEX) return { speaker: "santa", kind: "midway" };
   if (rng() >= ELF_REACTION_RATE) return null;
   return {
     speaker: "elf",
@@ -37,4 +39,5 @@ export function reactionFor(ctx: AnswerContext): Line | null {
 }
 
 /** Santa's end-of-round verdict. */
-export const verdictFor = (correct: number) => pickLine("santa", correct >= 6 ? "nice" : "naughty");
+export const verdictFor = (correct: number, total: number) =>
+  pickLine("santa", total > 0 && correct / total >= NICE_SHARE ? "nice" : "naughty");

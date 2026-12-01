@@ -7,7 +7,8 @@ afterEach(() => setNaughty(false));
 
 describe("pickLine", () => {
   it("uses clean lines by default", () => {
-    for (let i = 0; i < 20; i++) expect(clean.elf.correct).toContain(pickLine("elf", "correct").text);
+    for (let i = 0; i < 20; i++)
+      expect(clean.elf.correct).toContain(pickLine("elf", "correct").text);
   });
   it("uses the naughty set when naughty mode is on", () => {
     setNaughty(true);

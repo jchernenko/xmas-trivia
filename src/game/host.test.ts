@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { MIDWAY_INDEX } from "./engine";
 import { chooseReaction } from "./host";
 
 const ctx = (o: Partial<Parameters<typeof chooseReaction>[0]>) => ({
@@ -23,10 +24,13 @@ describe("chooseReaction", () => {
     });
   });
   it("Santa checks in at the halfway point", () => {
-    expect(chooseReaction(ctx({ index: 4 }), never)).toEqual({ speaker: "santa", kind: "midway" });
+    expect(chooseReaction(ctx({ index: MIDWAY_INDEX }), never)).toEqual({
+      speaker: "santa",
+      kind: "midway",
+    });
   });
   it("a streak beats the halfway check-in", () => {
-    expect(chooseReaction(ctx({ index: 4, right: 3 }), never)?.kind).toBe("streak");
+    expect(chooseReaction(ctx({ index: MIDWAY_INDEX, right: 3 }), never)?.kind).toBe("streak");
   });
   it("otherwise the elf reacts some of the time", () => {
     expect(chooseReaction(ctx({}), always)).toEqual({ speaker: "elf", kind: "correct" });

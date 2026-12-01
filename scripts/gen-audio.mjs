@@ -78,7 +78,7 @@ if (cmd === "voices") {
   const out = arg ?? join(root, "audition");
   mkdirSync(out, { recursive: true });
   const line =
-    "Booyah! All that and a bag of chips. Ten questions, fifteen seconds each. Let's get jiggy with it.";
+    "Booyah! All that and a bag of chips. Fifteen questions, fifteen seconds each. Let's get jiggy with it.";
   for (const v of config.auditionVoices) {
     await tts(
       v.id,
@@ -104,7 +104,12 @@ if (cmd === "voices") {
       }
       for (const [kind, texts] of Object.entries(kinds)) {
         for (const [i, text] of texts.entries())
-          await tts(voice, text, join(dir, `${prefix}${speaker}-${kind}-${i + 1}.mp3`), STYLE_SETTINGS[speaker]);
+          await tts(
+            voice,
+            text,
+            join(dir, `${prefix}${speaker}-${kind}-${i + 1}.mp3`),
+            STYLE_SETTINGS[speaker],
+          );
       }
     }
   }

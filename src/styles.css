@@ -339,8 +339,8 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 0.3em;
-  padding: 1em;
-  min-height: 22vh;
+  padding: 0.8em;
+  min-height: 18vh;
 }
 .pick-icon {
   font-size: clamp(48px, 5vw, 96px);
@@ -723,4 +723,12 @@ body {
 }
 .age-win .key {
   min-height: 7vh;
+}
+
+.pick-tile.wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  justify-content: center;
+  gap: 1em;
+  min-height: 12vh;
 }

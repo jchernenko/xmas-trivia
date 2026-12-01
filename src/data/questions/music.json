@@ -4,12 +4,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "Which of these was NOT one of the Spice Girls' nicknames?",
-    "choices": [
-      "Sporty Spice",
-      "Posh Spice",
-      "Sassy Spice",
-      "Baby Spice"
-    ],
+    "choices": ["Sporty Spice", "Posh Spice", "Sassy Spice", "Baby Spice"],
     "answer": 2,
     "fact": "Posh Spice, Victoria Adams, married footballer David Beckham in 1999.",
     "difficulty": "easy",
@@ -20,12 +15,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "The three Hanson brothers, of 'MMMBop' fame, came from which US state?",
-    "choices": [
-      "Oklahoma",
-      "Texas",
-      "Kansas",
-      "Ohio"
-    ],
+    "choices": ["Oklahoma", "Texas", "Kansas", "Ohio"],
     "answer": 0,
     "fact": "The brothers grew up in Tulsa and were playing local fairs and festivals well before their big break.",
     "difficulty": "medium",
@@ -36,12 +26,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "Which of these singers was a member of NSYNC?",
-    "choices": [
-      "Nick Carter",
-      "Brian Littrell",
-      "AJ McLean",
-      "Justin Timberlake"
-    ],
+    "choices": ["Nick Carter", "Brian Littrell", "AJ McLean", "Justin Timberlake"],
     "answer": 3,
     "fact": "Timberlake and JC Chasez were both Mouseketeers on The All-New Mickey Mouse Club alongside Britney Spears.",
     "difficulty": "easy",
@@ -52,12 +37,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "What was Britney Spears' debut single, with its famous school-hallway music video?",
-    "choices": [
-      "Oops!... I Did It Again",
-      "...Baby One More Time",
-      "Sometimes",
-      "Crazy"
-    ],
+    "choices": ["Oops!... I Did It Again", "...Baby One More Time", "Sometimes", "Crazy"],
     "answer": 1,
     "fact": "The schoolgirl-outfit concept for the video is widely credited as Britney's own idea.",
     "difficulty": "easy",
@@ -68,12 +48,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "Who was the lead singer and guitarist of Nirvana?",
-    "choices": [
-      "Eddie Vedder",
-      "Kurt Cobain",
-      "Chris Cornell",
-      "Scott Weiland"
-    ],
+    "choices": ["Eddie Vedder", "Kurt Cobain", "Chris Cornell", "Scott Weiland"],
     "answer": 1,
     "fact": "Nirvana's drummer, Dave Grohl, went on to front the Foo Fighters.",
     "difficulty": "easy",
@@ -84,12 +59,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "Which 1995 album made Alanis Morissette a global superstar?",
-    "choices": [
-      "Tragic Kingdom",
-      "Dookie",
-      "Ten",
-      "Jagged Little Pill"
-    ],
+    "choices": ["Tragic Kingdom", "Dookie", "Ten", "Jagged Little Pill"],
     "answer": 3,
     "fact": "Jagged Little Pill has sold more than 30 million copies worldwide and later became a Broadway musical.",
     "difficulty": "easy",
@@ -100,12 +70,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "Who was the lead singer of No Doubt?",
-    "choices": [
-      "Gwen Stefani",
-      "Shirley Manson",
-      "Courtney Love",
-      "Dolores O'Riordan"
-    ],
+    "choices": ["Gwen Stefani", "Shirley Manson", "Courtney Love", "Dolores O'Riordan"],
     "answer": 0,
     "fact": "The breakup ballad 'Don't Speak' was about Gwen's split from bandmate Tony Kanal.",
     "difficulty": "easy",
@@ -116,12 +81,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "Which 1994 album was Green Day's major-label breakthrough?",
-    "choices": [
-      "Nimrod",
-      "Insomniac",
-      "Dookie",
-      "Warning"
-    ],
+    "choices": ["Nimrod", "Insomniac", "Dookie", "Warning"],
     "answer": 2,
     "fact": "Green Day's later ballad 'Good Riddance (Time of Your Life)' became a staple of 90s graduation ceremonies.",
     "difficulty": "medium",
@@ -132,12 +92,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "Will Smith rapped the theme song for which 1997 sci-fi movie he also starred in?",
-    "choices": [
-      "Independence Day",
-      "Wild Wild West",
-      "Bad Boys",
-      "Men in Black"
-    ],
+    "choices": ["Independence Day", "Wild Wild West", "Bad Boys", "Men in Black"],
     "answer": 3,
     "fact": "He repeated the trick two years later with a theme song for Wild Wild West (1999).",
     "difficulty": "easy",
@@ -148,12 +103,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "Coolio's 'Gangsta's Paradise' was recorded for which 1995 Michelle Pfeiffer film?",
-    "choices": [
-      "Clueless",
-      "Dangerous Minds",
-      "Higher Learning",
-      "Boyz n the Hood"
-    ],
+    "choices": ["Clueless", "Dangerous Minds", "Higher Learning", "Boyz n the Hood"],
     "answer": 1,
     "fact": "The song won Coolio the Grammy for Best Rap Solo Performance.",
     "difficulty": "medium",
@@ -164,12 +114,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "Which businessman put together both the Backstreet Boys and NSYNC?",
-    "choices": [
-      "Lou Pearlman",
-      "Clive Davis",
-      "Simon Cowell",
-      "Sean Combs"
-    ],
+    "choices": ["Lou Pearlman", "Clive Davis", "Simon Cowell", "Sean Combs"],
     "answer": 0,
     "fact": "Pearlman was later sentenced to 25 years in prison for running a massive Ponzi scheme.",
     "difficulty": "hard",
@@ -180,12 +125,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "Which of these was NOT a member of TLC?",
-    "choices": [
-      "T-Boz",
-      "Chilli",
-      "Pepa",
-      "Left Eye"
-    ],
+    "choices": ["T-Boz", "Chilli", "Pepa", "Left Eye"],
     "answer": 2,
     "fact": "The group's name comes from the members' nicknames: T-Boz, Left Eye and Chilli.",
     "difficulty": "medium",
@@ -196,12 +136,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "Boyz II Men formed at a high school for the performing arts in which city?",
-    "choices": [
-      "Atlanta",
-      "Detroit",
-      "Philadelphia",
-      "Boston"
-    ],
+    "choices": ["Atlanta", "Detroit", "Philadelphia", "Boston"],
     "answer": 2,
     "fact": "Their duet 'One Sweet Day' with Mariah Carey held No. 1 on the Hot 100 for a then-record 16 weeks.",
     "difficulty": "medium",
@@ -212,12 +147,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "Billboard ranked which Ace of Base song as the No. 1 single of 1994?",
-    "choices": [
-      "All That She Wants",
-      "Don't Turn Around",
-      "Beautiful Life",
-      "The Sign"
-    ],
+    "choices": ["All That She Wants", "Don't Turn Around", "Beautiful Life", "The Sign"],
     "answer": 3,
     "fact": "The Swedish group's debut album was renamed 'The Sign' for its US release.",
     "difficulty": "medium",
@@ -228,12 +158,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "Eiffel 65, the group behind 'Blue (Da Ba Dee)', came from which country?",
-    "choices": [
-      "Italy",
-      "France",
-      "Germany",
-      "Netherlands"
-    ],
+    "choices": ["Italy", "France", "Germany", "Netherlands"],
     "answer": 0,
     "fact": "Despite the very French band name, the trio was from Turin, and 'Blue' hit No. 1 in the UK in 1999.",
     "difficulty": "medium",
@@ -244,12 +169,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "Aqua, the band behind 'Barbie Girl', was formed in which country?",
-    "choices": [
-      "Sweden",
-      "Denmark",
-      "Norway",
-      "Finland"
-    ],
+    "choices": ["Sweden", "Denmark", "Norway", "Finland"],
     "answer": 1,
     "fact": "Three members were Danish, while singer Lene Nystrøm hails from Norway.",
     "difficulty": "medium",
@@ -260,12 +180,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "Vanilla Ice's 'Ice Ice Baby' borrows its famous bassline from which song?",
-    "choices": [
-      "Another One Bites the Dust",
-      "Super Freak",
-      "Let's Dance",
-      "Under Pressure"
-    ],
+    "choices": ["Another One Bites the Dust", "Super Freak", "Let's Dance", "Under Pressure"],
     "answer": 3,
     "fact": "Queen and David Bowie got songwriting credit after the sample was disputed.",
     "difficulty": "easy",
@@ -276,12 +191,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "Which college student created the music file-sharing service Napster in 1999?",
-    "choices": [
-      "Shawn Fanning",
-      "Mark Zuckerberg",
-      "Marc Andreessen",
-      "Steve Chen"
-    ],
+    "choices": ["Shawn Fanning", "Mark Zuckerberg", "Marc Andreessen", "Steve Chen"],
     "answer": 0,
     "fact": "Metallica sued Napster in 2000 after discovering an unreleased song of theirs circulating on it.",
     "difficulty": "hard",
@@ -292,12 +202,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "Who was the original host of MTV's Total Request Live when it launched in 1998?",
-    "choices": [
-      "Ryan Seacrest",
-      "Jimmy Fallon",
-      "Carson Daly",
-      "Dick Clark"
-    ],
+    "choices": ["Ryan Seacrest", "Jimmy Fallon", "Carson Daly", "Dick Clark"],
     "answer": 2,
     "fact": "TRL broadcast from a glass-walled studio above Times Square, where fans packed the sidewalk with signs.",
     "difficulty": "easy",
@@ -308,12 +213,7 @@
     "category": "music",
     "type": "mc",
     "prompt": "Which Salt-N-Pepa hit featured the R&B group En Vogue?",
-    "choices": [
-      "Shoop",
-      "Whatta Man",
-      "Push It",
-      "Let's Talk About Sex"
-    ],
+    "choices": ["Shoop", "Whatta Man", "Push It", "Let's Talk About Sex"],
     "answer": 1,
     "fact": "Salt-N-Pepa's earlier smash 'Push It' actually started life as a B-side in 1987.",
     "difficulty": "medium",
@@ -326,12 +226,7 @@
     "prompt": "Name that song!",
     "script": "Five young women issue a formal notice: anyone wishing to court them must first be approved by their friends. Their precise desires remain stubbornly unspecified.",
     "voiceStyle": "butler",
-    "choices": [
-      "Wannabe",
-      "MMMBop",
-      "Torn",
-      "Genie in a Bottle"
-    ],
+    "choices": ["Wannabe", "MMMBop", "Torn", "Genie in a Bottle"],
     "answer": 0,
     "fact": "Wannabe was the Spice Girls' debut single and reached No. 1 in the US in 1997.",
     "difficulty": "easy",
@@ -344,12 +239,7 @@
     "prompt": "Name that song!",
     "script": "This summer, one man with an elaborate haircut demands everyone pause and pay attention. He then cruises in a convertible and insists he is extremely cold.",
     "voiceStyle": "trailer",
-    "choices": [
-      "U Can't Touch This",
-      "Jump Around",
-      "Rump Shaker",
-      "Ice Ice Baby"
-    ],
+    "choices": ["U Can't Touch This", "Jump Around", "Rump Shaker", "Ice Ice Baby"],
     "answer": 3,
     "fact": "Ice Ice Baby first appeared as the B-side to Vanilla Ice's cover of 'Play That Funky Music'.",
     "difficulty": "easy",
@@ -362,12 +252,7 @@
     "prompt": "Name that song!",
     "script": "A precise sequence of arm, head and hip movements, repeated while rotating ninety degrees. Compulsory for every wedding guest from 1996 onward.",
     "voiceStyle": "deadpan",
-    "choices": [
-      "Mambo No. 5",
-      "Macarena",
-      "Bailamos",
-      "Livin' la Vida Loca"
-    ],
+    "choices": ["Mambo No. 5", "Macarena", "Bailamos", "Livin' la Vida Loca"],
     "answer": 1,
     "fact": "The Bayside Boys remix of Macarena spent 14 weeks at No. 1 on the Billboard Hot 100 in 1996.",
     "difficulty": "easy",
@@ -380,12 +265,7 @@
     "prompt": "Name that song!",
     "script": "A man is knocked to the ground. He rises. He is knocked down again. He rises again. Fortified by several beverages, his resilience appears to be infinite.",
     "voiceStyle": "dramatic",
-    "choices": [
-      "Song 2",
-      "Closing Time",
-      "Tubthumping",
-      "Basket Case"
-    ],
+    "choices": ["Song 2", "Closing Time", "Tubthumping", "Basket Case"],
     "answer": 2,
     "fact": "Chumbawamba, the band behind Tubthumping, were an anarchist collective from Leeds, England.",
     "difficulty": "easy",
@@ -398,12 +278,7 @@
     "prompt": "Name that song!",
     "script": "A fashion doll informs her companion that her existence is entirely synthetic, and declares herself delighted with the arrangement. Her companion, Ken, proposes a party.",
     "voiceStyle": "butler",
-    "choices": [
-      "Blue (Da Ba Dee)",
-      "Doctor Jones",
-      "Barbie Girl",
-      "Genie in a Bottle"
-    ],
+    "choices": ["Blue (Da Ba Dee)", "Doctor Jones", "Barbie Girl", "Genie in a Bottle"],
     "answer": 2,
     "fact": "Mattel sued over the song, and the judge dismissed the case in 2002, advising both sides to chill.",
     "difficulty": "easy",
@@ -416,12 +291,7 @@
     "prompt": "Name that song!",
     "script": "Backed by a solemn gospel choir, a very serious man reflects that he has spent his whole life in a supposedly idyllic place that is, in fact, rather dangerous.",
     "voiceStyle": "dramatic",
-    "choices": [
-      "Gangsta's Paradise",
-      "California Love",
-      "Regulate",
-      "Hypnotize"
-    ],
+    "choices": ["Gangsta's Paradise", "California Love", "Regulate", "Hypnotize"],
     "answer": 0,
     "fact": "The song is built on Stevie Wonder's 1976 track 'Pastime Paradise'.",
     "difficulty": "easy",
@@ -434,12 +304,7 @@
     "prompt": "Name that song!",
     "script": "A public safety advisory discouraging the pursuit of large cascading water features. Calmer, more familiar bodies of water are recommended instead.",
     "voiceStyle": "deadpan",
-    "choices": [
-      "Creep",
-      "Un-Break My Heart",
-      "No Scrubs",
-      "Waterfalls"
-    ],
+    "choices": ["Creep", "Un-Break My Heart", "No Scrubs", "Waterfalls"],
     "answer": 3,
     "fact": "TLC's Waterfalls spent seven weeks at No. 1 on the Billboard Hot 100 in 1995.",
     "difficulty": "easy",
@@ -452,12 +317,7 @@
     "prompt": "Name that song!",
     "script": "One man. One dance floor. A roll call of at least seven women, each named in turn, while a brass section cheers him on.",
     "voiceStyle": "trailer",
-    "choices": [
-      "Livin' la Vida Loca",
-      "Mambo No. 5",
-      "Macarena",
-      "Smooth"
-    ],
+    "choices": ["Livin' la Vida Loca", "Mambo No. 5", "Macarena", "Smooth"],
     "answer": 1,
     "fact": "Lou Bega's hit reworked an instrumental mambo originally recorded by bandleader Pérez Prado.",
     "difficulty": "easy",
@@ -470,12 +330,7 @@
     "prompt": "Name that song!",
     "script": "An upbeat pep talk for a person of questionable intelligence, assuring them that stardom awaits. Later adopted as the anthem of a large green ogre.",
     "voiceStyle": "deadpan",
-    "choices": [
-      "All Star",
-      "Walkin' on the Sun",
-      "Semi-Charmed Life",
-      "Steal My Sunshine"
-    ],
+    "choices": ["All Star", "Walkin' on the Sun", "Semi-Charmed Life", "Steal My Sunshine"],
     "answer": 0,
     "fact": "Smash Mouth's All Star featured in Mystery Men (1999) before its famous turn in Shrek (2001).",
     "difficulty": "easy",
@@ -488,12 +343,7 @@
     "prompt": "Name that song!",
     "script": "A woman catalogues a series of misfortunes, including inclement weather at a wedding and an insect in a glass of wine. Scholars dispute whether any of it qualifies.",
     "voiceStyle": "butler",
-    "choices": [
-      "You Oughta Know",
-      "Torn",
-      "Building a Mystery",
-      "Ironic"
-    ],
+    "choices": ["You Oughta Know", "Torn", "Building a Mystery", "Ironic"],
     "answer": 3,
     "fact": "Alanis Morissette's Ironic has been debated for decades, since most of its examples are simply bad luck.",
     "difficulty": "easy",
@@ -506,12 +356,7 @@
     "prompt": "Name that song!",
     "script": "Three long-haired brothers. One chorus made almost entirely of nonsense syllables. A meditation on fleeting friendship that nobody could understand.",
     "voiceStyle": "trailer",
-    "choices": [
-      "I Want It That Way",
-      "MMMBop",
-      "Bye Bye Bye",
-      "Tearin' Up My Heart"
-    ],
+    "choices": ["I Want It That Way", "MMMBop", "Bye Bye Bye", "Tearin' Up My Heart"],
     "answer": 1,
     "fact": "Hanson's youngest brother, Zac, was just 11 when MMMBop topped the US charts in 1997.",
     "difficulty": "easy",
@@ -524,12 +369,7 @@
     "prompt": "Name that song!",
     "script": "A man in a long coat walks straight down a crowded London pavement, refusing to step aside for anyone, as sweeping strings swell behind him.",
     "voiceStyle": "dramatic",
-    "choices": [
-      "Wonderwall",
-      "Champagne Supernova",
-      "Bitter Sweet Symphony",
-      "Song 2"
-    ],
+    "choices": ["Wonderwall", "Champagne Supernova", "Bitter Sweet Symphony", "Song 2"],
     "answer": 2,
     "fact": "The Verve lost the song's royalties over a sampled Rolling Stones arrangement, finally regaining them in 2019.",
     "difficulty": "medium",
@@ -542,12 +382,7 @@
     "prompt": "Name that song!",
     "script": "A relentlessly cheerful melody with a recurring chorus of doo-doo-doos, politely concealing subject matter one would not raise at a family gathering.",
     "voiceStyle": "butler",
-    "choices": [
-      "Closing Time",
-      "Semi-Charmed Life",
-      "All Star",
-      "One Week"
-    ],
+    "choices": ["Closing Time", "Semi-Charmed Life", "All Star", "One Week"],
     "answer": 1,
     "fact": "Third Eye Blind's 1997 breakout hit is famous for sounding far sunnier than its subject matter.",
     "difficulty": "medium",
@@ -560,12 +395,7 @@
     "prompt": "Name that song!",
     "script": "A British man expresses vague but sincere hope that a certain person will rescue him. Any unattended acoustic guitar at a party will eventually be used to play it.",
     "voiceStyle": "deadpan",
-    "choices": [
-      "Wonderwall",
-      "Don't Look Back in Anger",
-      "Bitter Sweet Symphony",
-      "Torn"
-    ],
+    "choices": ["Wonderwall", "Don't Look Back in Anger", "Bitter Sweet Symphony", "Torn"],
     "answer": 0,
     "fact": "Oasis took the title from George Harrison's 1968 album 'Wonderwall Music'.",
     "difficulty": "easy",
@@ -578,12 +408,7 @@
     "prompt": "Name that song!",
     "script": "A man with a magnificently deep voice likens his beloved's affection to a tender gesture from a thorny garden flower. Later enlisted to promote a film about a caped crusader.",
     "voiceStyle": "dramatic",
-    "choices": [
-      "I Swear",
-      "End of the Road",
-      "Iris",
-      "Kiss from a Rose"
-    ],
+    "choices": ["I Swear", "End of the Road", "Iris", "Kiss from a Rose"],
     "answer": 3,
     "fact": "Seal's ballad was revived by Batman Forever (1995) and went on to win the Grammy for Record of the Year.",
     "difficulty": "hard",

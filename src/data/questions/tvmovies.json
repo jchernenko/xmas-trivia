@@ -4,12 +4,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What's the name of the coffee shop where the Friends gang hangs out?",
-    "choices": [
-      "The Max",
-      "Central Perk",
-      "Monk's Café",
-      "The Peach Pit"
-    ],
+    "choices": ["The Max", "Central Perk", "Monk's Café", "The Peach Pit"],
     "answer": 1,
     "fact": "Central Perk manager Gunther carried a secret torch for Rachel for most of the show's ten seasons.",
     "difficulty": "easy",
@@ -20,12 +15,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "On The Fresh Prince, Will moves from West Philadelphia to live with his aunt and uncle in which LA neighborhood?",
-    "choices": [
-      "Malibu",
-      "Compton",
-      "Venice Beach",
-      "Bel-Air"
-    ],
+    "choices": ["Malibu", "Compton", "Venice Beach", "Bel-Air"],
     "answer": 3,
     "fact": "The show's theme song, which tells Will's whole backstory, was written and performed by Will Smith himself.",
     "difficulty": "easy",
@@ -36,12 +26,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What high school did Zack, Kelly, Screech and the gang attend on Saved by the Bell?",
-    "choices": [
-      "West Beverly High",
-      "Sunnydale High",
-      "Ridgemont High",
-      "Bayside High"
-    ],
+    "choices": ["West Beverly High", "Sunnydale High", "Ridgemont High", "Bayside High"],
     "answer": 3,
     "fact": "The gang's favorite after-school hangout was a diner called The Max.",
     "difficulty": "easy",
@@ -52,12 +37,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Which catchphrase belongs to Uncle Jesse on Full House?",
-    "choices": [
-      "\"How rude!\"",
-      "\"Did I do that?\"",
-      "\"Have mercy!\"",
-      "\"Cut it out!\""
-    ],
+    "choices": ["\"How rude!\"", "\"Did I do that?\"", "\"Have mercy!\"", "\"Cut it out!\""],
     "answer": 2,
     "fact": "\"How rude!\" was Stephanie's line, and \"Cut it out!\" belonged to Joey.",
     "difficulty": "easy",
@@ -68,12 +48,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What was the name of Tim \"The Tool Man\" Taylor's TV show on Home Improvement?",
-    "choices": [
-      "Hammer Time",
-      "Tool Time",
-      "This Old House",
-      "Handy Hour"
-    ],
+    "choices": ["Hammer Time", "Tool Time", "This Old House", "Handy Hour"],
     "answer": 1,
     "fact": "Tim's grunting \"Arr arr arr?\" became one of the decade's most imitated TV noises.",
     "difficulty": "easy",
@@ -84,12 +59,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Who is Tommy Pickles' bossy older cousin on Rugrats?",
-    "choices": [
-      "Susie",
-      "Lil",
-      "Dil",
-      "Angelica"
-    ],
+    "choices": ["Susie", "Lil", "Dil", "Angelica"],
     "answer": 3,
     "fact": "Angelica's favorite insult for the babies was a firm \"You dumb babies!\"",
     "difficulty": "easy",
@@ -100,12 +70,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What's the name of the bar where Homer Simpson drinks Duff beer?",
-    "choices": [
-      "Cheers",
-      "Paddy's Pub",
-      "The Drunken Clam",
-      "Moe's Tavern"
-    ],
+    "choices": ["Cheers", "Paddy's Pub", "The Drunken Clam", "Moe's Tavern"],
     "answer": 3,
     "fact": "Bart's prank calls to Moe asking for people like \"Amanda Hugginkiss\" were a running gag.",
     "difficulty": "easy",
@@ -116,12 +81,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Animaniacs' Warner siblings were Yakko, Wakko and who?",
-    "choices": [
-      "Dot",
-      "Babs",
-      "Lulu",
-      "Minerva"
-    ],
+    "choices": ["Dot", "Babs", "Lulu", "Minerva"],
     "answer": 0,
     "fact": "Yakko once sang the names of the world's nations in his song \"Yakko's World.\"",
     "difficulty": "easy",
@@ -132,12 +92,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What is Doug's last name in the Nickelodeon cartoon Doug?",
-    "choices": [
-      "Dinkle",
-      "Pickles",
-      "Funnie",
-      "Arnold"
-    ],
+    "choices": ["Dinkle", "Pickles", "Funnie", "Arnold"],
     "answer": 2,
     "fact": "Doug wrote about his days in a journal and imagined himself as the superhero Quailman.",
     "difficulty": "easy",
@@ -148,12 +103,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What was the name of the diner where the Beverly Hills, 90210 gang hung out?",
-    "choices": [
-      "The Max",
-      "Central Perk",
-      "Arnold's",
-      "The Peach Pit"
-    ],
+    "choices": ["The Max", "Central Perk", "Arnold's", "The Peach Pit"],
     "answer": 3,
     "fact": "The Peach Pit was run by Nat, who served the gang burgers and life advice.",
     "difficulty": "easy",
@@ -164,12 +114,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What did the UFO poster in Fox Mulder's X-Files office say?",
-    "choices": [
-      "The Truth Is Out There",
-      "Trust No One",
-      "I Want to Believe",
-      "We Are Not Alone"
-    ],
+    "choices": ["The Truth Is Out There", "Trust No One", "I Want to Believe", "We Are Not Alone"],
     "answer": 2,
     "fact": "\"The Truth Is Out There\" was the show's tagline; the poster said \"I Want to Believe.\"",
     "difficulty": "easy",
@@ -180,12 +125,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In Buffy the Vampire Slayer, what California town sits on top of a Hellmouth?",
-    "choices": [
-      "Smallville",
-      "Twin Peaks",
-      "Hill Valley",
-      "Sunnydale"
-    ],
+    "choices": ["Smallville", "Twin Peaks", "Hill Valley", "Sunnydale"],
     "answer": 3,
     "fact": "Buffy was a movie first: the 1992 film starred Kristy Swanson in the title role.",
     "difficulty": "easy",
@@ -196,12 +136,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What's Jack's last name in Titanic?",
-    "choices": [
-      "Dawson",
-      "Hockley",
-      "Walker",
-      "Calvert"
-    ],
+    "choices": ["Dawson", "Hockley", "Walker", "Calvert"],
     "answer": 0,
     "fact": "Titanic tied the record for most Oscar wins ever, with 11, including Best Picture.",
     "difficulty": "easy",
@@ -212,12 +147,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What's Cher Horowitz's famous dismissive catchphrase in Clueless?",
-    "choices": [
-      "\"Whatever!\"",
-      "\"As if!\"",
-      "\"Talk to the hand!\"",
-      "\"Not!\""
-    ],
+    "choices": ["\"Whatever!\"", "\"As if!\"", "\"Talk to the hand!\"", "\"Not!\""],
     "answer": 1,
     "fact": "Cher was played by Alicia Silverstone, who became a mid-90s style icon.",
     "difficulty": "easy",
@@ -228,12 +158,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In The Matrix, which pill does Neo take to learn the truth?",
-    "choices": [
-      "Blue",
-      "Red",
-      "Green",
-      "White"
-    ],
+    "choices": ["Blue", "Red", "Green", "White"],
     "answer": 1,
     "fact": "Morpheus offers the choice: blue pill, go back to sleep; red pill, see how deep the rabbit hole goes.",
     "difficulty": "easy",
@@ -244,12 +169,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In Toy Story, what's the name of the boy who owns Woody and Buzz?",
-    "choices": [
-      "Sid",
-      "Billy",
-      "Danny",
-      "Andy"
-    ],
+    "choices": ["Sid", "Billy", "Danny", "Andy"],
     "answer": 3,
     "fact": "Toy Story (1995) was the first feature film made entirely with computer animation.",
     "difficulty": "easy",
@@ -260,12 +180,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In The Lion King, what's the name of Simba's father?",
-    "choices": [
-      "Scar",
-      "Rafiki",
-      "Zazu",
-      "Mufasa"
-    ],
+    "choices": ["Scar", "Rafiki", "Zazu", "Mufasa"],
     "answer": 3,
     "fact": "Mufasa's deep voice belonged to James Earl Jones, who also voiced Darth Vader.",
     "difficulty": "easy",
@@ -276,12 +191,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Finish Forrest Gump's line: \"My momma always said life was like a box of ___.\"",
-    "choices": [
-      "cookies",
-      "chocolates",
-      "crayons",
-      "surprises"
-    ],
+    "choices": ["cookies", "chocolates", "crayons", "surprises"],
     "answer": 1,
     "fact": "It's often misquoted as \"life is like\"; Forrest actually says \"life was like.\"",
     "difficulty": "easy",
@@ -292,12 +202,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In Space Jam, Michael Jordan and the Looney Tunes play basketball against which alien team?",
-    "choices": [
-      "The Monstars",
-      "The Martians",
-      "The Zorgons",
-      "The Toon Squad"
-    ],
+    "choices": ["The Monstars", "The Martians", "The Zorgons", "The Toon Squad"],
     "answer": 0,
     "fact": "The Monstars started as tiny aliens called the Nerdlucks before stealing NBA players' talent.",
     "difficulty": "easy",
@@ -308,12 +213,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What was the name of Ross's pet capuchin monkey on Friends?",
-    "choices": [
-      "Marcel",
-      "Bubbles",
-      "Abu",
-      "Clyde"
-    ],
+    "choices": ["Marcel", "Bubbles", "Abu", "Clyde"],
     "answer": 0,
     "fact": "Marcel ends up in show business, landing a role in the movie Outbreak 2.",
     "difficulty": "easy",
@@ -324,12 +224,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Which Seinfeld character famously shouts \"No soup for you!\"?",
-    "choices": [
-      "Newman",
-      "The Soup Nazi",
-      "Kramer",
-      "Mr. Pitt"
-    ],
+    "choices": ["Newman", "The Soup Nazi", "Kramer", "Mr. Pitt"],
     "answer": 1,
     "fact": "The Soup Nazi was reportedly inspired by a real New York soup vendor, Al Yeganeh.",
     "difficulty": "easy",
@@ -340,12 +235,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What's the name of Phoebe's most famous song on Friends?",
-    "choices": [
-      "\"Stinky Dog\"",
-      "\"Grumpy Cat\"",
-      "\"Smelly Cat\"",
-      "\"Sticky Shoes\""
-    ],
+    "choices": ["\"Stinky Dog\"", "\"Grumpy Cat\"", "\"Smelly Cat\"", "\"Sticky Shoes\""],
     "answer": 2,
     "fact": "Smelly Cat even got a music video in one episode, with Phoebe's vocals dubbed by another singer.",
     "difficulty": "easy",
@@ -356,12 +246,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Who directed Titanic (1997)?",
-    "choices": [
-      "Steven Spielberg",
-      "James Cameron",
-      "Ron Howard",
-      "Robert Zemeckis"
-    ],
+    "choices": ["Steven Spielberg", "James Cameron", "Ron Howard", "Robert Zemeckis"],
     "answer": 1,
     "fact": "Titanic became the first film to earn more than $1 billion at the worldwide box office.",
     "difficulty": "easy",
@@ -372,12 +257,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Which villain hunts Neo in The Matrix, calling him \"Mr. Anderson\"?",
-    "choices": [
-      "Agent Jones",
-      "Agent Smith",
-      "Cypher",
-      "The Architect"
-    ],
+    "choices": ["Agent Jones", "Agent Smith", "Cypher", "The Architect"],
     "answer": 1,
     "fact": "Agent Smith was played by Hugo Weaving, who later played Elrond in The Lord of the Rings.",
     "difficulty": "easy",
@@ -388,12 +268,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Which Fresh Prince character was famous for dancing to Tom Jones's \"It's Not Unusual\"?",
-    "choices": [
-      "Will",
-      "Uncle Phil",
-      "Carlton",
-      "Geoffrey"
-    ],
+    "choices": ["Will", "Uncle Phil", "Carlton", "Geoffrey"],
     "answer": 2,
     "fact": "Tom Jones himself guest-starred on the show, to Carlton's delight.",
     "difficulty": "easy",
@@ -404,12 +279,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Who was the principal of Bayside High on Saved by the Bell?",
-    "choices": [
-      "Mr. Belding",
-      "Mr. Feeny",
-      "Mr. Rooney",
-      "Mr. Hand"
-    ],
+    "choices": ["Mr. Belding", "Mr. Feeny", "Mr. Rooney", "Mr. Hand"],
     "answer": 0,
     "fact": "Mr. Belding greeted students with a cheerful \"Hey, hey, hey! What is going on here?\"",
     "difficulty": "easy",
@@ -420,12 +290,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "On Home Improvement, which neighbor's face was always half-hidden behind the fence?",
-    "choices": [
-      "Al",
-      "Kramer",
-      "Wilson",
-      "Steve Urkel"
-    ],
+    "choices": ["Al", "Kramer", "Wilson", "Steve Urkel"],
     "answer": 2,
     "fact": "Wilson's full face was never shown on the show; he was played by Earl Hindman.",
     "difficulty": "easy",
@@ -452,12 +317,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "According to Timon and Pumbaa in The Lion King, what does \"Hakuna Matata\" mean?",
-    "choices": [
-      "No worries",
-      "Good morning",
-      "Long live the king",
-      "Let's eat"
-    ],
+    "choices": ["No worries", "Good morning", "Long live the king", "Let's eat"],
     "answer": 0,
     "fact": "The song \"Hakuna Matata\" was written by Elton John and Tim Rice.",
     "difficulty": "easy",
@@ -468,12 +328,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "On Animaniacs, what are Pinky and the Brain always trying to do?",
-    "choices": [
-      "Take over the world",
-      "Escape the lab",
-      "Find the cheese",
-      "Get famous"
-    ],
+    "choices": ["Take over the world", "Escape the lab", "Find the cheese", "Get famous"],
     "answer": 0,
     "fact": "Their nightly exchange: \"What are we going to do tonight, Brain?\" \"Same thing we do every night...\"",
     "difficulty": "easy",
@@ -484,12 +339,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What is Kramer's first name on Seinfeld?",
-    "choices": [
-      "Cosmo",
-      "Kenny",
-      "Cosmos",
-      "Kevin"
-    ],
+    "choices": ["Cosmo", "Kenny", "Cosmos", "Kevin"],
     "answer": 0,
     "fact": "Kramer's first name was kept a secret for years until his mother let it slip in front of Jerry and George.",
     "difficulty": "medium",
@@ -500,12 +350,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Jurassic Park is set on a fictional island off the coast of Costa Rica. What's it called?",
-    "choices": [
-      "Isla Nublar",
-      "Isla Sorna",
-      "Skull Island",
-      "Isla Muerta"
-    ],
+    "choices": ["Isla Nublar", "Isla Sorna", "Skull Island", "Isla Muerta"],
     "answer": 0,
     "fact": "Isla Sorna, \"Site B,\" is the second island, featured in The Lost World (1997).",
     "difficulty": "medium",
@@ -516,12 +361,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Wayne's World's public-access show was broadcast from which Illinois town?",
-    "choices": [
-      "Naperville",
-      "Aurora",
-      "Joliet",
-      "Shermer"
-    ],
+    "choices": ["Naperville", "Aurora", "Joliet", "Shermer"],
     "answer": 1,
     "fact": "Wayne's World started as a recurring Saturday Night Live sketch with Mike Myers and Dana Carvey.",
     "difficulty": "medium",
@@ -548,12 +388,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "On Seinfeld, George often claims to work for which fake import/export company?",
-    "choices": [
-      "Kramerica Industries",
-      "Pendant Publishing",
-      "Vandelay Industries",
-      "Initech"
-    ],
+    "choices": ["Kramerica Industries", "Pendant Publishing", "Vandelay Industries", "Initech"],
     "answer": 2,
     "fact": "George claimed Vandelay Industries made latex products when faking a job search for unemployment.",
     "difficulty": "medium",
@@ -580,12 +415,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What is Agent Scully's first name on The X-Files?",
-    "choices": [
-      "Diana",
-      "Dana",
-      "Fox",
-      "Monica"
-    ],
+    "choices": ["Diana", "Dana", "Fox", "Monica"],
     "answer": 1,
     "fact": "Gillian Anderson's Scully is credited with inspiring many women to pursue science careers.",
     "difficulty": "medium",
@@ -596,12 +426,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Who is Buffy's Watcher (and school librarian) in Buffy the Vampire Slayer?",
-    "choices": [
-      "Rupert Giles",
-      "Xander Harris",
-      "Angel",
-      "Principal Snyder"
-    ],
+    "choices": ["Rupert Giles", "Xander Harris", "Angel", "Principal Snyder"],
     "answer": 0,
     "fact": "Giles was played by Anthony Stewart Head, known before Buffy for a series of coffee ads.",
     "difficulty": "medium",
@@ -612,12 +437,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In Pulp Fiction, Vincent and Mia win a twist contest at which restaurant?",
-    "choices": [
-      "Jack Rabbit Slim's",
-      "Big Kahuna Burger",
-      "Monster Joe's",
-      "Hawthorne Grill"
-    ],
+    "choices": ["Jack Rabbit Slim's", "Big Kahuna Burger", "Monster Joe's", "Hawthorne Grill"],
     "answer": 0,
     "fact": "The dance was set to Chuck Berry's \"You Never Can Tell.\"",
     "difficulty": "medium",
@@ -628,12 +448,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Clueless is a loose modern update of which Jane Austen novel?",
-    "choices": [
-      "Pride and Prejudice",
-      "Persuasion",
-      "Emma",
-      "Sense and Sensibility"
-    ],
+    "choices": ["Pride and Prejudice", "Persuasion", "Emma", "Sense and Sensibility"],
     "answer": 2,
     "fact": "Like Emma Woodhouse, Cher is a well-meaning matchmaker who misreads everyone, herself included.",
     "difficulty": "medium",
@@ -644,12 +459,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "On Rugrats, what is Chuckie's last name?",
-    "choices": [
-      "Finster",
-      "Pickles",
-      "DeVille",
-      "Carmichael"
-    ],
+    "choices": ["Finster", "Pickles", "DeVille", "Carmichael"],
     "answer": 0,
     "fact": "Chuckie was raised by his single dad, Chas, who was just as nervous as his son.",
     "difficulty": "medium",
@@ -660,12 +470,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Which Looney Tunes character made her debut in Space Jam (1996)?",
-    "choices": [
-      "Petunia Pig",
-      "Granny",
-      "Lola Bunny",
-      "Penelope Pussycat"
-    ],
+    "choices": ["Petunia Pig", "Granny", "Lola Bunny", "Penelope Pussycat"],
     "answer": 2,
     "fact": "Lola was created for Space Jam as a love interest for Bugs Bunny.",
     "difficulty": "medium",
@@ -676,12 +481,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In The Matrix, what is Neo's real name?",
-    "choices": [
-      "John Anderson",
-      "Thomas Neon",
-      "Keanu Smith",
-      "Thomas Anderson"
-    ],
+    "choices": ["John Anderson", "Thomas Neon", "Keanu Smith", "Thomas Anderson"],
     "answer": 3,
     "fact": "By day Thomas Anderson works as a programmer; by night he's the hacker known as Neo.",
     "difficulty": "medium",
@@ -692,12 +492,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Backstage in Wayne's World, which rock star do Wayne and Garth bow to while chanting \"We're not worthy!\"?",
-    "choices": [
-      "Ozzy Osbourne",
-      "Alice Cooper",
-      "Steven Tyler",
-      "Meat Loaf"
-    ],
+    "choices": ["Ozzy Osbourne", "Alice Cooper", "Steven Tyler", "Meat Loaf"],
     "answer": 1,
     "fact": "Alice Cooper also gives the duo an unexpected history lesson about Milwaukee.",
     "difficulty": "medium",
@@ -708,12 +503,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What's the name of the Banks family's butler on The Fresh Prince of Bel-Air?",
-    "choices": [
-      "Geoffrey",
-      "Jeeves",
-      "Alfred",
-      "Niles"
-    ],
+    "choices": ["Geoffrey", "Jeeves", "Alfred", "Niles"],
     "answer": 0,
     "fact": "Geoffrey was played by Joseph Marcell, who is British, like the character.",
     "difficulty": "medium",
@@ -724,12 +514,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What is Jerry's apartment number on Seinfeld?",
-    "choices": [
-      "3B",
-      "4C",
-      "2D",
-      "5A"
-    ],
+    "choices": ["3B", "4C", "2D", "5A"],
     "answer": 3,
     "fact": "Jerry's address on the show was 129 West 81st Street, on Manhattan's Upper West Side.",
     "difficulty": "hard",
@@ -740,12 +525,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "On Friends, what is Chandler Bing's embarrassing middle name?",
-    "choices": [
-      "Marion",
-      "Leslie",
-      "Muriel",
-      "Shirley"
-    ],
+    "choices": ["Marion", "Leslie", "Muriel", "Shirley"],
     "answer": 2,
     "fact": "Chandler hated Thanksgiving because his parents announced their divorce over Thanksgiving dinner.",
     "difficulty": "hard",
@@ -756,12 +536,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Homer Simpson works as a safety inspector in which sector of the Springfield Nuclear Power Plant?",
-    "choices": [
-      "Sector 5B",
-      "Sector 7G",
-      "Sector 9F",
-      "Sector 3D"
-    ],
+    "choices": ["Sector 5B", "Sector 7G", "Sector 9F", "Sector 3D"],
     "answer": 1,
     "fact": "Despite his job title, Homer is famously the plant's biggest safety hazard.",
     "difficulty": "hard",
@@ -772,12 +547,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What is Lieutenant Dan's last name in Forrest Gump?",
-    "choices": [
-      "Curran",
-      "Blue",
-      "Taylor",
-      "McNamara"
-    ],
+    "choices": ["Curran", "Blue", "Taylor", "McNamara"],
     "answer": 2,
     "fact": "Gary Sinise, who played Lt. Dan, later founded a charity supporting real veterans.",
     "difficulty": "hard",
@@ -788,12 +558,7 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What is Screech's real first and last name on Saved by the Bell?",
-    "choices": [
-      "Stuart Minkus",
-      "Samuel Powers",
-      "Samuel Diamond",
-      "Steven Powers"
-    ],
+    "choices": ["Stuart Minkus", "Samuel Powers", "Samuel Diamond", "Steven Powers"],
     "answer": 1,
     "fact": "Screech was played by Dustin Diamond, who stayed with the franchise through several spinoffs.",
     "difficulty": "hard",

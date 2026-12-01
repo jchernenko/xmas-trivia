@@ -1,7 +1,7 @@
 # Project spec
 
 ## What it is
-A touchscreen trivia station for a 90's-Christmas-themed house party (~20 guests). Guests walk up, see the scoreboard, pick a category, play a quick 10-question round, and enter their initials to get on the board.
+A touchscreen trivia station for a 90's-Christmas-themed house party (~20 guests). Guests walk up, see the scoreboard, pick a category, play a quick 15-question round, and enter their initials to get on the board.
 
 ## Type
 - [x] **Prototype**: one-night event, no real users' personal data (3-letter initials only). Simplest stack, lighter rules (secrets and spend limits still apply).
@@ -10,7 +10,7 @@ Runs on an all-in-one touchscreen PC (Windows 10, with speakers) as a local web 
 
 ## v1 features
 1. **Attract / scoreboard screen**: rotating top-10 boards (overall + per category), falling snow, "TOUCH TO PLAY". Returns here after ~60s of no touches.
-2. **Category pick + round**: 4 categories: General 90's, Music, TV & Movies, 90's Christmas (bonus). 10 random questions per round, 4 answer buttons, 15s timer, speed-based scoring, no repeats within a round.
+2. **Category pick + round**: 4 categories: General 90's, Music, TV & Movies, 90's Christmas, plus **Mixtape** (draws from all four, its own board). 15 random questions per round (same for everyone, so scores compare directly; max 3,000), 4 answer buttons, 15s timer, speed-based scoring, no repeats within a round.
 3. **Music round question types** (mixed in one round):
    - *Clip*: plays a ~5s intro from a guest-supplied MP3 → guess song/artist (multiple choice).
    - *Voice*: a comic ElevenLabs voice (deadpan, butler, dramatic, trailer) reads an overly literal description of the song, never the lyrics → guess the song.
@@ -26,7 +26,7 @@ Runs on an all-in-one touchscreen PC (Windows 10, with speakers) as a local web 
 ## Data
 - `src/data/questions/<category>.json` (bundled): id, category, type (`mc` | `clip` | `voice`), prompt, choices[4], answer, fact, script?, voiceStyle?, audio?
 - `scores` (browser localStorage on the kiosk, exportable as JSON): initials, category, score, timestamp
-- Target pool: ~50 questions per category (Music: ~15 clips, ~15 lyric voice, ~20 standard)
+- Target pool: ~70 questions per category so 15-question rounds rarely repeat (Music: standard + ~15 voice, + clips if supplied)
 
 ## Auth
 None for players. Admin panel behind a hidden gesture + PIN (it's a party, not a bank).

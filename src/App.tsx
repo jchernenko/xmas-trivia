@@ -114,7 +114,7 @@ export function App() {
             category={screen.category}
             questions={screen.questions}
             onDone={(score, correct) => {
-              const verdict = verdictFor(correct);
+              const verdict = verdictFor(correct, screen.questions.length);
               playUrl(verdict.url, undefined, readingMs(verdict.text));
               setScreen({
                 name: "initials",

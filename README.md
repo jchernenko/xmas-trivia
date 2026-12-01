@@ -1,6 +1,6 @@
 # Totally 90's Xmas Trivia
 
-A touchscreen trivia station for a 90's-Christmas house party. Guests walk up to the scoreboard, pick a category (General 90's, Music, TV & Movies, 90's Christmas), play a 10-question timed round, and put their initials on the board. Win95-meets-Christmas look. Runs fully offline: questions and voice audio are bundled at build time.
+A touchscreen trivia station for a 90's-Christmas house party. Guests walk up to the scoreboard, pick a category (General 90's, Music, TV & Movies, 90's Christmas, or Mixtape, which draws from all four), play a 15-question timed round, and put their initials on the board. Win95-meets-Christmas look. Runs fully offline: questions and voice audio are bundled at build time.
 
 See `SPEC.md` for the full scope.
 

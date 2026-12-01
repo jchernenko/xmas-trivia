@@ -4,7 +4,14 @@ import { Win } from "../components/Win";
 import { topScores } from "../game/scores";
 import type { Category, ScoreEntry } from "../types";
 
-const BOARDS: (Category | "all")[] = ["all", "general", "music", "tvmovies", "christmas"];
+const BOARDS: (Category | "all")[] = [
+  "all",
+  "general",
+  "music",
+  "tvmovies",
+  "christmas",
+  "mixtape",
+];
 
 export function Attract({ scores, onPlay }: { scores: ScoreEntry[]; onPlay: () => void }) {
   const [i, setI] = useState(0);
@@ -26,7 +33,7 @@ export function Attract({ scores, onPlay }: { scores: ScoreEntry[]; onPlay: () =
       <button className="btn btn-huge blink">▶ TOUCH TO PLAY</button>
       <div className="marquee">
         <span>
-          ★ Welcome to the information superhighway ★ Pick a category, answer 10 questions, get on
+          ★ Welcome to the information superhighway ★ Pick a category, answer 15 questions, get on
           the board ★ Faster answers = more points ★ Don't have a cow, man ★
         </span>
       </div>
