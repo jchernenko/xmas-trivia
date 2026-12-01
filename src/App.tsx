@@ -6,23 +6,35 @@ import { pickRound, roundConfig, type RoundConfig } from "./game/engine";
 import {
   addScore,
   loadDisabled,
+  loadHeckles,
   loadMuted,
   loadRecent,
   loadScores,
+  isNewChampion,
   mergeScores,
   missingFrom,
   pushRecent,
   resetScores,
   saveDisabled,
+  saveHeckles,
   saveMuted,
   saveRecent,
   saveScores,
 } from "./game/scores";
 import { fetchState, postScore, putDisabled, putRecent, resetRemoteScores } from "./game/remote";
-import { playUrl, readingMs, setKids, setMuted, setNaughty, type Line } from "./audio/media";
+import {
+  pickLine,
+  playUrl,
+  readingMs,
+  setKids,
+  setMuted,
+  setNaughty,
+  type Line,
+} from "./audio/media";
 import { verdictFor } from "./game/host";
 import { sfx } from "./audio/sfx";
 import { Admin } from "./screens/Admin";
+import { Ceremony } from "./screens/Ceremony";
 import { Attract } from "./screens/Attract";
 import { Initials } from "./screens/Initials";
 import { Kids } from "./screens/Kids";
@@ -50,8 +62,9 @@ type Screen =
       total: number;
       verdict: Line;
     }
-  | { name: "results"; entry: ScoreEntry }
-  | { name: "admin" };
+  | { name: "results"; entry: ScoreEntry; champion: Line | null }
+  | { name: "admin" }
+  | { name: "ceremony"; mode: "nice" | "naughty" };
 
 /** No touches for this long sends the kiosk back to the scoreboard. */
 const IDLE_MS = 90_000;
@@ -61,6 +74,7 @@ export function App() {
   const [scores, setScores] = useState<ScoreEntry[]>(() => loadScores());
   const [disabled, setDisabled] = useState<string[]>(() => loadDisabled());
   const [muted, setMutedState] = useState(() => loadMuted());
+  const [heckles, setHeckles] = useState(() => loadHeckles());
 
   useEffect(() => setMuted(muted), [muted]);
 
@@ -94,7 +108,7 @@ export function App() {
 
   // Idle reset (not in admin, so the host can take their time there).
   useEffect(() => {
-    if (screen.name === "attract" || screen.name === "admin") return;
+    if (screen.name === "attract" || screen.name === "admin" || screen.name === "ceremony") return;
     let id = window.setTimeout(home, IDLE_MS);
     const reset = () => {
       window.clearTimeout(id);
@@ -142,7 +156,9 @@ export function App() {
     <div className="desktop">
       <Snow />
       <main className="stage">
-        {screen.name === "attract" && <Attract scores={scores} onPlay={goPick} onKids={goKids} />}
+        {screen.name === "attract" && (
+          <Attract scores={scores} onPlay={goPick} onKids={goKids} heckles={heckles} />
+        )}
         {screen.name === "kids" && (
           <Kids
             onPick={startRound}
@@ -193,16 +209,25 @@ export function App() {
                 correct: screen.correct,
                 at: Date.now(),
               };
-              setScores(addScore(entry));
+              const all = addScore(entry);
+              setScores(all);
               void postScore(entry);
-              sfx.fanfare();
-              setScreen({ name: "results", entry });
+              // Taking #1 on a board (with someone to dethrone) sets off the champion alert.
+              const champ = isNewChampion(all, entry);
+              const champion = champ ? pickLine("santa", "champion") : null;
+              if (champion) {
+                sfx.fanfare();
+                window.setTimeout(() => sfx.fanfare(), 700);
+                playUrl(champion.url, undefined, readingMs(champion.text));
+              } else sfx.fanfare();
+              setScreen({ name: "results", entry, champion });
             }}
           />
         )}
         {screen.name === "results" && (
           <Results
             entry={screen.entry}
+            champion={screen.champion}
             scores={scores}
             onDone={home}
             onAgain={() =>
@@ -228,12 +253,21 @@ export function App() {
               setScores([]);
               void resetRemoteScores();
             }}
+            heckles={heckles}
+            onToggleHeckles={() => {
+              saveHeckles(!heckles);
+              setHeckles(!heckles);
+            }}
             onToggleMute={() => {
               saveMuted(!muted);
               setMutedState(!muted);
             }}
             onClose={home}
+            onCeremony={(mode) => setScreen({ name: "ceremony", mode })}
           />
+        )}
+        {screen.name === "ceremony" && (
+          <Ceremony scores={scores} mode={screen.mode} onDone={home} />
         )}
       </main>
       <Taskbar

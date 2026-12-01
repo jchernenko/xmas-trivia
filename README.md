@@ -32,6 +32,11 @@ Audio scripts skip files that already exist, so re-running only pays for new lin
 - **Hosts:** Santa opens each round, interjects (3-in-a-row streak, 3 wrong in a row, halfway) and gives the nice/naughty verdict. His elf MC Jingles reads every question and reacts to answers. Their lines are in `src/data/lines.json`; every line is also shown as a subtitle, which is the fallback when a recording is missing.
 - **Quips:** 38 questions have their own joke (a Nice and a Naughty version) in `src/data/quips.json`. It plays right after the answer, in place of the usual reaction. Record with `npm run audio:quips`.
 - **Kids' Corner:** a 🧸 button on the scoreboard opens two age groups, Little Elves (4–7) and Big Elves (8–12), each with its own questions (`kidslittle.json`, `kidsbig.json`) and scoreboard. Kids' rounds are 10 questions at 25 seconds each, always Nice, with gentle Santa/elf lines (`src/data/lines-kids.json`) and no quips. For Little Elves, MC Jingles reads each answer choice aloud and its button lights up (`src/assets/audio/choice/`).
+- **Snowball:** one random question per round (never the first two or the last) is worth double, announced by Santa.
+- **Ask an Elf:** once per round, a 50/50 button takes away two wrong answers.
+- **New Champion alert:** taking #1 on a board from someone else sets off a fanfare, a flashing banner and Santa.
+- **Heckles:** while nobody's playing, MC Jingles calls people over about every 3–4 minutes and shows the champ to beat. Heckles are always clean (there's no naughty version), and the admin panel can turn them off.
+- **Awards ceremony:** in the admin panel, start the North Pole Trivia Awards (Nice or Naughty script). Santa presents each category champion, Most Rounds Played, the Lump of Coal (lowest grown-up score, never a kid) and the Grand Champion. Tap to skip ahead. Script: `src/data/ceremony.json`.
 - **Nice / Naughty mode:** players pick it on the category screen. Switching to Naughty asks a quick grown-up math question (e.g. 17 × 6). It resets to Nice whenever the kiosk returns to the scoreboard, and a 😈 shows in the taskbar while it's on. It swaps Santa and MC Jingles to the R-rated lines in `src/data/lines-naughty.json` (questions don't change).
 - **Voices:** set `voices.santa`, `voices.elf` and `styleVoices` in `scripts/audio-config.json`.
 - **Running the audio scripts in a Claude Code cloud session:** prefix with `NODE_USE_ENV_PROXY=1` so Node's `fetch` goes through the sandbox proxy, and set `ELEVENLABS_API_KEY=proxy-injected`. The proxy supplies the real key.
@@ -45,12 +50,18 @@ Audio scripts skip files that already exist, so re-running only pays for new lin
 
 ## At the party (Windows 10 kiosk)
 
-1. Install Node 22 on the PC and copy the repo over. Run `npm ci` once.
-2. Start it: `npm start`. This builds the game and runs the kiosk server on http://localhost:4173. Leave that window open.
-3. Open Edge full screen: `msedge --kiosk http://localhost:4173 --edge-kiosk-type=fullscreen`.
+1. Install Node 22 on the PC and copy the repo over.
+2. **Set your own admin PIN** (the default, 1225, is easy to guess): create a file named `.env.local` in the project folder containing one line, `VITE_ADMIN_PIN=` followed by your 4 digits. It's read when the game is built and never committed.
+3. Double-click **`START TRIVIA.bat`**. The first time, it installs everything. Then it starts the game server in its own window (leave it open) and opens Edge full screen on the game.
+   - Manual alternative: `npm start`, then `msedge --kiosk http://localhost:4173 --edge-kiosk-type=fullscreen`.
+4. Quit with a keyboard: Alt+F4 closes Edge, then close the server window.
+
+**Before guests arrive:** test as much as you like, then open the admin panel and use **🗑️ Reset scores** (it asks to confirm, and keeps a dated backup of what it wiped).
+
+**Kiosk PC checklist:** pause Windows Update for a week, set sleep and screen-off to Never, turn on Focus Assist so notifications don't pop over the game, set the volume high, and keep a USB keyboard hidden nearby.
 
 **Scores are saved to disk** in `data/state.json`: every new score is written straight away, along with disabled questions and the "recently shown" list. They survive Edge crashing or closing (kiosk mode is a private window that forgets its own storage), a closed window and a reboot. A `.bak` copy of the previous version sits next to it, and "Reset scores" first saves a dated `scores-reset-*.json`. If the server is ever unreachable, the game keeps scores in the browser and sends them to the server on the next start. The server only listens on the PC itself (localhost), so nothing else on the Wi-Fi can reach it. To keep the scores after the party, copy the `data/` folder.
 
-**Admin panel:** hold the taskbar clock for 3 seconds, then enter the PIN. From there you can mute, export or reset scores, and disable a bad question.
+**Admin panel:** hold the taskbar clock for 3 seconds, then enter the PIN. From there you can start the awards ceremony, turn heckles off, mute, export or reset scores, and disable a bad question.
 
 Scores live in the kiosk browser's local storage. Export them before clearing browser data.

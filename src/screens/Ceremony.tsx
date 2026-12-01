@@ -1,0 +1,82 @@
+import { useEffect, useMemo, useState } from "react";
+import { Speech } from "../components/Speech";
+import { Win } from "../components/Win";
+import { ceremonyLine, playUrl, readingMs, stopSpeech } from "../audio/media";
+import { sfx } from "../audio/sfx";
+import { buildAwards } from "../game/awards";
+import type { ScoreEntry } from "../types";
+
+const REVEAL_HOLD_MS = 5000;
+
+/**
+ * The North Pole Trivia Awards: Santa announces each award, a drumroll plays, the winner's
+ * initials appear big. Started from the admin panel; tap anywhere to skip ahead.
+ */
+export function Ceremony({
+  scores,
+  mode,
+  onDone,
+}: {
+  scores: ScoreEntry[];
+  mode: "nice" | "naughty";
+  onDone: () => void;
+}) {
+  const awards = useMemo(() => buildAwards(scores), [scores]);
+  const [step, setStep] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  const award = awards[step];
+  const line = ceremonyLine(mode, award.key);
+
+  const next = () => {
+    stopSpeech();
+    if (step + 1 >= awards.length) onDone();
+    else {
+      setRevealed(false);
+      setStep((s) => s + 1);
+    }
+  };
+
+  useEffect(() => {
+    let t = 0;
+    const reveal = () => {
+      if (!award.winner) {
+        t = window.setTimeout(next, 1500);
+        return;
+      }
+      sfx.drumroll();
+      t = window.setTimeout(() => {
+        setRevealed(true);
+        sfx.fanfare();
+        t = window.setTimeout(next, REVEAL_HOLD_MS);
+      }, 1600);
+    };
+    playUrl(line?.url, reveal, line ? readingMs(line.text) : 0);
+    return () => {
+      window.clearTimeout(t);
+      stopSpeech();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per award
+  }, [step]);
+
+  return (
+    <div className="screen center" onClick={next}>
+      <Win title="AWARDS.EXE" icon="🎤" tone="red" className="ceremony-win">
+        <div className="ceremony-trophy">
+          {award.key === "coal" ? "🪨" : award.key === "outro" ? "🎄" : "🏆"}
+        </div>
+        {line && <Speech line={line} big />}
+        <div className={revealed ? "ceremony-winner shown" : "ceremony-winner"}>
+          {award.winner && revealed && (
+            <>
+              <span className="ceremony-initials">{award.winner.initials}</span>
+              <span className="ceremony-detail">{award.winner.detail}</span>
+            </>
+          )}
+        </div>
+        <p className="tap-next">
+          Award {step + 1} of {awards.length} · tap to skip ▸
+        </p>
+      </Win>
+    </div>
+  );
+}

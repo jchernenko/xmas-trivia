@@ -77,4 +77,23 @@ export function scoreAnswer(correct: boolean, msLeft: number, totalMs = QUESTION
   return BASE_POINTS + Math.round(MAX_SPEED_BONUS * frac);
 }
 
-export const MAX_ROUND_SCORE = ROUND_LENGTH * (BASE_POINTS + MAX_SPEED_BONUS);
+/** The Snowball question counts double. */
+export const SNOWBALL_MULTIPLIER = 2;
+/** Best possible round: every answer instant, including the Snowball. */
+export const MAX_ROUND_SCORE =
+  (ROUND_LENGTH + SNOWBALL_MULTIPLIER - 1) * (BASE_POINTS + MAX_SPEED_BONUS);
+
+/** Which question (0-based) is the Snowball: never the first two or the last. */
+export function pickSnowball(length: number, rng: Rng = Math.random): number {
+  if (length < 4) return -1;
+  return 2 + Math.floor(rng() * (length - 3));
+}
+
+/** Ask an Elf: two wrong answers (displayed positions) to take away. */
+export function fiftyFifty(answer: number, choices: number, rng: Rng = Math.random): number[] {
+  const wrong = shuffle(
+    Array.from({ length: choices }, (_, i) => i).filter((i) => i !== answer),
+    rng,
+  );
+  return wrong.slice(0, Math.max(0, choices - 2)).sort();
+}

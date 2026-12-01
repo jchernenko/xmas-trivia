@@ -28,6 +28,15 @@
     "naughty": [
       "Ho ho ho... well. Let's just say the elves will be stocking up on coal. Enter your initials anyway!",
       "Ho ho hmm. Naughty list. But hey, there's always next Christmas! Enter your initials."
+    ],
+    "champion": [
+      "Ho ho ho! STOP EVERYTHING! We have a NEW CHAMPION! Somebody get this elf a trophy!",
+      "Ho ho ho! Number one! Move over, Rudolph. There's a new star at the North Pole!",
+      "Well, look at that! A brand-new champion! The old one is going to need a hot cocoa and a hug."
+    ],
+    "snowball": [
+      "Ho ho ho! SNOWBALL! This next one is worth double points!",
+      "Snowball incoming! Get this one right and it counts twice!"
     ]
   },
   "elf": {
@@ -52,6 +61,21 @@
       "Hello? McFly? Time's up!",
       "Too slow, yo! Time's up!",
       "Earth to player! Time's up!"
+    ],
+    "lifeline": [
+      "Psst! I'll get rid of two wrong ones. You owe me a cookie.",
+      "Elf to the rescue! Two wrong answers, gone!",
+      "Okay, okay, I'll help. But this stays between us and Santa."
+    ],
+    "heckle": [
+      "Hey you! Yeah, you with the eggnog! Think you can beat the champ? Come prove it!",
+      "Psst! Over here! Ten bucks says you can't name Kevin's mean older brother.",
+      "This trivia isn't going to play itself, people! Well... technically it could. But that's sad.",
+      "Attention party people! The high score is up for grabs! Step right up!",
+      "Kids! Come play Kids' Corner! Santa's watching, and he loves smart cookies!",
+      "Is this thing on? Hello? Anybody remember the nineties? Come show me!",
+      "I've been standing here all night. Elves have feelings too. Come play with me!",
+      "Hey! Somebody tell the champ their score is looking very beatable from here."
     ]
   }
 }

@@ -14,6 +14,7 @@ import lines from "../data/lines.json";
 import naughtyLines from "../data/lines-naughty.json";
 import kidLines from "../data/lines-kids.json";
 import quips from "../data/quips.json";
+import ceremony from "../data/ceremony.json";
 
 const files = import.meta.glob<string>("../assets/audio/**/*.mp3", {
   eager: true,
@@ -75,6 +76,13 @@ export function quipFor(questionId: string): Line | undefined {
     text: q[mode],
     url: byPath.get(`host/quip-${questionId}-${mode}.mp3`),
   };
+}
+
+/** A line from the awards ceremony script (src/data/ceremony.json). */
+export function ceremonyLine(mode: "nice" | "naughty", key: string): Line | undefined {
+  const text = (ceremony[mode] as Record<string, string>)[key];
+  if (!text) return undefined;
+  return { speaker: "santa", text, url: byPath.get(`host/ceremony-${mode}-${key}.mp3`) };
 }
 
 export const promptUrl = (questionId: string) => byPath.get(`prompt/${questionId}.mp3`);

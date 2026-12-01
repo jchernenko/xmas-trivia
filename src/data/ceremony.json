@@ -1,0 +1,30 @@
+{
+  "nice": {
+    "intro": "Ho ho ho! Gather round, everybody! It's time for the North Pole Trivia Awards! Santa has checked his list, and he's checked it twice!",
+    "general": "The award for General Nineties champion goes to...",
+    "tvmovies": "The award for TV and Movies champion goes to...",
+    "music": "The award for Music champion, the one with the best ears at the party, goes to...",
+    "christmas": "The award for Nineties Christmas champion goes to...",
+    "mixtape": "The award for Mixtape champion, master of everything, goes to...",
+    "kidslittle": "And now, our Little Elves champion! Ho ho ho! Give it up for...",
+    "kidsbig": "And our Big Elves champion is...",
+    "hobby": "The award for Most Rounds Played. This elf just could not stop! The Santa's Little Helper award goes to...",
+    "coal": "And the award for... most room for improvement. Santa's Lump of Coal award goes to...",
+    "overall": "And now, the big one. The Grand Champion of the North Pole Trivia Awards is...",
+    "outro": "Ho ho ho! Congratulations to all our winners! Thanks for playing, everybody, and Merry Christmas!"
+  },
+  "naughty": {
+    "intro": "Ho ho ho! Put your drinks down! Okay, don't. It's time for the North Pole Trivia Awards, where Santa judges you harder than your mother-in-law!",
+    "general": "General Nineties champion. Knows everything about Pogs and absolutely nothing about moderation. It's...",
+    "tvmovies": "TV and Movies champion. Spent the nineties on the couch and it finally paid off. It's...",
+    "music": "Music champion. Still owns a Discman, probably still owns that Hootie CD. It's...",
+    "christmas": "Nineties Christmas champion. Has watched Home Alone more times than they've called their mother. It's...",
+    "mixtape": "Mixtape champion. A little bit of everything, just like their love life. It's...",
+    "kidslittle": "And our Little Elves champion. Everyone be nice, there are children present. It's...",
+    "kidsbig": "And our Big Elves champion. Smarter than half the adults here. Not hard tonight. It's...",
+    "hobby": "Most Rounds Played. This person has stood at the trivia machine all night. Somebody check on them. The Get a Life award goes to...",
+    "coal": "And the Lump of Coal award, for the lowest score of the night. Honestly, impressive. You'd get more right guessing blindfolded. It goes to...",
+    "overall": "And the Grand Champion of the whole damn party, the biggest know-it-all under this roof, is...",
+    "outro": "Ho ho ho! That's the show! Congratulations, winners. Losers: the bar is still open. Merry Christmas, you animals!"
+  }
+}

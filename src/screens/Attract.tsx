@@ -1,8 +1,15 @@
 import { useEffect, useState } from "react";
 import { Board } from "../components/Board";
+import { Speech } from "../components/Speech";
 import { Win } from "../components/Win";
+import { pickLine, playUrl, readingMs, stopSpeech, type Line } from "../audio/media";
 import { topScores } from "../game/scores";
 import type { Category, ScoreEntry } from "../types";
+
+/** MC Jingles calls people over about every 3–4 minutes while nobody is playing. */
+const HECKLE_FIRST_MS = 75_000;
+const HECKLE_EVERY_MS = 180_000;
+const HECKLE_JITTER_MS = 60_000;
 
 const BOARDS: (Category | "all")[] = [
   "all",
@@ -19,10 +26,13 @@ export function Attract({
   scores,
   onPlay,
   onKids,
+  heckles,
 }: {
   scores: ScoreEntry[];
   onPlay: () => void;
   onKids: () => void;
+  /** MC Jingles calling people over (turned off in the admin panel). */
+  heckles: boolean;
 }) {
   const [i, setI] = useState(0);
   useEffect(() => {
@@ -30,6 +40,34 @@ export function Attract({
     return () => window.clearInterval(id);
   }, []);
   const cat = BOARDS[i];
+
+  const [heckle, setHeckle] = useState<Line | null>(null);
+  useEffect(() => {
+    if (!heckles) return;
+    let timer = 0;
+    let hide = 0;
+    const schedule = (ms: number) => {
+      timer = window.setTimeout(() => {
+        const line = pickLine("elf", "heckle");
+        setHeckle(line);
+        playUrl(
+          line.url,
+          () => {
+            hide = window.setTimeout(() => setHeckle(null), 2500);
+          },
+          readingMs(line.text),
+        );
+        schedule(HECKLE_EVERY_MS + Math.random() * HECKLE_JITTER_MS);
+      }, ms);
+    };
+    schedule(HECKLE_FIRST_MS);
+    return () => {
+      window.clearTimeout(timer);
+      window.clearTimeout(hide);
+      stopSpeech();
+    };
+  }, [heckles]);
+  const champ = topScores(scores, "all")[0];
 
   return (
     <div className="screen attract" onClick={onPlay}>
@@ -40,6 +78,16 @@ export function Attract({
       <Win title="HISCORES.EXE" icon="🏆" tone="green" className="attract-win">
         <Board entries={topScores(scores, cat)} category={cat} />
       </Win>
+      {heckle && (
+        <div className="heckle">
+          <Speech line={heckle} />
+          {champ && (
+            <p className="heckle-champ">
+              👑 Champ to beat: <b>{champ.initials}</b> with {champ.score.toLocaleString()}
+            </p>
+          )}
+        </div>
+      )}
       <div className="attract-buttons">
         <button className="btn btn-huge blink">▶ TOUCH TO PLAY</button>
         <button

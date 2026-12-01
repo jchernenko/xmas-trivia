@@ -761,3 +761,146 @@ body {
 .kids-tile .pick-icon {
   font-size: clamp(72px, 8vw, 150px);
 }
+
+/* ---------- snowball & lifeline ---------- */
+.round-win.snowball {
+  box-shadow:
+    0 0 0 6px #fff,
+    0 0 40px 12px rgba(160, 220, 255, 0.9),
+    inset -2px -2px 0 var(--shadow),
+    inset 2px 2px 0 var(--hi);
+}
+.snowball-banner {
+  margin-top: 0.5em;
+  padding: 0.3em;
+  text-align: center;
+  font-family: var(--pixel);
+  font-size: clamp(14px, 1.3vw, 24px);
+  color: var(--navy-a);
+  background: repeating-linear-gradient(45deg, #e6f6ff 0 12px, #fff 12px 24px);
+  border: 2px solid var(--navy-a);
+  animation: blink 1s steps(1) infinite;
+}
+.lifeline-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  margin-top: 0.6em;
+  min-height: 56px;
+}
+.lifeline-row .speech {
+  flex: 1;
+  margin: 0;
+}
+.btn.lifeline {
+  white-space: nowrap;
+}
+.answer.gone {
+  visibility: hidden;
+}
+
+/* ---------- new champion ---------- */
+.champion-banner {
+  text-align: center;
+  font-family: var(--pixel);
+  font-size: clamp(20px, 2.4vw, 44px);
+  color: var(--gold);
+  background: var(--red-a);
+  padding: 0.4em;
+  margin-bottom: 0.4em;
+  text-shadow: 3px 3px 0 #000;
+  animation: champ 0.5s steps(2) infinite;
+}
+@keyframes champ {
+  50% {
+    background: var(--green-a);
+    color: #fff;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .champion-banner {
+    animation: none;
+  }
+}
+
+/* ---------- heckles ---------- */
+.heckle {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translateX(-50%);
+  width: min(900px, 90vw);
+  z-index: 3;
+  animation: pop 0.25s ease-out;
+}
+.heckle .speech {
+  font-size: 1.5em;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.4);
+}
+.heckle-champ {
+  margin: 0.3em 0 0;
+  text-align: center;
+  color: #fff;
+  font-size: 1.4em;
+  text-shadow: 2px 2px 0 #000;
+}
+@keyframes pop {
+  from {
+    transform: translateX(-50%) scale(0.6);
+  }
+}
+.attract {
+  position: relative;
+}
+
+/* ---------- awards ceremony ---------- */
+.ceremony-win {
+  width: min(1100px, 94vw);
+  text-align: center;
+}
+.ceremony-trophy {
+  font-size: clamp(70px, 8vw, 150px);
+  line-height: 1.1;
+}
+.ceremony-winner {
+  min-height: 2.6em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(30px, 4vw, 72px);
+}
+.ceremony-winner.shown {
+  animation: pop-in 0.4s ease-out;
+}
+@keyframes pop-in {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+.ceremony-initials {
+  font-family: var(--pixel);
+  color: var(--red-a);
+  text-shadow: 4px 4px 0 var(--gold);
+}
+.ceremony-detail {
+  font-size: 0.45em;
+}
+
+/* Results must always fit above the taskbar, champion banner included. */
+.results-win {
+  max-height: 100%;
+}
+.results-win .rank-line {
+  margin-bottom: 0.3em;
+}
+.results-win .board-list {
+  font-size: 1.1em;
+  line-height: 1.15;
+}
+.results-win.champion .board-list {
+  font-size: 0.95em;
+}
+.results-win .row-end {
+  margin-top: 0.5em;
+}

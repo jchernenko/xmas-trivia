@@ -115,6 +115,15 @@ if (cmd === "voices") {
       }
     }
   }
+} else if (cmd === "ceremony") {
+  const cer = JSON.parse(readFileSync(join(root, "src/data/ceremony.json"), "utf8"));
+  const dir = join(root, "src/assets/audio/host");
+  mkdirSync(dir, { recursive: true });
+  const voice = need(config.voices.santa, "voices.santa");
+  for (const [mode, lines] of Object.entries(cer)) {
+    for (const [key, text] of Object.entries(lines))
+      await tts(voice, text, join(dir, `ceremony-${mode}-${key}.mp3`), STYLE_SETTINGS.santa);
+  }
 } else if (cmd === "quips") {
   const quips = JSON.parse(readFileSync(join(root, "src/data/quips.json"), "utf8"));
   const dir = join(root, "src/assets/audio/host");
@@ -154,6 +163,6 @@ if (cmd === "voices") {
   }
 } else {
   console.log(
-    "Usage: node scripts/gen-audio.mjs voices | audition [dir] | host | quips | questions",
+    "Usage: node scripts/gen-audio.mjs voices | audition [dir] | host | quips | ceremony | questions",
   );
 }

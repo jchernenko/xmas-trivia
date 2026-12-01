@@ -28,6 +28,15 @@
     "naughty": [
       "Ho ho ho... oh honey, no. That was a hot mess. Naughty list. Enter your initials so we can all laugh at them later.",
       "Wow. Just wow. You're getting coal, a breathalyzer, and a ride home. Enter your initials."
+    ],
+    "champion": [
+      "Ho ho HOLY CRAP! We have a NEW CHAMPION! Somebody pour this genius a drink!",
+      "New number one! Mrs. Claus says she hasn't seen a performance like that from Santa since 1992.",
+      "A new champion! The old champ just went from the nice list straight to the sad list. Pour one out."
+    ],
+    "snowball": [
+      "SNOWBALL! Double points on this one. Don't screw it up, champ.",
+      "Ho ho ho! Snowball! This one counts twice. Like Santa's eggnog. And Santa's excuses."
     ]
   },
   "elf": {
@@ -51,6 +60,11 @@
       "Hello? McFly? Did you pass out?",
       "Time's up! Too busy checking out the bartender?",
       "Earth to drunk person! Time's up!"
+    ],
+    "lifeline": [
+      "Fine, I'll help. Two wrong answers, gone. Now you owe me a body shot.",
+      "Asking an elf for help? Bold move for a grown adult. Okay, two answers gone.",
+      "Ugh. Two wrong answers, deleted. Like your browser history in 1999."
     ]
   }
 }

@@ -17,7 +17,9 @@ describe("pickLine", () => {
   });
   it("naughty set covers every kind the clean set has", () => {
     for (const speaker of ["santa", "elf"] as const) {
-      expect(Object.keys(naughty[speaker]).sort()).toEqual(Object.keys(clean[speaker]).sort());
+      // Heckles only play on the scoreboard, which is always Nice, so they have no naughty version.
+      const kinds = Object.keys(clean[speaker]).filter((k) => k !== "heckle");
+      expect(Object.keys(naughty[speaker]).sort()).toEqual(kinds.sort());
     }
   });
 });
@@ -40,5 +42,12 @@ describe("quipFor", () => {
     const { ALL_QUESTIONS } = await import("../data");
     const ids = new Set(ALL_QUESTIONS.map((q) => q.id));
     for (const id of Object.keys(quips)) expect(ids.has(id), id).toBe(true);
+  });
+});
+
+describe("heckles", () => {
+  it("are always the clean lines, even if Naughty mode was left on", () => {
+    setNaughty(true);
+    for (let i = 0; i < 30; i++) expect(clean.elf.heckle).toContain(pickLine("elf", "heckle").text);
   });
 });

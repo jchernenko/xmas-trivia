@@ -9,6 +9,7 @@ const KEYS = {
   disabled: "trivia95.disabledQuestions",
   recent: "trivia95.recentQuestions",
   muted: "trivia95.muted",
+  heckles: "trivia95.heckles",
 };
 
 const RECENT_LIMIT = 60;
@@ -93,3 +94,12 @@ export function missingFrom(server: ScoreEntry[], local: ScoreEntry[]): ScoreEnt
 }
 
 export const saveRecent = (ids: string[], s?: Storage) => write(KEYS.recent, ids, s);
+
+/** The entry is now #1 on its board and knocked someone else off the top. */
+export function isNewChampion(all: ScoreEntry[], entry: ScoreEntry): boolean {
+  const board = all.filter((e) => e.category === entry.category);
+  return board.length > 1 && rankOf(all, entry, entry.category) === 1;
+}
+
+export const loadHeckles = (s?: Storage) => read<boolean>(KEYS.heckles, true, s);
+export const saveHeckles = (on: boolean, s?: Storage) => write(KEYS.heckles, on, s);

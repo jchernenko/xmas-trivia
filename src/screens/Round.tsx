@@ -1,7 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Speech } from "../components/Speech";
 import { Win } from "../components/Win";
-import { scoreAnswer, type RoundConfig } from "../game/engine";
+import {
+  fiftyFifty,
+  pickSnowball,
+  scoreAnswer,
+  SNOWBALL_MULTIPLIER,
+  type RoundConfig,
+} from "../game/engine";
 import { reactionFor } from "../game/host";
 import {
   choiceUrl,
@@ -52,10 +58,19 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
   const [minTimeUp, setMinTimeUp] = useState(false);
   /** Little Elves: which displayed answer MC Jingles is reading right now. */
   const [reading, setReading] = useState<number | null>(null);
+  /** Which question is worth double (decided once per round). */
+  const [snowball] = useState(() => pickSnowball(questions.length));
+  /** Santa announcing the Snowball, shown while he says it. */
+  const [announce, setAnnounce] = useState<Line | null>(null);
+  /** Ask an Elf: used yet this round, and which displayed answers it took away. */
+  const [lifelineUsed, setLifelineUsed] = useState(false);
+  const [removed, setRemoved] = useState<number[]>([]);
+  const [elfHelp, setElfHelp] = useState<Line | null>(null);
   const deadline = useRef(Infinity);
   const answered = useRef(false);
   const streak = useRef({ right: 0, wrong: 0 });
   const q = questions[index];
+  const isSnowball = index === snowball;
   const audio = questionAudio(q);
   // Voice questions with no recording yet fall back to showing the script on screen.
   const showScript = q.type === "voice" && !audio;
@@ -79,6 +94,9 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
     if (phase === "intro") return;
     setPicked(null);
     setReaction(null);
+    setRemoved([]);
+    setElfHelp(null);
+    setAnnounce(null);
     answered.current = false;
     deadline.current = Infinity;
     setPhase("listening");
@@ -94,8 +112,18 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
       setReading(c.shown);
       playUrl(c.url, () => readChoice(i + 1));
     };
-    if (audio) playUrl(audio, () => readChoice(0));
-    else readChoice(0);
+    const readQuestion = () => {
+      setAnnounce(null);
+      if (audio) playUrl(audio, () => readChoice(0));
+      else readChoice(0);
+    };
+    // The Snowball gets Santa's announcement (and a snowy banner) before the question is read.
+    if (index === snowball) {
+      const line = pickLine("santa", "snowball");
+      setAnnounce(line);
+      sfx.startup();
+      playUrl(line.url, readQuestion, readingMs(line.text));
+    } else readQuestion();
     return stopSpeech;
     // eslint-disable-next-line react-hooks/exhaustive-deps -- run once per question, not per phase
   }, [index, phase === "intro"]);
@@ -109,7 +137,8 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
       const left = Math.min(QUESTION_MS, Math.max(0, deadline.current - performance.now()));
       const isRight = choice === q.answer;
       setReading(null);
-      const pts = scoreAnswer(isRight, left, QUESTION_MS);
+      const pts = scoreAnswer(isRight, left, QUESTION_MS) * (isSnowball ? SNOWBALL_MULTIPLIER : 1);
+      setElfHelp(null);
       setPicked(choice);
       setLastPoints(pts);
       setScore((s) => s + pts);
@@ -139,7 +168,7 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
         );
       }
     },
-    [q, index, questions.length, QUESTION_MS],
+    [q, index, questions.length, QUESTION_MS, isSnowball],
   );
 
   // Countdown.
@@ -153,6 +182,17 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
     }, 100);
     return () => window.clearInterval(id);
   }, [phase, answer]);
+
+  // Ask an Elf (once per round, while the clock runs): two wrong answers disappear.
+  const askElf = () => {
+    if (lifelineUsed || phase !== "answering") return;
+    setLifelineUsed(true);
+    setRemoved(fiftyFifty(q.answer, q.choices.length));
+    const line = pickLine("elf", "lifeline");
+    setElfHelp(line);
+    sfx.click();
+    playUrl(line.url);
+  };
 
   const next = useCallback(() => {
     stopSpeech();
@@ -199,7 +239,7 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
         title={`Question ${index + 1} of ${questions.length} — ${categoryLabel(category)}${category === "mixtape" ? ` · ${categoryLabel(q.category)}` : ""}`}
         icon="❓"
         tone="red"
-        className="round-win"
+        className={isSnowball ? "round-win snowball" : "round-win"}
         status={
           <>
             <span>Score: {score}</span>
@@ -220,6 +260,8 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
           ))}
         </div>
 
+        {isSnowball && <div className="snowball-banner">❄️ SNOWBALL! DOUBLE POINTS ❄️</div>}
+        {announce && <Speech line={announce} />}
         <p className="prompt">{q.prompt}</p>
 
         {audio && q.type !== "mc" && (
@@ -237,7 +279,9 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
 
         <div className="answers">
           {q.choices.map((c, i) => {
+            const gone = removed.includes(i);
             let cls = reading === i ? "btn answer reading" : "btn answer";
+            if (gone) cls += " gone";
             if (phase === "feedback") {
               if (i === q.answer) cls += " right";
               else if (i === picked) cls += " wrong";
@@ -247,7 +291,7 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
               <button
                 key={i}
                 className={cls}
-                disabled={phase === "feedback"}
+                disabled={phase === "feedback" || gone}
                 onClick={() => answer(i)}
               >
                 <span className="answer-letter">{LETTERS[i]}</span>
@@ -257,12 +301,24 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
           })}
         </div>
 
+        {phase !== "feedback" && (
+          <div className="lifeline-row">
+            <button
+              className="btn lifeline"
+              disabled={lifelineUsed || phase !== "answering"}
+              onClick={askElf}
+            >
+              🧝 {lifelineUsed ? "Elf used" : "Ask an Elf (50/50)"}
+            </button>
+            {elfHelp && <Speech line={elfHelp} />}
+          </div>
+        )}
         {phase !== "feedback" && <div className="feedback placeholder" aria-hidden />}
         {phase === "feedback" && (
           <div className="feedback" onClick={next}>
             <strong className={picked === q.answer ? "ok" : "nope"}>
               {picked === q.answer
-                ? `ALL THAT! +${lastPoints}`
+                ? `${isSnowball ? "SNOWBALL!" : "ALL THAT!"} +${lastPoints}`
                 : picked === null
                   ? "TIME'S UP!"
                   : "AS IF! ✗"}

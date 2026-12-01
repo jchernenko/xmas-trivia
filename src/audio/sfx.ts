@@ -49,6 +49,9 @@ export const sfx = {
   // A startup-style chord arpeggio, ours not Microsoft's.
   startup: () =>
     [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.09, 0.6, "triangle", 0.06)),
+  drumroll: () => {
+    for (let i = 0; i < 28; i++) tone(90 + (i % 2) * 15, i * 0.05, 0.05, "triangle", 0.09);
+  },
   fanfare: () =>
     [523, 523, 523, 698, 880].forEach((f, i) => tone(f, i * 0.12, 0.2, "square", 0.06)),
 };

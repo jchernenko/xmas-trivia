@@ -82,3 +82,17 @@ describe("syncing with the kiosk server", () => {
     expect(missingFrom([a, b], [b, c]).map((x) => x.initials)).toEqual(["CCC"]);
   });
 });
+
+describe("new champion", () => {
+  it("only when the new score takes #1 from someone else", async () => {
+    const { isNewChampion } = await import("./scores");
+    const first = e("AAA", 1000, 1);
+    expect(isNewChampion([first], first)).toBe(false); // nobody to dethrone
+    const better = e("BBB", 1500, 2);
+    expect(isNewChampion([first, better], better)).toBe(true);
+    const worse = e("CCC", 500, 3);
+    expect(isNewChampion([first, better, worse], worse)).toBe(false);
+    const tie = e("DDD", 1500, 4);
+    expect(isNewChampion([first, better, tie], tie)).toBe(false); // earlier score wins ties
+  });
+});

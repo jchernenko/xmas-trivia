@@ -30,7 +30,8 @@ export function validEntry(e) {
   const { initials, category, score, correct, at } = e;
   if (typeof initials !== "string" || !/^[A-Z]{1,3}$/.test(initials)) return null;
   if (!CATEGORIES.includes(category)) return null;
-  if (!Number.isInteger(score) || score < 0 || score > 3000) return null;
+  // Max: 15 questions at 200 points, one of them a double-points Snowball.
+  if (!Number.isInteger(score) || score < 0 || score > 3200) return null;
   if (!Number.isInteger(correct) || correct < 0 || correct > 15) return null;
   if (!Number.isInteger(at) || at < 1_600_000_000_000 || at > 4_000_000_000_000) return null;
   return { initials, category, score, correct, at };

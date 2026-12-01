@@ -25,6 +25,14 @@
     "naughty": [
       "Ho ho ho! Great try! Every question makes you smarter. Put your initials on the board!",
       "Good job playing! Santa thinks you're wonderful. Type your initials, and play again anytime!"
+    ],
+    "champion": [
+      "Ho ho ho! WOW! You're the new champion! That's the best score in Kids' Corner!",
+      "Ho ho ho! Number one! Santa is SO proud of you, superstar!"
+    ],
+    "snowball": [
+      "Ho ho ho! Snowball! This question is worth double points!",
+      "Snowball time! Get this one right for extra points!"
     ]
   },
   "elf": {
@@ -39,6 +47,10 @@
       "So close! You'll get the next one!",
       "Not quite! Good guess, though!"
     ],
-    "timeout": ["Time's up! That was a tricky one!", "Oh no, out of time! Let's try the next one!"]
+    "timeout": ["Time's up! That was a tricky one!", "Oh no, out of time! Let's try the next one!"],
+    "lifeline": [
+      "Here's a hint! I took away two wrong answers!",
+      "Elf magic! Two wrong answers are gone. You can do it!"
+    ]
   }
 }

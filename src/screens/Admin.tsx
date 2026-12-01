@@ -12,7 +12,10 @@ interface AdminProps {
   onToggleQuestion: (id: string) => void;
   onResetScores: () => void;
   onToggleMute: () => void;
+  heckles: boolean;
+  onToggleHeckles: () => void;
   onClose: () => void;
+  onCeremony: (mode: "nice" | "naughty") => void;
 }
 
 export function Admin(props: AdminProps) {
@@ -59,7 +62,10 @@ function AdminPanel({
   onToggleQuestion,
   onResetScores,
   onToggleMute,
+  heckles,
+  onToggleHeckles,
   onClose,
+  onCeremony,
 }: AdminProps) {
   const [filter, setFilter] = useState("");
   const [confirmReset, setConfirmReset] = useState(false);
@@ -91,6 +97,15 @@ function AdminPanel({
         <div className="admin-actions">
           <button className="btn" onClick={onToggleMute}>
             {muted ? "🔇 Unmute" : "🔊 Mute"}
+          </button>
+          <button className="btn" onClick={() => onCeremony("nice")}>
+            🎤 Awards ceremony (Nice)
+          </button>
+          <button className="btn danger" onClick={() => onCeremony("naughty")}>
+            🎤 Awards ceremony (Naughty)
+          </button>
+          <button className="btn" onClick={onToggleHeckles}>
+            {heckles ? "📣 Heckles: ON" : "🤫 Heckles: OFF"}
           </button>
           <button className="btn" onClick={exportScores}>
             💾 Export scores

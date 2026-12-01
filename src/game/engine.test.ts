@@ -90,3 +90,28 @@ describe("roundConfig", () => {
     expect(s.choiceOrder?.map((i) => ["a", "b", "c", "d"][i])).toEqual(s.choices);
   });
 });
+
+describe("Snowball and Ask an Elf", () => {
+  it("the Snowball is never one of the first two questions or the last", async () => {
+    const { pickSnowball } = await import("./engine");
+    for (let i = 0; i < 200; i++) {
+      const s = pickSnowball(15);
+      expect(s).toBeGreaterThanOrEqual(2);
+      expect(s).toBeLessThanOrEqual(13);
+    }
+    expect(pickSnowball(15, () => 0)).toBe(2);
+    expect(pickSnowball(15, () => 0.9999)).toBe(13);
+    expect(pickSnowball(10, () => 0.9999)).toBe(8);
+  });
+  it("50/50 removes exactly two wrong answers and never the right one", async () => {
+    const { fiftyFifty } = await import("./engine");
+    for (let a = 0; a < 4; a++) {
+      for (let i = 0; i < 50; i++) {
+        const gone = fiftyFifty(a, 4);
+        expect(gone).toHaveLength(2);
+        expect(gone).not.toContain(a);
+        expect(new Set(gone).size).toBe(2);
+      }
+    }
+  });
+});
