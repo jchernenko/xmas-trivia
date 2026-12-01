@@ -1,10 +1,10 @@
 # Project spec
 
 ## What it is
-A touchscreen trivia station for a 90's-Christmas-themed house party (~20 guests). Guests walk up, see the scoreboard, pick a category, play a quick 15-question round, and enter their initials to get on the board.
+A touchscreen trivia station for a 90's-Christmas-themed house party (~20 guests). Guests walk up, see the scoreboard, pick a category, play a quick 15-question round, and enter their name to get on the board.
 
 ## Type
-- [x] **Prototype**: one-night event, no real users' personal data (3-letter initials only). Simplest stack, lighter rules (secrets and spend limits still apply).
+- [x] **Prototype**: one-night event, no real users' personal data (first names or nicknames only, up to 10 letters). Simplest stack, lighter rules (secrets and spend limits still apply).
 
 Runs on an all-in-one touchscreen PC (Windows 10, with speakers) as a local web app in Edge/Chrome kiosk mode. **Must work fully offline at the party**: all questions, audio and voice lines are generated ahead of time and bundled into the app.
 
@@ -16,7 +16,7 @@ Runs on an all-in-one touchscreen PC (Windows 10, with speakers) as a local web 
    - *Voice*: a comic ElevenLabs voice (deadpan, butler, dramatic, trailer) reads an overly literal description of the song, never the lyrics → guess the song.
    - *Standard* multiple choice.
 4. **Santa + elf hosts**: Santa opens each round and introduces his elf **MC Jingles**, interjects on streaks / cold runs / halfway, and gives a nice-or-naughty verdict. MC Jingles reads every question aloud (answers allowed while he reads; the clock starts when he finishes) and reacts ("Booyah!", "As if!"). All lines also shown as subtitles. **Nice / Naughty mode** (picked on the category screen; Naughty needs a grown-up math check like 17 × 6; resets to Nice on the scoreboard; 😈 in the taskbar when on) swaps in R-rated host lines for the adults-after-drinks crowd: innuendo, swearing, roasting. Never hateful.
-5. **Initials entry + admin**: arcade-style 3-letter picker; hidden admin panel (hold the taskbar clock 3s + PIN) to mute, reset/export scores, disable a bad question.
+5. **Name entry + admin**: on-screen keyboard for a name of up to 10 letters with a family-friendly filter; hidden admin panel (hold the taskbar clock 3s + PIN) to mute, remove a score, reset/export scores, disable a bad question.
 
 6. **Kids' Corner**: Little Elves (4–7) and Big Elves (8–12), each with ~40 easy questions (Christmas classics, today's kids' shows/movies, games & toys, animals & winter) and its own scoreboard. 10 questions, 25 s each, always Nice, encouraging lines; Little Elves hear every answer choice read aloud. Kids' scores stay off the grown-up Overall board.
 
@@ -27,7 +27,7 @@ Runs on an all-in-one touchscreen PC (Windows 10, with speakers) as a local web 
 
 ## Data
 - `src/data/questions/<category>.json` (bundled): id, category, type (`mc` | `clip` | `voice`), prompt, choices[4], answer, fact, script?, voiceStyle?, audio?
-- `scores` (browser localStorage on the kiosk, exportable as JSON): initials, category, score, timestamp
+- `scores` (saved to `data/state.json` by the kiosk server, with a browser copy; exportable as JSON): name, category, score, correct, timestamp
 - Target pool: ~70 questions per category so 15-question rounds rarely repeat (Music: standard + ~15 voice, + clips if supplied)
 
 ## Auth

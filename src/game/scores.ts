@@ -103,3 +103,10 @@ export function isNewChampion(all: ScoreEntry[], entry: ScoreEntry): boolean {
 
 export const loadHeckles = (s?: Storage) => read<boolean>(KEYS.heckles, true, s);
 export const saveHeckles = (on: boolean, s?: Storage) => write(KEYS.heckles, on, s);
+
+/** Take one score off every board (admin panel). */
+export function removeScore(entry: ScoreEntry, s?: Storage): ScoreEntry[] {
+  const all = loadScores(s).filter((e) => scoreKey(e) !== scoreKey(entry));
+  saveScores(all, s);
+  return all;
+}

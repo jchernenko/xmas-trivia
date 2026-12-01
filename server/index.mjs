@@ -68,6 +68,11 @@ export function createServer({ distDir, dataDir }) {
       if (!entry) return send(res, 400, { error: "bad score" });
       return send(res, 200, { scores: store.addScore(entry) });
     }
+    if (req.method === "POST" && path === "/api/scores/remove") {
+      const entry = validEntry(body.entry);
+      if (!entry) return send(res, 400, { error: "bad score" });
+      return send(res, 200, { scores: store.removeScore(entry) });
+    }
     if (req.method === "POST" && path === "/api/scores/reset") {
       store.resetScores();
       return send(res, 200, { scores: [] });

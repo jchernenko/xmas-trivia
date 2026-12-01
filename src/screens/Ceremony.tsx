@@ -10,7 +10,7 @@ const REVEAL_HOLD_MS = 5000;
 
 /**
  * The North Pole Trivia Awards: Santa announces each award, a drumroll plays, the winner's
- * initials appear big. Started from the admin panel; tap anywhere to skip ahead.
+ * name appears big. Started from the admin panel; tap anywhere to skip ahead.
  */
 export function Ceremony({
   scores,

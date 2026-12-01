@@ -28,7 +28,8 @@ const empty = () => ({ scores: [], disabled: [], recent: [] });
 export function validEntry(e) {
   if (!e || typeof e !== "object") return null;
   const { initials, category, score, correct, at } = e;
-  if (typeof initials !== "string" || !/^[A-Z]{1,3}$/.test(initials)) return null;
+  // "initials" holds the player's name (the field kept its original name so old scores still load).
+  if (typeof initials !== "string" || !/^[A-Z](?:[A-Z '-]{0,8}[A-Z])?$/.test(initials)) return null;
   if (!CATEGORIES.includes(category)) return null;
   // Max: 15 questions at 200 points, one of them a double-points Snowball.
   if (!Number.isInteger(score) || score < 0 || score > 3200) return null;
@@ -84,6 +85,11 @@ export function createStore(dir) {
         state.scores = [...state.scores, entry].slice(-MAX_SCORES);
         save();
       }
+      return state.scores;
+    },
+    removeScore(entry) {
+      state.scores = state.scores.filter((s) => key(s) !== key(entry));
+      save();
       return state.scores;
     },
     resetScores() {

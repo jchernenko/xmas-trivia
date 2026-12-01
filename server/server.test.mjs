@@ -38,6 +38,11 @@ describe("validEntry", () => {
   it("accepts a real score and rejects junk", () => {
     expect(validEntry(entry)).toEqual(entry);
     expect(validEntry({ ...entry, initials: "jef" })).toBeNull();
+    expect(validEntry({ ...entry, initials: "MARY JO" })).toEqual({
+      ...entry,
+      initials: "MARY JO",
+    });
+    expect(validEntry({ ...entry, initials: "WAYTOOLONGNAME" })).toBeNull();
     expect(validEntry({ ...entry, initials: "<b>" })).toBeNull();
     expect(validEntry({ ...entry, category: "admin" })).toBeNull();
     expect(validEntry({ ...entry, score: 99999 })).toBeNull();
@@ -60,6 +65,16 @@ describe("score server", () => {
       await req("/api/scores", { method: "POST", body: JSON.stringify({ entry }) })
     ).json();
     expect(r.scores).toHaveLength(1);
+  });
+  it("saves full names and can remove one score", async () => {
+    const named = { ...entry, initials: "MARY JO" };
+    await req("/api/scores", { method: "POST", body: JSON.stringify({ entry: named }) });
+    await req("/api/scores", { method: "POST", body: JSON.stringify({ entry }) });
+    const r = await (
+      await req("/api/scores/remove", { method: "POST", body: JSON.stringify({ entry: named }) })
+    ).json();
+    expect(r.scores).toEqual([entry]);
+    expect(createStore(join(dir, "data")).get().scores).toEqual([entry]);
   });
   it("refuses writes without the game's header", async () => {
     const r = await fetch(base + "/api/scores", {

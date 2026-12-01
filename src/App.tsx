@@ -14,6 +14,7 @@ import {
   mergeScores,
   missingFrom,
   pushRecent,
+  removeScore,
   resetScores,
   saveDisabled,
   saveHeckles,
@@ -21,7 +22,14 @@ import {
   saveRecent,
   saveScores,
 } from "./game/scores";
-import { fetchState, postScore, putDisabled, putRecent, resetRemoteScores } from "./game/remote";
+import {
+  fetchState,
+  postScore,
+  putDisabled,
+  putRecent,
+  removeRemoteScore,
+  resetRemoteScores,
+} from "./game/remote";
 import {
   pickLine,
   playUrl,
@@ -75,6 +83,8 @@ export function App() {
   const [disabled, setDisabled] = useState<string[]>(() => loadDisabled());
   const [muted, setMutedState] = useState(() => loadMuted());
   const [heckles, setHeckles] = useState(() => loadHeckles());
+  /** Name typed by the current player, so "Play again" pre-fills it. Cleared on the scoreboard. */
+  const [lastName, setLastName] = useState("");
 
   useEffect(() => setMuted(muted), [muted]);
 
@@ -101,6 +111,7 @@ export function App() {
   useEffect(() => setNaughty(naughty), [naughty]);
 
   const home = useCallback(() => {
+    setLastName("");
     setNaughtyState(false);
     setKids(false);
     setScreen({ name: "attract" });
@@ -201,7 +212,9 @@ export function App() {
             correct={screen.correct}
             total={screen.total}
             verdict={screen.verdict}
+            lastName={lastName}
             onSave={(initials) => {
+              setLastName(initials);
               const entry: ScoreEntry = {
                 initials,
                 category: screen.category,
@@ -247,6 +260,10 @@ export function App() {
               saveDisabled(next);
               setDisabled(next);
               void putDisabled(next);
+            }}
+            onRemoveScore={(entry) => {
+              setScores(removeScore(entry));
+              void removeRemoteScore(entry);
             }}
             onResetScores={() => {
               resetScores();

@@ -3,26 +3,47 @@ import { Win } from "../components/Win";
 import { sfx } from "../audio/sfx";
 import { Speech } from "../components/Speech";
 import type { Line } from "../audio/media";
+import { cleanName, isFamilyFriendly, isValidName, NAME_MAX } from "../game/names";
 
-const KEYS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+// QWERTY, so grown-ups find letters fast; kids get the same big keys.
+const ROWS = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
 
+/** End of round: score, Santa's verdict, and an on-screen keyboard to enter a name. */
 export function Initials({
   score,
   correct,
   total,
   verdict,
+  lastName,
   onSave,
 }: {
   verdict: Line;
   score: number;
   correct: number;
   total: number;
-  onSave: (initials: string) => void;
+  /** The name typed last time on this kiosk visit ("Play again" pre-fills it). */
+  lastName?: string;
+  onSave: (name: string) => void;
 }) {
-  const [text, setText] = useState("");
+  const [text, setText] = useState(lastName ?? "");
+  const [problem, setProblem] = useState("");
   const type = (k: string) => {
     sfx.click();
-    setText((t) => (t.length < 3 ? t + k : t));
+    setProblem("");
+    setText((t) => {
+      if (t.length >= NAME_MAX) return t;
+      if (k === " " && (t.length === 0 || t.endsWith(" "))) return t;
+      return t + k;
+    });
+  };
+  const save = () => {
+    const name = cleanName(text);
+    if (!isValidName(name)) return setProblem("Type at least one letter.");
+    if (!isFamilyFriendly(name)) {
+      sfx.wrong();
+      return setProblem("🎅 Santa says: try a nicer name! Kids can see this board.");
+    }
+    onSave(name);
   };
 
   return (
@@ -33,31 +54,37 @@ export function Initials({
         </p>
         <Speech line={verdict} />
         <p className="sub">
-          {correct} of {total} correct. Enter your initials:
+          {correct} of {total} correct. Type your name for the scoreboard:
         </p>
-        <div className="slots">
-          {[0, 1, 2].map((i) => (
-            <span key={i} className={i === text.length ? "slot active" : "slot"}>
-              {text[i] ?? "_"}
-            </span>
-          ))}
+        <div className="name-field" aria-live="polite">
+          {text}
+          <span className="caret">_</span>
+          <span className="name-count">
+            {text.length}/{NAME_MAX}
+          </span>
         </div>
-        <div className="keys">
-          {KEYS.map((k) => (
-            <button key={k} className="btn key" onClick={() => type(k)}>
-              {k}
-            </button>
+        <p className={problem ? "name-problem" : "name-problem hidden"}>{problem || "."}</p>
+        <div className="qwerty">
+          {ROWS.map((row) => (
+            <div key={row} className="qwerty-row">
+              {row.split("").map((k) => (
+                <button key={k} className="btn key" onClick={() => type(k)}>
+                  {k}
+                </button>
+              ))}
+            </div>
           ))}
-          <button className="btn key wide" onClick={() => setText((t) => t.slice(0, -1))}>
-            ⌫
-          </button>
-          <button
-            className="btn key wide ok-key"
-            disabled={text.length === 0}
-            onClick={() => onSave(text)}
-          >
-            OK
-          </button>
+          <div className="qwerty-row">
+            <button className="btn key wide" onClick={() => setText((t) => t.slice(0, -1))}>
+              ⌫ Delete
+            </button>
+            <button className="btn key space" onClick={() => type(" ")}>
+              Space
+            </button>
+            <button className="btn key wide ok-key" disabled={!text.trim()} onClick={save}>
+              OK ▸
+            </button>
+          </div>
         </div>
       </Win>
     </div>

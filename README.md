@@ -1,6 +1,6 @@
 # Totally 90's Xmas Trivia
 
-A touchscreen trivia station for a 90's-Christmas house party. Guests walk up to the scoreboard, pick a category (General 90's, Music, TV & Movies, 90's Christmas, or Mixtape, which draws from all four), play a 15-question timed round, and put their initials on the board. Win95-meets-Christmas look. Runs fully offline: questions and voice audio are bundled at build time.
+A touchscreen trivia station for a 90's-Christmas house party. Guests walk up to the scoreboard, pick a category (General 90's, Music, TV & Movies, 90's Christmas, or Mixtape, which draws from all four), play a 15-question timed round, and put their name on the board. Win95-meets-Christmas look. Runs fully offline: questions and voice audio are bundled at build time.
 
 See `SPEC.md` for the full scope.
 
@@ -37,6 +37,7 @@ Audio scripts skip files that already exist, so re-running only pays for new lin
 - **New Champion alert:** taking #1 on a board from someone else sets off a fanfare, a flashing banner and Santa.
 - **Heckles:** while nobody's playing, MC Jingles calls people over about every 3–4 minutes and shows the champ to beat. Heckles are always clean (there's no naughty version), and the admin panel can turn them off.
 - **Awards ceremony:** in the admin panel, start the North Pole Trivia Awards (Nice or Naughty script). Santa presents each category champion, Most Rounds Played, the Lump of Coal (lowest grown-up score, never a kid) and the Grand Champion. Tap to skip ahead. Script: `src/data/ceremony.json`.
+- **Names:** players type a name of up to 10 letters on an on-screen keyboard. A family-friendly filter blocks rude names ("Santa says: try a nicer name!"), and the admin panel can remove any score that slips through.
 - **Nice / Naughty mode:** players pick it on the category screen. Switching to Naughty asks a quick grown-up math question (e.g. 17 × 6). It resets to Nice whenever the kiosk returns to the scoreboard, and a 😈 shows in the taskbar while it's on. It swaps Santa and MC Jingles to the R-rated lines in `src/data/lines-naughty.json` (questions don't change).
 - **Voices:** set `voices.santa`, `voices.elf` and `styleVoices` in `scripts/audio-config.json`.
 - **Running the audio scripts in a Claude Code cloud session:** prefix with `NODE_USE_ENV_PROXY=1` so Node's `fetch` goes through the sandbox proxy, and set `ELEVENLABS_API_KEY=proxy-injected`. The proxy supplies the real key.
@@ -62,6 +63,6 @@ Audio scripts skip files that already exist, so re-running only pays for new lin
 
 **Scores are saved to disk** in `data/state.json`: every new score is written straight away, along with disabled questions and the "recently shown" list. They survive Edge crashing or closing (kiosk mode is a private window that forgets its own storage), a closed window and a reboot. A `.bak` copy of the previous version sits next to it, and "Reset scores" first saves a dated `scores-reset-*.json`. If the server is ever unreachable, the game keeps scores in the browser and sends them to the server on the next start. The server only listens on the PC itself (localhost), so nothing else on the Wi-Fi can reach it. To keep the scores after the party, copy the `data/` folder.
 
-**Admin panel:** hold the taskbar clock for 3 seconds, then enter the PIN. From there you can start the awards ceremony, turn heckles off, mute, export or reset scores, and disable a bad question.
+**Admin panel:** hold the taskbar clock for 3 seconds, then enter the PIN. From there you can remove a rude or test score, start the awards ceremony, turn heckles off, mute, export or reset scores, and disable a bad question.
 
 Scores live in the kiosk browser's local storage. Export them before clearing browser data.

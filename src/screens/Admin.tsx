@@ -11,6 +11,7 @@ interface AdminProps {
   muted: boolean;
   onToggleQuestion: (id: string) => void;
   onResetScores: () => void;
+  onRemoveScore: (entry: ScoreEntry) => void;
   onToggleMute: () => void;
   heckles: boolean;
   onToggleHeckles: () => void;
@@ -61,6 +62,7 @@ function AdminPanel({
   muted,
   onToggleQuestion,
   onResetScores,
+  onRemoveScore,
   onToggleMute,
   heckles,
   onToggleHeckles,
@@ -129,6 +131,23 @@ function AdminPanel({
             Close
           </button>
         </div>
+        <details className="admin-scores">
+          <summary>🏆 Scores ({scores.length}): remove a rude or test name</summary>
+          <ul className="qlist">
+            {[...scores]
+              .sort((a, b) => b.at - a.at)
+              .map((e) => (
+                <li key={`${e.at}-${e.initials}-${e.category}`}>
+                  <button className="btn tiny" onClick={() => onRemoveScore(e)}>
+                    Remove
+                  </button>
+                  <span className="qid">{e.initials}</span>
+                  <span className="qcat">{categoryLabel(e.category)}</span>
+                  <span className="qtext">{e.score} points</span>
+                </li>
+              ))}
+          </ul>
+        </details>
         <input
           className="field"
           placeholder="Find a question (id or text)…"

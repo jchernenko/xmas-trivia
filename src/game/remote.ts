@@ -32,6 +32,8 @@ async function call<T>(path: string, method = "GET", body?: unknown): Promise<T 
 export const fetchState = () => call<RemoteState>("/api/state");
 export const postScore = (entry: ScoreEntry) =>
   call<{ scores: ScoreEntry[] }>("/api/scores", "POST", { entry });
+export const removeRemoteScore = (entry: ScoreEntry) =>
+  call<{ scores: ScoreEntry[] }>("/api/scores/remove", "POST", { entry });
 export const resetRemoteScores = () => call("/api/scores/reset", "POST", {});
 export const putDisabled = (ids: string[]) => call("/api/disabled", "PUT", { ids });
 export const putRecent = (ids: string[]) => call("/api/recent", "PUT", { ids });
