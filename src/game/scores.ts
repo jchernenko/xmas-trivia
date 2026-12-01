@@ -68,10 +68,28 @@ export const loadDisabled = (s?: Storage) => read<string[]>(KEYS.disabled, [], s
 export const saveDisabled = (ids: string[], s?: Storage) => write(KEYS.disabled, ids, s);
 
 export const loadRecent = (s?: Storage) => read<string[]>(KEYS.recent, [], s);
-export function pushRecent(ids: string[], s?: Storage) {
+export function pushRecent(ids: string[], s?: Storage): string[] {
   const next = [...loadRecent(s).filter((id) => !ids.includes(id)), ...ids].slice(-RECENT_LIMIT);
   write(KEYS.recent, next, s);
+  return next;
 }
 
 export const loadMuted = (s?: Storage) => read<boolean>(KEYS.muted, false, s);
 export const saveMuted = (m: boolean, s?: Storage) => write(KEYS.muted, m, s);
+
+const scoreKey = (e: ScoreEntry) => `${e.at}|${e.initials}|${e.category}|${e.score}`;
+
+/** Union of two score lists (server + browser), without duplicates. */
+export function mergeScores(a: ScoreEntry[], b: ScoreEntry[]): ScoreEntry[] {
+  const seen = new Map<string, ScoreEntry>();
+  for (const e of [...a, ...b]) seen.set(scoreKey(e), e);
+  return [...seen.values()].sort((x, y) => x.at - y.at);
+}
+
+/** Entries in `local` the server doesn't have yet (saved while it was unreachable). */
+export function missingFrom(server: ScoreEntry[], local: ScoreEntry[]): ScoreEntry[] {
+  const have = new Set(server.map(scoreKey));
+  return local.filter((e) => !have.has(scoreKey(e)));
+}
+
+export const saveRecent = (ids: string[], s?: Storage) => write(KEYS.recent, ids, s);

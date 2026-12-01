@@ -8,3 +8,6 @@ build/
 *.log
 .claude/settings.local.json
 audition/
+
+# Kiosk scores saved by the server (back these up, don't commit them)
+/data/

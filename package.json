@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "start": "vite preview --port 4173 --strictPort",
+    "start": "npm run build && node server/index.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check:questions": "node scripts/check-questions.mjs",
@@ -14,7 +14,8 @@
     "audio:audition": "infisical run --env=dev -- node scripts/gen-audio.mjs audition",
     "audio:host": "infisical run --env=dev -- node scripts/gen-audio.mjs host",
     "audio:questions": "infisical run --env=dev -- node scripts/gen-audio.mjs questions",
-    "audio:quips": "infisical run --env=dev -- node scripts/gen-audio.mjs quips"
+    "audio:quips": "infisical run --env=dev -- node scripts/gen-audio.mjs quips",
+    "serve": "node server/index.mjs"
   },
   "dependencies": {
     "@fontsource/press-start-2p": "^5.3.0",

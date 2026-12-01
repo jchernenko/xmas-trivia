@@ -15,7 +15,7 @@ Other scripts:
 
 | Script                           | What it does                                                                    |
 | -------------------------------- | ------------------------------------------------------------------------------- |
-| `npm run build` / `npm start`    | Production build, then serve it on http://localhost:4173                        |
+| `npm start` | Build, then run the kiosk server on http://localhost:4173 (scores saved to `data/`) |
 | `npm run typecheck` / `npm test` | TypeScript check / unit tests (scoring, scoreboard)                             |
 | `npm run check:questions`        | Validate every question bank in `src/data/questions`                            |
 | `npm run audio:voices`           | List ElevenLabs voices on the account                                           |
@@ -45,9 +45,11 @@ Audio scripts skip files that already exist, so re-running only pays for new lin
 
 ## At the party (Windows 10 kiosk)
 
-1. Install Node 22 on the PC, copy the repo over, run `npm ci && npm run build`.
-2. Start the server: `npm start`.
+1. Install Node 22 on the PC and copy the repo over. Run `npm ci` once.
+2. Start it: `npm start`. This builds the game and runs the kiosk server on http://localhost:4173. Leave that window open.
 3. Open Edge full screen: `msedge --kiosk http://localhost:4173 --edge-kiosk-type=fullscreen`.
+
+**Scores are saved to disk** in `data/state.json`: every new score is written straight away, along with disabled questions and the "recently shown" list. They survive Edge crashing or closing (kiosk mode is a private window that forgets its own storage), a closed window and a reboot. A `.bak` copy of the previous version sits next to it, and "Reset scores" first saves a dated `scores-reset-*.json`. If the server is ever unreachable, the game keeps scores in the browser and sends them to the server on the next start. The server only listens on the PC itself (localhost), so nothing else on the Wi-Fi can reach it. To keep the scores after the party, copy the `data/` folder.
 
 **Admin panel:** hold the taskbar clock for 3 seconds, then enter the PIN. From there you can mute, export or reset scores, and disable a bad question.
 

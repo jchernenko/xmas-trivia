@@ -71,3 +71,14 @@ describe("kids' boards", () => {
     expect(topScores(all, "kidslittle").map((x) => x.initials)).toEqual(["KID"]);
   });
 });
+
+describe("syncing with the kiosk server", () => {
+  it("merges server and browser scores without duplicates", async () => {
+    const { mergeScores, missingFrom } = await import("./scores");
+    const a = e("AAA", 100, 1),
+      b = e("BBB", 200, 2),
+      c = e("CCC", 300, 3);
+    expect(mergeScores([a, b], [b, c]).map((x) => x.initials)).toEqual(["AAA", "BBB", "CCC"]);
+    expect(missingFrom([a, b], [b, c]).map((x) => x.initials)).toEqual(["CCC"]);
+  });
+});

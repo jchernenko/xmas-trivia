@@ -9,11 +9,16 @@ import {
   loadMuted,
   loadRecent,
   loadScores,
+  mergeScores,
+  missingFrom,
   pushRecent,
   resetScores,
   saveDisabled,
   saveMuted,
+  saveRecent,
+  saveScores,
 } from "./game/scores";
+import { fetchState, postScore, putDisabled, putRecent, resetRemoteScores } from "./game/remote";
 import { playUrl, readingMs, setKids, setMuted, setNaughty, type Line } from "./audio/media";
 import { verdictFor } from "./game/host";
 import { sfx } from "./audio/sfx";
@@ -58,6 +63,24 @@ export function App() {
   const [muted, setMutedState] = useState(() => loadMuted());
 
   useEffect(() => setMuted(muted), [muted]);
+
+  // On start-up, load what the kiosk server saved to disk, and send it anything this browser saved
+  // while the server was unreachable. Without the server the game runs on the browser's copy.
+  useEffect(() => {
+    void fetchState().then((remote) => {
+      if (!remote) return;
+      const local = loadScores();
+      for (const e of missingFrom(remote.scores, local)) void postScore(e);
+      const merged = mergeScores(remote.scores, local);
+      saveScores(merged);
+      setScores(merged);
+      if (remote.disabled.length) {
+        saveDisabled(remote.disabled);
+        setDisabled(remote.disabled);
+      } else if (loadDisabled().length) void putDisabled(loadDisabled());
+      if (remote.recent.length) saveRecent(remote.recent);
+    });
+  }, []);
   // Nice/Naughty is chosen per player on the category screen (naughty needs a grown-up check) and
   // resets to Nice whenever the kiosk goes back to the scoreboard.
   const [naughty, setNaughtyState] = useState(false);
@@ -93,7 +116,7 @@ export function App() {
     }
     setKids(config.kids);
     const questions = pickRound(playablePool(category, disabled), loadRecent(), config.length);
-    pushRecent(questions.map((q) => q.id));
+    void putRecent(pushRecent(questions.map((q) => q.id)));
     sfx.startup();
     setScreen({ name: "round", category, questions, config, key: Date.now() });
   };
@@ -171,6 +194,7 @@ export function App() {
                 at: Date.now(),
               };
               setScores(addScore(entry));
+              void postScore(entry);
               sfx.fanfare();
               setScreen({ name: "results", entry });
             }}
@@ -197,10 +221,12 @@ export function App() {
                 : [...disabled, id];
               saveDisabled(next);
               setDisabled(next);
+              void putDisabled(next);
             }}
             onResetScores={() => {
               resetScores();
               setScores([]);
+              void resetRemoteScores();
             }}
             onToggleMute={() => {
               saveMuted(!muted);
