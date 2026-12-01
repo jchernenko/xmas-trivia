@@ -103,5 +103,10 @@ describe("score server", () => {
   it("serves the game and never files outside dist", async () => {
     expect(await (await fetch(base + "/")).text()).toContain("game");
     expect((await fetch(base + "/..%2f..%2fetc%2fpasswd")).status).toBe(403);
+    // A sibling folder whose name merely starts with "dist" is outside too.
+    mkdirSync(join(dir, "dist-secret"));
+    writeFileSync(join(dir, "dist-secret", "x.txt"), "secret");
+    const r = await fetch(base + "/..%2fdist-secret%2fx.txt");
+    expect(r.status).toBe(403);
   });
 });

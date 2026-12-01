@@ -1,11 +1,9 @@
 // Kiosk server: serves the built game from dist/ and keeps scores on disk (data/state.json).
 // Listens on 127.0.0.1 only, so nothing else on the network can reach it.
-//   npm start            (builds, then runs this)
-//   PORT=4173 DATA_DIR=./data node server/index.mjs
+// Started by server/start.mjs (npm start).
 import { createServer as httpServer } from "node:http";
 import { createReadStream, existsSync, statSync } from "node:fs";
-import { extname, join, normalize, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { extname, isAbsolute, join, relative, resolve } from "node:path";
 import { createStore, validEntry, validIds } from "./store.mjs";
 
 const TYPES = {
@@ -85,14 +83,19 @@ export function createServer({ distDir, dataDir }) {
   }
 
   function file(req, res, path) {
-    let target = normalize(join(root, decodeURIComponent(path)));
-    if (!target.startsWith(root)) return send(res, 403, { error: "forbidden" });
+    let target;
+    try {
+      target = resolve(root, "." + decodeURIComponent(path));
+    } catch {
+      return send(res, 400, { error: "bad path" });
+    }
+    // Must stay inside dist/ (relative() catches ../ and look-alike sibling folders on any OS).
+    const rel = relative(root, target);
+    if (rel.startsWith("..") || isAbsolute(rel)) return send(res, 403, { error: "forbidden" });
     if (!existsSync(target) || statSync(target).isDirectory()) target = join(root, "index.html");
     if (!existsSync(target)) return send(res, 500, { error: "Run npm run build first." });
     const type = TYPES[extname(target)] ?? "application/octet-stream";
-    const cache = target.includes(`${root}/assets`)
-      ? "public, max-age=31536000, immutable"
-      : "no-cache";
+    const cache = rel.startsWith("assets") ? "public, max-age=31536000, immutable" : "no-cache";
     res.writeHead(200, { "content-type": type, "cache-control": cache });
     createReadStream(target).pipe(res);
   }
@@ -104,14 +107,5 @@ export function createServer({ distDir, dataDir }) {
     } else if (req.method === "GET" || req.method === "HEAD") {
       file(req, res, path);
     } else send(res, 405, { error: "method not allowed" });
-  });
-}
-
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const here = fileURLToPath(new URL("..", import.meta.url));
-  const port = Number(process.env.PORT ?? 4173);
-  const dataDir = process.env.DATA_DIR ?? join(here, "data");
-  createServer({ distDir: join(here, "dist"), dataDir }).listen(port, "127.0.0.1", () => {
-    console.log(`Trivia running at http://localhost:${port} (scores saved in ${dataDir})`);
   });
 }
