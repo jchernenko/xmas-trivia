@@ -702,3 +702,25 @@ body {
 .age-fail.hidden {
   visibility: hidden;
 }
+.age-warning {
+  margin: 0 0 0.6em;
+  padding: 0.5em 0.8em;
+  background: #ffffe1;
+  border: 2px solid var(--ink);
+  text-align: left;
+  font-size: 1.05em;
+  line-height: 1.2;
+}
+.age-warning strong {
+  color: var(--bad);
+}
+.age-win {
+  width: min(780px, 92vw);
+}
+.age-win .pinpad {
+  max-width: 480px;
+  margin: 0 auto;
+}
+.age-win .key {
+  min-height: 7vh;
+}

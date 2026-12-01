@@ -109,6 +109,10 @@ function AgeCheck({ onPass, onCancel }: { onPass: () => void; onCancel: () => vo
   return (
     <div className="screen center">
       <Win title="AGE_CHECK.EXE" icon="🔞" tone="red" className="pin-win age-win">
+        <p className="age-warning">
+          ⚠️ Naughty mode gets raunchy: swearing and dirty jokes from Santa &amp; MC Jingles.
+          <strong> Look around first and make sure there are no kids nearby.</strong>
+        </p>
         <p className="sub">Prove you're a grown-up:</p>
         <p className="math">
           {q.a} × {q.b} = <span className="math-entry">{entry || "?"}</span>
