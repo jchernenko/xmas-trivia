@@ -1,7 +1,7 @@
 // Build-time audio generation with ElevenLabs. Never runs on the kiosk.
 //   infisical run --env=dev -- node scripts/gen-audio.mjs voices     list voices on the account
 //   ... audition [outDir]   one sample line per voice in audio-config.json "auditionVoices"
-//   ... host                Santa + elf lines (src/data/lines.json) -> src/assets/audio/host/<speaker>-<kind>-<n>.mp3
+//   ... host                Santa + elf lines (src/data/lines.json + lines-naughty.json) -> src/assets/audio/host/<speaker>-<kind>-<n>.mp3
 //   ... questions           elf reads each prompt -> src/assets/audio/prompt/<id>.mp3
 //                           comic voices read "voice" scripts -> src/assets/audio/voice/<id>.mp3
 // Existing files are skipped, so re-running only pays for what's new. Delete a file to redo it.
@@ -88,18 +88,24 @@ if (cmd === "voices") {
     );
   }
 } else if (cmd === "host") {
-  const lines = JSON.parse(readFileSync(join(root, "src/data/lines.json"), "utf8"));
   const dir = join(root, "src/assets/audio/host");
   mkdirSync(dir, { recursive: true });
-  for (const [speaker, kinds] of Object.entries(lines)) {
-    const voice = config.voices[speaker];
-    if (!voice) {
-      console.log(`  (no voice set for "${speaker}" in audio-config.json, skipping)`);
-      continue;
-    }
-    for (const [kind, texts] of Object.entries(kinds)) {
-      for (const [i, text] of texts.entries())
-        await tts(voice, text, join(dir, `${speaker}-${kind}-${i + 1}.mp3`), STYLE_SETTINGS[speaker]);
+  const sets = [
+    ["src/data/lines.json", ""],
+    ["src/data/lines-naughty.json", "naughty-"],
+  ];
+  for (const [file, prefix] of sets) {
+    const lines = JSON.parse(readFileSync(join(root, file), "utf8"));
+    for (const [speaker, kinds] of Object.entries(lines)) {
+      const voice = config.voices[speaker];
+      if (!voice) {
+        console.log(`  (no voice set for "${speaker}" in audio-config.json, skipping)`);
+        continue;
+      }
+      for (const [kind, texts] of Object.entries(kinds)) {
+        for (const [i, text] of texts.entries())
+          await tts(voice, text, join(dir, `${prefix}${speaker}-${kind}-${i + 1}.mp3`), STYLE_SETTINGS[speaker]);
+      }
     }
   }
 } else if (cmd === "questions") {

@@ -2,11 +2,13 @@
  * Pre-generated audio bundled with the app (works offline). Any file can be missing; callers get
  * `undefined` and carry on silently (Santa/elf lines still show as subtitles).
  *   host/<speaker>-<kind>-<n>.mp3  Santa / elf lines from src/data/lines.json, e.g. host/elf-correct-1.mp3
+ *   host/naughty-<speaker>-<kind>-<n>.mp3  the same from lines-naughty.json (adults-only mode)
  *   prompt/<questionId>.mp3        the elf reading a question
  *   voice/<questionId>.mp3         comic voice reading a "voice" question's script
  *   clips/<file>.mp3               song intros for clip questions
  */
 import lines from "../data/lines.json";
+import naughtyLines from "../data/lines-naughty.json";
 
 const files = import.meta.glob<string>("../assets/audio/**/*.mp3", {
   eager: true,
@@ -31,10 +33,22 @@ export interface Line {
 export function pickLine(speaker: "santa", kind: SantaKind): Line;
 export function pickLine(speaker: "elf", kind: ElfKind): Line;
 export function pickLine(speaker: Speaker, kind: string): Line {
-  const texts = (lines[speaker] as Record<string, string[]>)[kind];
+  const spicy = naughty ? (naughtyLines[speaker] as Record<string, string[]>)[kind] : undefined;
+  const texts = spicy?.length ? spicy : (lines[speaker] as Record<string, string[]>)[kind];
+  const prefix = spicy?.length ? "naughty-" : "";
   const i = Math.floor(Math.random() * texts.length);
-  return { speaker, text: texts[i], url: byPath.get(`host/${speaker}-${kind}-${i + 1}.mp3`) };
+  return {
+    speaker,
+    text: texts[i],
+    url: byPath.get(`host/${prefix}${speaker}-${kind}-${i + 1}.mp3`),
+  };
 }
+
+/** Adults-only host lines (toggled in the admin panel). */
+let naughty = false;
+export const setNaughty = (n: boolean) => {
+  naughty = n;
+};
 
 export const promptUrl = (questionId: string) => byPath.get(`prompt/${questionId}.mp3`);
 export const voiceUrl = (questionId: string) => byPath.get(`voice/${questionId}.mp3`);

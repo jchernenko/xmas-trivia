@@ -7,14 +7,16 @@ import {
   addScore,
   loadDisabled,
   loadMuted,
+  loadNaughty,
   loadRecent,
   loadScores,
   pushRecent,
   resetScores,
   saveDisabled,
   saveMuted,
+  saveNaughty,
 } from "./game/scores";
-import { playUrl, readingMs, setMuted, type Line } from "./audio/media";
+import { playUrl, readingMs, setMuted, setNaughty, type Line } from "./audio/media";
 import { verdictFor } from "./game/host";
 import { sfx } from "./audio/sfx";
 import { Admin } from "./screens/Admin";
@@ -50,6 +52,11 @@ export function App() {
   const [muted, setMutedState] = useState(() => loadMuted());
 
   useEffect(() => setMuted(muted), [muted]);
+  const [naughty, setNaughtyState] = useState(() => {
+    const n = loadNaughty();
+    setNaughty(n);
+    return n;
+  });
 
   const home = useCallback(() => setScreen({ name: "attract" }), []);
 
@@ -161,6 +168,12 @@ export function App() {
             onResetScores={() => {
               resetScores();
               setScores([]);
+            }}
+            naughty={naughty}
+            onToggleNaughty={() => {
+              saveNaughty(!naughty);
+              setNaughty(!naughty);
+              setNaughtyState(!naughty);
             }}
             onToggleMute={() => {
               saveMuted(!muted);

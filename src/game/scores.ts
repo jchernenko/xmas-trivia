@@ -9,6 +9,7 @@ const KEYS = {
   disabled: "trivia95.disabledQuestions",
   recent: "trivia95.recentQuestions",
   muted: "trivia95.muted",
+  naughty: "trivia95.naughty",
 };
 
 const RECENT_LIMIT = 60;
@@ -73,3 +74,6 @@ export function pushRecent(ids: string[], s?: Storage) {
 
 export const loadMuted = (s?: Storage) => read<boolean>(KEYS.muted, false, s);
 export const saveMuted = (m: boolean, s?: Storage) => write(KEYS.muted, m, s);
+
+export const loadNaughty = (s?: Storage) => read<boolean>(KEYS.naughty, false, s);
+export const saveNaughty = (n: boolean, s?: Storage) => write(KEYS.naughty, n, s);

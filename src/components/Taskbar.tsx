@@ -5,9 +5,10 @@ interface TaskbarProps {
   /** Long-press the clock for 3 seconds to open the admin panel. */
   onSecret: () => void;
   task?: string;
+  naughty?: boolean;
 }
 
-export function Taskbar({ onStart, onSecret, task }: TaskbarProps) {
+export function Taskbar({ onStart, onSecret, task, naughty }: TaskbarProps) {
   const [now, setNow] = useState(() => new Date());
   const timer = useRef<number | undefined>(undefined);
 
@@ -34,7 +35,7 @@ export function Taskbar({ onStart, onSecret, task }: TaskbarProps) {
         onPointerLeave={release}
         onPointerCancel={release}
       >
-        🔊 {now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
+        {naughty && "🔞 "}🔊 {now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
       </span>
     </nav>
   );

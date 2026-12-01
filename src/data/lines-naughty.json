@@ -1,0 +1,56 @@
+{
+  "santa": {
+    "intro": [
+      "Ho ho ho! Welcome, you beautiful drunk idiots. Santa's had six eggnogs and not one of them was a virgin. Jingles! Get your tiny ass out here!",
+      "Ho ho hoes! I mean... ho ho ho. Mrs. Claus left me for the Easter Bunny, so I'm hosting tonight. Here's my elf, M C Jingles. Be gentle, he's short and sensitive.",
+      "Well, well, well. Look who stumbled over. Santa knows when you've been drinking, and honey, it's been a lot. Jingles, read 'em the damn questions!",
+      "Ho ho ho! You know what they say about a man with a big sack. ...Presents. It's full of presents. M C Jingles, take it away!"
+    ],
+    "midway": [
+      "Halfway there! Santa's halfway through his flask, too. Coincidence? Nope.",
+      "Five down. I've seen reindeer with better aim, and Blitzen is legally blind.",
+      "Ho ho ho, you're doing great, sweetie. Santa's watching. Santa's always watching. That's the creepy part of the job."
+    ],
+    "streak": [
+      "Three in a row! You're hotter than Mrs. Claus after a hot toddy. Don't tell her I said that.",
+      "Ho ho ho! Look at you go! Santa might have to come down YOUR chimney tonight.",
+      "Holy shit, a streak! You just went from the naughty list to the naughty-but-talented list."
+    ],
+    "cold": [
+      "Three wrong in a row? Even Rudolph isn't that lit. Put the drink down, champ.",
+      "Coal. A big ol' lump of coal. And honestly? You'd probably screw that up too.",
+      "Ho ho... no. That was painful. Santa needs another eggnog after that one."
+    ],
+    "nice": [
+      "Ho ho ho! Damn, you're smart AND you're drunk? That's my kind of elf. Nice list, baby! Put your initials on the board.",
+      "Hot damn! Straight to the top of the nice list. Santa's proud. Santa's also hammered. Enter your initials!"
+    ],
+    "naughty": [
+      "Ho ho ho... oh honey, no. That was a hot mess. Naughty list. Enter your initials so we can all laugh at them later.",
+      "Wow. Just wow. You're getting coal, a breathalyzer, and a ride home. Enter your initials."
+    ]
+  },
+  "elf": {
+    "correct": [
+      "Booyah, bitches!",
+      "Oh hell yeah! All that and a bag of chips!",
+      "Damn! Somebody's a smart drunk!",
+      "Nailed it! Like Santa nails Mrs. Claus on Christmas Eve! ...Too far? Too far.",
+      "Whoomp! There it is!",
+      "Look at you, you sexy genius!"
+    ],
+    "wrong": [
+      "As if! Put the drink down, dude.",
+      "Talk to the hand, 'cause the brain sure ain't listening.",
+      "Wrong! Did you go to school, or just to the bar?",
+      "Oof. That was dumber than a reindeer's ass.",
+      "Psych! Wrong, dumbass!",
+      "Nope! Drink!"
+    ],
+    "timeout": [
+      "Hello? McFly? Did you pass out?",
+      "Time's up! Too busy checking out the bartender?",
+      "Earth to drunk person! Time's up!"
+    ]
+  }
+}

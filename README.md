@@ -29,6 +29,7 @@ Audio scripts skip files that already exist, so re-running only pays for new lin
 
 - **Questions:** `src/data/questions/<category>.json`. Types: `mc` (multiple choice), `voice` (AI voice reads `script`; shown as text if no recording), `clip` (song intro from `src/assets/audio/clips/<audio>`; skipped until the file exists).
 - **Hosts:** Santa opens each round, interjects (3-in-a-row streak, 3 wrong in a row, halfway) and gives the nice/naughty verdict. His elf MC Jingles reads every question and reacts to answers. Their lines are in `src/data/lines.json`; every line is also shown as a subtitle, which is the fallback when a recording is missing.
+- **Naughty mode (adults only):** off by default. Toggle it in the admin panel; a 🔞 shows in the taskbar while it's on. It swaps Santa and MC Jingles to the R-rated lines in `src/data/lines-naughty.json` (questions don't change).
 - **Voices:** set `voices.santa`, `voices.elf` and `styleVoices` in `scripts/audio-config.json`.
 - **Running the audio scripts in a Claude Code cloud session:** prefix with `NODE_USE_ENV_PROXY=1` so Node's `fetch` goes through the sandbox proxy, and set `ELEVENLABS_API_KEY=proxy-injected`. The proxy supplies the real key.
 
@@ -45,6 +46,6 @@ Audio scripts skip files that already exist, so re-running only pays for new lin
 2. Start the server: `npm start`.
 3. Open Edge full screen: `msedge --kiosk http://localhost:4173 --edge-kiosk-type=fullscreen`.
 
-**Admin panel:** hold the taskbar clock for 3 seconds, then enter the PIN. From there you can mute, export or reset scores, and disable a bad question.
+**Admin panel:** hold the taskbar clock for 3 seconds, then enter the PIN. From there you can toggle naughty mode, mute, export or reset scores, and disable a bad question.
 
 Scores live in the kiosk browser's local storage. Export them before clearing browser data.
