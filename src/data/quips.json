@@ -1,0 +1,192 @@
+{
+  "gen-002": {
+    "speaker": "elf",
+    "nice": "You've got mail! Probably a chain letter. Forward it to ten friends or Santa skips your house.",
+    "naughty": "You've got mail! In 1996 that meant a chain letter. Or your cousin's very questionable joke forward. Never open the attachment."
+  },
+  "gen-011": {
+    "speaker": "santa",
+    "nice": "That screech was the modem! Kids today will never know the sound of patience.",
+    "naughty": "The modem! Kids, ask your parents why they needed the phone line free at one in the morning. ...Actually, don't."
+  },
+  "gen-013": {
+    "speaker": "elf",
+    "nice": "Tickle Me Elmo! Stores sold out so fast, people paid hundreds of dollars for a giggling Muppet.",
+    "naughty": "Tickle Me Elmo caused riots in 1996. Kids got Elmo. Parents got black eyes. Merry freaking Christmas!"
+  },
+  "gen-021": {
+    "speaker": "santa",
+    "nice": "Dolly the sheep! If Santa could clone himself, Christmas Eve would be a lot less sweaty.",
+    "naughty": "Dolly the sheep, the first clone. If Santa could clone himself, Mrs. Claus says she'd only keep the one that does the dishes."
+  },
+  "gen-024": {
+    "speaker": "elf",
+    "nice": "It looks like you're writing a letter to Santa! Would you like help? ...Clippy, everybody.",
+    "naughty": "Clippy: always popping up uninvited, offering help nobody asked for. Basically Santa's brother-in-law at Christmas dinner."
+  },
+  "gen-038": {
+    "speaker": "elf",
+    "nice": "Party on, Wayne! Party on, Garth! Party on, player!",
+    "naughty": "Schwing! Also the noise Santa's pants make when Mrs. Claus says 'Let's see if you still fit down a chimney.'"
+  },
+  "gen-039": {
+    "speaker": "elf",
+    "nice": "Yo quiero... points! Nailed the chihuahua.",
+    "naughty": "Fun fact: the Taco Bell chihuahua was a girl named Gidget. Also a girl: every one of Santa's antlered reindeer. Boys drop their antlers before Christmas. Nobody checks!"
+  },
+  "gen-041": {
+    "speaker": "santa",
+    "nice": "Got milk? Santa does. About two billion glasses a night. Please, try oat milk.",
+    "naughty": "Two billion glasses of milk in one night, and Santa never once stops to pee. Where does it all go? Ask the reindeer. They're downwind."
+  },
+  "tv-013": {
+    "speaker": "elf",
+    "nice": "Jack Dawson. There was totally room on that door.",
+    "naughty": "Jack Dawson: steamed up a car in the cargo hold, then froze solid an hour later. Talk about a hot and cold relationship."
+  },
+  "tv-018": {
+    "speaker": "santa",
+    "nice": "A box of chocolates! Santa's tip: the coconut one is always last. Nobody wants it.",
+    "naughty": "Life is like a box of chocolates. Santa's life is like a box of wine: warm, cheap, and empty before the reindeer land."
+  },
+  "tv-020": {
+    "speaker": "elf",
+    "nice": "Marcel the monkey! Cutest Friends cast member, and he never once asked for a raise.",
+    "naughty": "Marcel! Ross's monkey had a better love life than Ross. He left for a career in movies. Ross got divorced three times."
+  },
+  "tv-021": {
+    "speaker": "elf",
+    "nice": "No soup for you! But you DO get points.",
+    "naughty": "No soup for you! And no more eggnog either. Santa's cutting you off, champ."
+  },
+  "tv-047": {
+    "speaker": "elf",
+    "nice": "Chandler Muriel Bing. Could his parents BE any meaner?",
+    "naughty": "Chandler Muriel Bing. Could his parents BE any more drunk at the baptism?"
+  },
+  "mus-016": {
+    "speaker": "santa",
+    "nice": "Denmark! Santa has a cabin near Copenhagen. Danish pastries. Enough said.",
+    "naughty": "Aqua was Danish. And Mattel actually sued them over Barbie Girl. Barbie's lawyers are scarier than Mrs. Claus on New Year's Day."
+  },
+  "mus-017": {
+    "speaker": "elf",
+    "nice": "Vanilla Ice: still the coolest thing at the North Pole. And it's VERY cold here.",
+    "naughty": "Vanilla Ice swiped that bassline. Santa swipes cookies. Mrs. Claus swipes right. We have an arrangement."
+  },
+  "mus-023": {
+    "speaker": "elf",
+    "nice": "The Macarena! Every wedding DJ's emergency button since 1996.",
+    "naughty": "The Macarena is about a woman cheating on her boyfriend with two of his buddies. And we taught our kids the dance at school assemblies."
+  },
+  "mus-024": {
+    "speaker": "santa",
+    "nice": "Tubthumping! The official anthem of Santa falling off icy roofs and getting right back up.",
+    "naughty": "Tubthumping: the national anthem of anyone four eggnogs deep who's about to try the limbo. ...Looking at you."
+  },
+  "mus-025": {
+    "speaker": "elf",
+    "nice": "Barbie Girl! The most annoying song ever recorded, and you STILL know every word.",
+    "naughty": "Barbie Girl! Fun fact: Ken doesn't have any... you know. Neither do elves. We have a support group. It meets Tuesdays."
+  },
+  "mus-028": {
+    "speaker": "santa",
+    "nice": "Mambo Number Five! Lou Bega named more ladies in one song than Santa has reindeer.",
+    "naughty": "Lou Bega juggled nine women. Mrs. Claus juggles one Santa and three elves, and those elves are SO tired. I don't ask."
+  },
+  "mus-031": {
+    "speaker": "elf",
+    "nice": "MMMBop! Nobody knows the rest of the words. Not even Hanson.",
+    "naughty": "MMMBop. Three teenage boys with flowing hair, and half of America's moms bought the album 'for the kids.' Sure they did."
+  },
+  "mus-033": {
+    "speaker": "elf",
+    "nice": "Doo doo doo! Happiest-sounding song of the 90's. Don't look up what it's about.",
+    "naughty": "Semi-Charmed Life: cheerful doo-doo-doos, secretly about crystal meth. Merry Christmas, kids!"
+  },
+  "xmas-003": {
+    "speaker": "elf",
+    "nice": "The Wet Bandits! They flooded every house they robbed. Terrible criminals, great plumbers.",
+    "naughty": "The Wet Bandits. Also what the reindeer call Santa after six eggnogs and no bathroom on the sleigh."
+  },
+  "xmas-004": {
+    "speaker": "elf",
+    "nice": "The Sticky Bandits! Nothing says 'criminal masterminds' like naming yourselves after a mess.",
+    "naughty": "The Sticky Bandits. Also what we call the elves who 'borrow' Santa's magazines. We burn those pages every January. With tongs."
+  },
+  "xmas-009": {
+    "speaker": "santa",
+    "nice": "Aftershave! Kevin learned what every man learns: that stuff stings.",
+    "naughty": "Aftershave! Kevin learned what every man learns eventually: never, ever splash it south of the chin."
+  },
+  "xmas-015": {
+    "speaker": "santa",
+    "nice": "Never put on a stranger's suit. You might end up with a beard, a belly, and two billion houses to visit.",
+    "naughty": "He puts on the suit and becomes Santa. When I put on the suit, Mrs. Claus gets VERY interested. It's the velvet."
+  },
+  "xmas-017": {
+    "speaker": "elf",
+    "nice": "Arnold versus a mall full of parents. Honestly, the parents almost won.",
+    "naughty": "Arnold Schwarzenegger punched a reindeer in that movie. A REINDEER. Blitzen still flinches at Austrian accents."
+  },
+  "xmas-020": {
+    "speaker": "santa",
+    "nice": "A mailman! Same business as Santa, fewer chimneys, more dogs.",
+    "naughty": "A mailman! Santa respects the mailman. We both come in the night... wait, no, he comes every day. Show-off."
+  },
+  "xmas-028": {
+    "speaker": "elf",
+    "nice": "Jelly of the Month Club! The gift that keeps on giving the whole year, Clark.",
+    "naughty": "Jelly of the Month Club. Still beats what Santa got from Mrs. Claus last year: a gym membership and a long, meaningful look."
+  },
+  "xmas-030": {
+    "speaker": "santa",
+    "nice": "Cousin Eddie! Every family has one. If you don't know who yours is... it's you.",
+    "naughty": "Cousin Eddie, draining the RV into the storm sewer. 'Shitter was full!' ...Sorry. Santa had to. It's tradition."
+  },
+  "xmas-031": {
+    "speaker": "elf",
+    "nice": "Michael Keaton went from Batman to a snowman. That's a real career cooldown.",
+    "naughty": "He came back as a snowman. Cold, wet and shrinking. Ladies, you've all met that guy. Usually around two in the morning."
+  },
+  "xmas-034": {
+    "speaker": "santa",
+    "nice": "1994! Mariah's been on the sleigh radio every December since. Every. Single. December.",
+    "naughty": "1994. Every November first, Mariah Carey wakes up, stretches, and makes another few million dollars. Santa works for cookies. I'm in the wrong business."
+  },
+  "xmas-038": {
+    "speaker": "santa",
+    "nice": "Ho ho ho! Parents tackled each other in toy aisles for that little red guy. Peace on Earth!",
+    "naughty": "Tickle Me Elmo. Mrs. Claus has a grown-up version. Ten speeds, no fur, doesn't giggle. ...She does, though. Loudly. The elves have complained."
+  },
+  "xmas-040": {
+    "speaker": "elf",
+    "nice": "Furby! It talked all night and could only be stopped by removing the batteries. Or a hammer.",
+    "naughty": "Furby: big eyes, won't shut up, wakes you at three in the morning demanding attention. Basically every ex."
+  },
+  "xmas-043": {
+    "speaker": "elf",
+    "nice": "Aluminum! No tinsel, no lights, nothing to vacuum up in January. Frank Costanza was a genius.",
+    "naughty": "A bare aluminum pole in the living room. Frank Costanza invented Festivus. Mrs. Claus invented 'cardio.'"
+  },
+  "xmas-044": {
+    "speaker": "elf",
+    "nice": "Frank Costanza! Feats of strength: Santa can still lift a whole sleigh full of toys!",
+    "naughty": "Feats of strength! Santa and Mrs. Claus do those every Christmas Eve. Those sleigh bells on the headboard? Not decoration. I need therapy."
+  },
+  "xmas-045": {
+    "speaker": "santa",
+    "nice": "The Airing of Grievances! Santa's grievance: you people never leave carrots for the reindeer.",
+    "naughty": "The Airing of Grievances! Rudolph: your nose isn't special, it's rosacea. Mrs. Claus: you snore. And you, player: you're a lightweight."
+  },
+  "xmas-047": {
+    "speaker": "elf",
+    "nice": "The Holiday Armadillo! Half man, half armadillo, all Hanukkah spirit.",
+    "naughty": "Ross in a full armadillo suit. Still less awkward than any of Ross's actual relationships."
+  },
+  "xmas-049": {
+    "speaker": "santa",
+    "nice": "Homer as a mall Santa! Hey, the beard is hard work. Respect the beard.",
+    "naughty": "Homer as a mall Santa. Itchy suit, fake beard. Mrs. Claus says the suit's the only thing that still gets her going. Last year she asked if I'd been naughty. Two billion houses, and THAT was the scariest stop of the night."
+  }
+}

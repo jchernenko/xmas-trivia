@@ -3,12 +3,14 @@
  * `undefined` and carry on silently (Santa/elf lines still show as subtitles).
  *   host/<speaker>-<kind>-<n>.mp3  Santa / elf lines from src/data/lines.json, e.g. host/elf-correct-1.mp3
  *   host/naughty-<speaker>-<kind>-<n>.mp3  the same from lines-naughty.json (adults-only mode)
+ *   host/quip-<questionId>-<nice|naughty>.mp3  a question-specific quip (src/data/quips.json)
  *   prompt/<questionId>.mp3        the elf reading a question
  *   voice/<questionId>.mp3         comic voice reading a "voice" question's script
  *   clips/<file>.mp3               song intros for clip questions
  */
 import lines from "../data/lines.json";
 import naughtyLines from "../data/lines-naughty.json";
+import quips from "../data/quips.json";
 
 const files = import.meta.glob<string>("../assets/audio/**/*.mp3", {
   eager: true,
@@ -49,6 +51,20 @@ let naughty = false;
 export const setNaughty = (n: boolean) => {
   naughty = n;
 };
+
+/** A joke written for this specific question, in the current Nice/Naughty mode, if it has one. */
+export function quipFor(questionId: string): Line | undefined {
+  const q = (quips as Record<string, { speaker: Speaker; nice: string; naughty: string }>)[
+    questionId
+  ];
+  if (!q) return undefined;
+  const mode = naughty ? "naughty" : "nice";
+  return {
+    speaker: q.speaker,
+    text: q[mode],
+    url: byPath.get(`host/quip-${questionId}-${mode}.mp3`),
+  };
+}
 
 export const promptUrl = (questionId: string) => byPath.get(`prompt/${questionId}.mp3`);
 export const voiceUrl = (questionId: string) => byPath.get(`voice/${questionId}.mp3`);

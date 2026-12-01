@@ -1,7 +1,9 @@
-import { pickLine, type Line } from "../audio/media";
+import { pickLine, quipFor, type Line } from "../audio/media";
 import { MIDWAY_INDEX, NICE_SHARE } from "./engine";
 
 export interface AnswerContext {
+  /** the question just answered */
+  questionId?: string;
   /** 0-based question index */
   index: number;
   isRight: boolean;
@@ -32,7 +34,10 @@ export function chooseReaction(ctx: AnswerContext, rng: () => number = Math.rand
   };
 }
 
+/** A question's own quip beats everything; otherwise Santa interjects or the elf reacts. */
 export function reactionFor(ctx: AnswerContext): Line | null {
+  const quip = ctx.questionId ? quipFor(ctx.questionId) : undefined;
+  if (quip) return quip;
   const r = chooseReaction(ctx);
   if (!r) return null;
   return r.speaker === "santa" ? pickLine("santa", r.kind) : pickLine("elf", r.kind);

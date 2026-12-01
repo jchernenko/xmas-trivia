@@ -2,6 +2,7 @@
 //   infisical run --env=dev -- node scripts/gen-audio.mjs voices     list voices on the account
 //   ... audition [outDir]   one sample line per voice in audio-config.json "auditionVoices"
 //   ... host                Santa + elf lines (src/data/lines.json + lines-naughty.json) -> src/assets/audio/host/<speaker>-<kind>-<n>.mp3
+//   ... quips               question-specific jokes (src/data/quips.json) -> host/quip-<id>-<nice|naughty>.mp3
 //   ... questions           elf reads each prompt -> src/assets/audio/prompt/<id>.mp3
 //                           comic voices read "voice" scripts -> src/assets/audio/voice/<id>.mp3
 // Existing files are skipped, so re-running only pays for what's new. Delete a file to redo it.
@@ -113,6 +114,17 @@ if (cmd === "voices") {
       }
     }
   }
+} else if (cmd === "quips") {
+  const quips = JSON.parse(readFileSync(join(root, "src/data/quips.json"), "utf8"));
+  const dir = join(root, "src/assets/audio/host");
+  mkdirSync(dir, { recursive: true });
+  for (const [id, q] of Object.entries(quips)) {
+    const voice = need(config.voices[q.speaker], `voices.${q.speaker}`);
+    for (const mode of ["nice", "naughty"]) {
+      if (q[mode])
+        await tts(voice, q[mode], join(dir, `quip-${id}-${mode}.mp3`), STYLE_SETTINGS[q.speaker]);
+    }
+  }
 } else if (cmd === "questions") {
   const qdir = join(root, "src/data/questions");
   const promptDir = join(root, "src/assets/audio/prompt");
@@ -131,5 +143,7 @@ if (cmd === "voices") {
     }
   }
 } else {
-  console.log("Usage: node scripts/gen-audio.mjs voices | audition [dir] | host | questions");
+  console.log(
+    "Usage: node scripts/gen-audio.mjs voices | audition [dir] | host | quips | questions",
+  );
 }

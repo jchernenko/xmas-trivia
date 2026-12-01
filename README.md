@@ -21,6 +21,7 @@ Other scripts:
 | `npm run audio:voices`           | List ElevenLabs voices on the account                                           |
 | `npm run audio:audition`         | Generate one sample line per voice in `scripts/audio-config.json` → `audition/` |
 | `npm run audio:host` | Santa + MC Jingles lines (`src/data/lines.json`) → `src/assets/audio/host/` |
+| `npm run audio:quips` | Question-specific Santa/elf quips (`src/data/quips.json`) → `src/assets/audio/host/` |
 | `npm run audio:questions` | MC Jingles reads every question → `src/assets/audio/prompt/`; comic voices read Music "voice" scripts → `src/assets/audio/voice/` |
 
 Audio scripts skip files that already exist, so re-running only pays for new lines. Delete a file to regenerate it.
@@ -29,6 +30,7 @@ Audio scripts skip files that already exist, so re-running only pays for new lin
 
 - **Questions:** `src/data/questions/<category>.json`. Types: `mc` (multiple choice), `voice` (AI voice reads `script`; shown as text if no recording), `clip` (song intro from `src/assets/audio/clips/<audio>`; skipped until the file exists).
 - **Hosts:** Santa opens each round, interjects (3-in-a-row streak, 3 wrong in a row, halfway) and gives the nice/naughty verdict. His elf MC Jingles reads every question and reacts to answers. Their lines are in `src/data/lines.json`; every line is also shown as a subtitle, which is the fallback when a recording is missing.
+- **Quips:** 38 questions have their own joke (a Nice and a Naughty version) in `src/data/quips.json`. It plays right after the answer, in place of the usual reaction. Record with `npm run audio:quips`.
 - **Nice / Naughty mode:** players pick it on the category screen. Switching to Naughty asks a quick grown-up math question (e.g. 17 × 6). It resets to Nice whenever the kiosk returns to the scoreboard, and a 😈 shows in the taskbar while it's on. It swaps Santa and MC Jingles to the R-rated lines in `src/data/lines-naughty.json` (questions don't change).
 - **Voices:** set `voices.santa`, `voices.elf` and `styleVoices` in `scripts/audio-config.json`.
 - **Running the audio scripts in a Claude Code cloud session:** prefix with `NODE_USE_ENV_PROXY=1` so Node's `fetch` goes through the sandbox proxy, and set `ELEVENLABS_API_KEY=proxy-injected`. The proxy supplies the real key.

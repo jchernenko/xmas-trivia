@@ -21,3 +21,24 @@ describe("pickLine", () => {
     }
   });
 });
+
+describe("quipFor", () => {
+  it("returns the nice or naughty quip for the current mode", async () => {
+    const quips = (await import("../data/quips.json")).default as Record<
+      string,
+      { nice: string; naughty: string }
+    >;
+    const { quipFor } = await import("./media");
+    const id = Object.keys(quips)[0];
+    expect(quipFor(id)?.text).toBe(quips[id].nice);
+    setNaughty(true);
+    expect(quipFor(id)?.text).toBe(quips[id].naughty);
+    expect(quipFor("no-such-question")).toBeUndefined();
+  });
+  it("every quip belongs to a real question", async () => {
+    const quips = (await import("../data/quips.json")).default;
+    const { ALL_QUESTIONS } = await import("../data");
+    const ids = new Set(ALL_QUESTIONS.map((q) => q.id));
+    for (const id of Object.keys(quips)) expect(ids.has(id), id).toBe(true);
+  });
+});

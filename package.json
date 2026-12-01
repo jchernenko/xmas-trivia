@@ -13,7 +13,8 @@
     "audio:voices": "infisical run --env=dev -- node scripts/gen-audio.mjs voices",
     "audio:audition": "infisical run --env=dev -- node scripts/gen-audio.mjs audition",
     "audio:host": "infisical run --env=dev -- node scripts/gen-audio.mjs host",
-    "audio:questions": "infisical run --env=dev -- node scripts/gen-audio.mjs questions"
+    "audio:questions": "infisical run --env=dev -- node scripts/gen-audio.mjs questions",
+    "audio:quips": "infisical run --env=dev -- node scripts/gen-audio.mjs quips"
   },
   "dependencies": {
     "@fontsource/press-start-2p": "^5.3.0",

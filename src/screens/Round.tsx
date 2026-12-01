@@ -102,6 +102,7 @@ export function Round({ category, questions, onDone }: RoundProps) {
       else sfx.wrong();
 
       const line = reactionFor({
+        questionId: q.id,
         index,
         isRight,
         timedOut: choice === null,
