@@ -283,9 +283,9 @@
       "Scrunchie"
     ],
     "answer": 3,
-    "fact": "The scrunchie was patented in 1987 by singer Rommy Revson, who named it after her poodle.",
+    "fact": "The scrunchie was patented in 1987 by Rommy Revson, who named it the \"Scunci\" after her pet poodle.",
     "difficulty": "easy",
-    "confidence": "check"
+    "confidence": "high"
   },
   {
     "id": "gen-019",
@@ -411,9 +411,9 @@
       "Bop It"
     ],
     "answer": 3,
-    "fact": "Bop It hit shelves in 1996 and later added more actions like 'Spin it!' and 'Flick it!'.",
+    "fact": "The original 1996 Bop It had just three moves (bop, twist and pull), and a perfect score was 100.",
     "difficulty": "medium",
-    "confidence": "check"
+    "confidence": "high"
   },
   {
     "id": "gen-027",
@@ -555,9 +555,9 @@
       "Fruit by the Foot"
     ],
     "answer": 3,
-    "fact": "General Mills introduced Fruit by the Foot in 1991.",
+    "fact": "General Mills introduced Fruit by the Foot in 1991, sold under its Betty Crocker brand.",
     "difficulty": "easy",
-    "confidence": "check"
+    "confidence": "high"
   },
   {
     "id": "gen-036",
@@ -653,7 +653,7 @@
     "answer": 1,
     "fact": "The 'Got Milk?' slogan debuted in 1993 and was later paired with the milk-mustache ads.",
     "difficulty": "easy",
-    "confidence": "check"
+    "confidence": "high"
   },
   {
     "id": "gen-042",
