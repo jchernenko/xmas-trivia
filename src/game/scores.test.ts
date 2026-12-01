@@ -63,3 +63,11 @@ describe("scores", () => {
     expect(loadRecent(s)).toHaveLength(60);
   });
 });
+
+describe("kids' boards", () => {
+  it("kids' scores don't appear on the grown-up Overall board", () => {
+    const all = [e("KID", 1900, 1, "kidslittle"), e("MOM", 900, 2, "music")];
+    expect(topScores(all, "all").map((x) => x.initials)).toEqual(["MOM"]);
+    expect(topScores(all, "kidslittle").map((x) => x.initials)).toEqual(["KID"]);
+  });
+});

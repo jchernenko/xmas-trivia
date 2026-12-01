@@ -1,5 +1,5 @@
 import { pickLine, quipFor, type Line } from "../audio/media";
-import { MIDWAY_INDEX, NICE_SHARE } from "./engine";
+import { midwayIndex, NICE_SHARE, ROUND_LENGTH } from "./engine";
 
 export interface AnswerContext {
   /** the question just answered */
@@ -8,6 +8,8 @@ export interface AnswerContext {
   index: number;
   isRight: boolean;
   timedOut: boolean;
+  /** questions in this round (defaults to the grown-up round length) */
+  total?: number;
   /** consecutive right / wrong answers including this one */
   right: number;
   wrong: number;
@@ -26,7 +28,8 @@ export function chooseReaction(ctx: AnswerContext, rng: () => number = Math.rand
   if (ctx.isRight && (ctx.right === 3 || ctx.right === 6))
     return { speaker: "santa", kind: "streak" };
   if (!ctx.isRight && ctx.wrong === 3) return { speaker: "santa", kind: "cold" };
-  if (ctx.index === MIDWAY_INDEX) return { speaker: "santa", kind: "midway" };
+  if (ctx.index === midwayIndex(ctx.total ?? ROUND_LENGTH))
+    return { speaker: "santa", kind: "midway" };
   if (rng() >= ELF_REACTION_RATE) return null;
   return {
     speaker: "elf",

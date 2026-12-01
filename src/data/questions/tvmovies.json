@@ -563,5 +563,230 @@
     "fact": "Screech was played by Dustin Diamond, who stayed with the franchise through several spinoffs.",
     "difficulty": "hard",
     "confidence": "high"
+  },
+  {
+    "id": "tv-051",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "Which Family Matters neighbor made \"Did I do that?\" a 90s catchphrase?",
+    "choices": ["Eddie Winslow", "Kel Mitchell", "Steve Urkel", "Cory Matthews"],
+    "answer": 2,
+    "fact": "Urkel was meant to be a one-off guest, but Jaleel White took over the show.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-052",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "In Mrs. Doubtfire, what is Mrs. Doubtfire's full first name?",
+    "choices": ["Euphegenia", "Gertrude", "Agatha", "Mildred"],
+    "answer": 0,
+    "fact": "Daniel makes up the name on the spot after seeing a newspaper headline: \"Police Doubt Fire Was Accidental.\"",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-053",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "On Kenan & Kel, what drink does Kel famously love?",
+    "choices": ["Grape soda", "Root beer", "Cherry Coke", "Orange soda"],
+    "answer": 3,
+    "fact": "\"Who loves orange soda? Kel loves orange soda! Is it true? I do, I do, I do-o-o!\"",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-054",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "In Men in Black, what is the flashy device that wipes people's memories?",
+    "choices": ["The Memory Zapper", "The Neuralyzer", "The Flashinator", "The Forget-Me-Stick"],
+    "answer": 1,
+    "fact": "Agents wear Ray-Bans so the Neuralyzer flash does not wipe their own memories.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-055",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "On Married... with Children, Al Bundy brags about 4 touchdowns in one game for which school?",
+    "choices": ["Polk High", "Shermer High", "Ridgemont High", "West Beverly High"],
+    "answer": 0,
+    "fact": "Al never stopped reliving that single 1966 game, usually with his hand down his pants.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-056",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "In Office Space, what does Milton refuse to give up?",
+    "choices": [
+      "His corner office",
+      "His TPS reports",
+      "His red Swingline stapler",
+      "His parking spot"
+    ],
+    "answer": 2,
+    "fact": "Swingline did not make a red stapler until fans demanded one after the movie.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-057",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "What was the name of the real orca who played Willy in Free Willy?",
+    "choices": ["Shamu", "Keiko", "Tilly", "Luna"],
+    "answer": 1,
+    "fact": "Fan pressure after the movie got Keiko moved to Iceland and eventually released into the wild.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-058",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "What is The Dude's drink of choice in The Big Lebowski?",
+    "choices": ["Old Fashioned", "Rum and Coke", "Tequila Sunrise", "White Russian"],
+    "answer": 3,
+    "fact": "The Dude drinks about nine White Russians on screen and calls one a \"Caucasian.\"",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-059",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "What is the name of Martin Crane's dog on Frasier?",
+    "choices": ["Eddie", "Buddy", "Murray", "Rusty"],
+    "answer": 0,
+    "fact": "Eddie was played by a Jack Russell terrier named Moose, who got more fan mail than most of the cast.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-060",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "In Speed, the bus bomb goes off if the bus drops below what speed?",
+    "choices": ["30 mph", "55 mph", "70 mph", "50 mph"],
+    "answer": 3,
+    "fact": "Pop quiz, hotshot: Sandra Bullock's Annie drives the bus because the driver got shot.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-061",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "What is the last name of the three witch sisters in Hocus Pocus?",
+    "choices": ["Halliwell", "Owens", "Sanderson", "Spellman"],
+    "answer": 2,
+    "fact": "Winifred, Mary and Sarah were played by Bette Midler, Kathy Najimy and Sarah Jessica Parker.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-062",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "In Twister, what do the storm chasers name their tornado-sensor device?",
+    "choices": ["Glinda", "Dorothy", "Big Bertha", "Stormchaser"],
+    "answer": 1,
+    "fact": "It is a nod to The Wizard of Oz, which is playing on TV at Aunt Meg's house.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-063",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "What is the name of the masked killer in Scream (1996)?",
+    "choices": ["The Shape", "Leatherface", "The Reaper", "Ghostface"],
+    "answer": 3,
+    "fact": "Ghostface was voiced by Roger L. Jackson, who also voiced Mojo Jojo on The Powerpuff Girls.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-064",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "Who hosted Who Wants to Be a Millionaire when it hit US TV in 1999?",
+    "choices": ["Regis Philbin", "Alex Trebek", "Pat Sajak", "Bob Barker"],
+    "answer": 0,
+    "fact": "\"Is that your final answer?\" became a catchphrase, and Regis's monochrome shirt-and-tie look sold in stores.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-065",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "What is Beavis's sugar-crazed alter ego on Beavis and Butt-Head?",
+    "choices": ["Captain Bunghole", "Super Beavis", "The Great Cornholio", "The Mighty Butthole"],
+    "answer": 2,
+    "fact": "\"I am the Great Cornholio! I need TP for my bunghole!\"",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-066",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "On Friends, what does Ross keep yelling while moving a couch up the stairs?",
+    "choices": ["\"Lift!\"", "\"Pivot!\"", "\"Turn!\"", "\"Push!\""],
+    "answer": 1,
+    "fact": "Chandler finally snaps back: \"Shut up! Shut up! Shut up!\"",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-067",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "In Ace Ventura: Pet Detective, what is the kidnapped Miami Dolphins mascot named?",
+    "choices": ["Snowflake", "Flipper", "Bubbles", "Splash"],
+    "answer": 0,
+    "fact": "The kidnapper also grabs quarterback Dan Marino, who plays himself.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-068",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "On Boy Meets World, who is Cory's teacher, principal and backyard neighbor?",
+    "choices": ["Mr. Turner", "Mr. Belvedere", "Mr. Hand", "Mr. Feeny"],
+    "answer": 3,
+    "fact": "William Daniels, who played Feeny, was also the voice of KITT on Knight Rider.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-069",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "In Pulp Fiction, what do they call a Quarter Pounder with Cheese in Paris?",
+    "choices": ["Le Grand Fromage", "Royale with Cheese", "Quarter Royale", "Le Big Cheese"],
+    "answer": 1,
+    "fact": "Because of the metric system: they would not know what a quarter pounder is.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-070",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "In Dumb and Dumber, Lloyd and Harry drive across the country in a van shaped like what?",
+    "choices": ["A hot dog", "A cow", "A shaggy dog", "A giant shoe"],
+    "answer": 2,
+    "fact": "It was the \"Mutt Cutts\" pet-grooming van, and Harry spent his life savings on it.",
+    "difficulty": "easy",
+    "confidence": "high"
   }
 ]

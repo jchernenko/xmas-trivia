@@ -1,4 +1,4 @@
-import type { Category, ScoreEntry } from "../types";
+import { isKids, type Category, type ScoreEntry } from "../types";
 
 /**
  * Everything persistent lives in the kiosk browser's localStorage. Every access is wrapped so a
@@ -51,14 +51,16 @@ const byScore = (a: ScoreEntry, b: ScoreEntry) => b.score - a.score || a.at - b.
 
 export function topScores(all: ScoreEntry[], category: Category | "all", n = 10): ScoreEntry[] {
   return all
-    .filter((e) => category === "all" || e.category === category)
+    .filter((e) => (category === "all" ? !isKids(e.category) : e.category === category))
     .sort(byScore)
     .slice(0, n);
 }
 
 /** 1-based rank of an entry within its category board. */
 export function rankOf(all: ScoreEntry[], entry: ScoreEntry, category: Category | "all"): number {
-  const board = all.filter((e) => category === "all" || e.category === category).sort(byScore);
+  const board = all
+    .filter((e) => (category === "all" ? !isKids(e.category) : e.category === category))
+    .sort(byScore);
   return board.indexOf(entry) + 1;
 }
 

@@ -188,5 +188,150 @@
     "speaker": "santa",
     "nice": "Homer as a mall Santa! Hey, the beard is hard work. Respect the beard.",
     "naughty": "Homer as a mall Santa. Itchy suit, fake beard. Mrs. Claus says the suit's the only thing that still gets her going. Last year she asked if I'd been naughty. Two billion houses, and THAT was the scariest stop of the night."
+  },
+  "gen-051": {
+    "speaker": "elf",
+    "nice": "Finish him! ...with kindness. It's Christmas.",
+    "naughty": "'Finish him!' The two scariest words a man can hear at two in the morning after six eggnogs."
+  },
+  "gen-052": {
+    "speaker": "santa",
+    "nice": "Bud. Weis. Er. Santa's reindeer tried that bit. Rudolph kept missing his cue.",
+    "naughty": "Three frogs croaking a beer name. That's also how the elves sound after the workshop party. Bud. Weis. Urrrrp."
+  },
+  "gen-053": {
+    "speaker": "elf",
+    "nice": "Cow spots! Your computer showed up dressed for a barn dance.",
+    "naughty": "Cow-spotted boxes. Back when downloading one picture took forty minutes. One... line... at... a... time. Some of you remember why you waited."
+  },
+  "gen-056": {
+    "speaker": "santa",
+    "nice": "One-four-three: I love you! Santa paged Mrs. Claus that every Christmas Eve.",
+    "naughty": "One-four-three means I love you. Eight-oh-oh-eight-five means something else entirely. Turn it upside down, grown-ups."
+  },
+  "gen-057": {
+    "speaker": "santa",
+    "nice": "Tae Bo! Santa tried it once. The sleigh still has a dent.",
+    "naughty": "Tae Bo! Mrs. Claus did it every morning in 1998. In spandex. Santa doesn't remember much of 1998."
+  },
+  "gen-059": {
+    "speaker": "elf",
+    "nice": "Ask Jeeves! The butler who knew everything. Except how to beat Google.",
+    "naughty": "Ask Jeeves. Every teenager in 1998 asked Jeeves something they would rather die than ask their parents."
+  },
+  "gen-063": {
+    "speaker": "santa",
+    "nice": "Zima! Clear, fizzy, and gone forever. Crystal Pepsi's cooler cousin.",
+    "naughty": "Zima! The drink that got a whole generation of college freshmen to second base. Then sick. Then home."
+  },
+  "gen-064": {
+    "speaker": "elf",
+    "nice": "Holyfield! That fight got bitten... er, cut short.",
+    "naughty": "Tyson took a bite out of Holyfield's ear. Mrs. Claus says Santa has never once shown that much passion in the bedroom. Ouch."
+  },
+  "gen-070": {
+    "speaker": "elf",
+    "nice": "You have died of dysentery! Every 90's kid's first lesson in mortality.",
+    "naughty": "You have died of dysentery. Also how Santa describes the morning after Cousin Eddie's homemade eggnog."
+  },
+  "tv-051": {
+    "speaker": "elf",
+    "nice": "Did I do that? Yes, Urkel. Every single time.",
+    "naughty": "'Did I do that?' Famous last words of every guy who ever skipped the condom aisle."
+  },
+  "tv-056": {
+    "speaker": "santa",
+    "nice": "Milton and his red Swingline. Santa feels the same way about his sleigh.",
+    "naughty": "Milton burned the building down over a stapler. The elves did the same thing when we switched them to decaf."
+  },
+  "tv-058": {
+    "speaker": "santa",
+    "nice": "A White Russian! The Dude abides. So does Santa.",
+    "naughty": "White Russians! Santa's had four tonight. That's why the sleigh has a designated driver. His name is Rudolph, he's sober, and he's judgy."
+  },
+  "tv-061": {
+    "speaker": "santa",
+    "nice": "The Sanderson sisters! Spookier than a Christmas without cookies.",
+    "naughty": "Three witch sisters, one big pot, lots of yelling. Sounds like Thanksgiving with Mrs. Claus's side of the family."
+  },
+  "tv-065": {
+    "speaker": "elf",
+    "nice": "I am the Great Cornholio! I need T.P. for my... sleigh!",
+    "naughty": "I am the Great Cornholio! I need T.P. for my bunghole! ...Santa made me say it. It's in my contract."
+  },
+  "tv-066": {
+    "speaker": "elf",
+    "nice": "PIVOT! PIVOT! Santa yells that every time the sleigh clips a chimney.",
+    "naughty": "PIVOT! Also what Mrs. Claus yells at Santa in the bedroom. He's not great with directions."
+  },
+  "tv-069": {
+    "speaker": "santa",
+    "nice": "Royale with Cheese! Santa eats in every country. France has the fanciest cookies.",
+    "naughty": "Royale with Cheese. In France, Santa's called Père Noël, and apparently he's a much better lover. Mrs. Claus has done research."
+  },
+  "tv-070": {
+    "speaker": "elf",
+    "nice": "The Mutt Cutts van! It even had a tongue.",
+    "naughty": "The Mutt Cutts van: terrible mileage, smells like wet dog. Exactly like Santa's sleigh. That's reindeer for you."
+  },
+  "xmas-052": {
+    "speaker": "elf",
+    "nice": "A squirrel in the tree! Best Christmas surprise since the cat met the light cord.",
+    "naughty": "Something leaps out of the tree and everybody screams. Same thing happened at Santa's office party. It wasn't a squirrel. It was Gary from accounting."
+  },
+  "xmas-057": {
+    "speaker": "elf",
+    "nice": "Bonestorm! Marge said no, and Bart learned his lesson. Eventually.",
+    "naughty": "Bonestorm! Bart stole a video game. Santa once stole a kiss from Mrs. Claus's sister under the mistletoe. We don't talk about Christmas 1987."
+  },
+  "xmas-062": {
+    "speaker": "santa",
+    "nice": "The Red Ranger! Red, like Santa's suit. Coincidence? Santa thinks not.",
+    "naughty": "Red Ranger! Santa wears red too. And believe me, spandex is not forgiving after two billion cookies."
+  },
+  "xmas-064": {
+    "speaker": "elf",
+    "nice": "Super Soaker! The most powerful toy ever invented. Ask any little brother.",
+    "naughty": "Super Soaker. Thirty feet of range, and every guy here still had better aim with it than he does in the bathroom."
+  },
+  "xmas-065": {
+    "speaker": "elf",
+    "nice": "Charizard! Kids traded their lunches, their bikes, and their little brothers for that card.",
+    "naughty": "Charizard! Some of you have one in a binder in your parents' basement worth more than your car. Go check. We'll wait."
+  },
+  "xmas-068": {
+    "speaker": "santa",
+    "nice": "A dentist! The only elf who ever traded toys for teeth. Respect.",
+    "naughty": "Hermey wanted to be a dentist. Santa's been once since 1964. After two hundred years of cookies, the dentist needed a drink."
+  },
+  "mus-039": {
+    "speaker": "elf",
+    "nice": "Closing Time! Every bar's polite way of saying go home.",
+    "naughty": "Closing Time! At this party that means grab your coat and whoever you came with. Or whoever's closest."
+  },
+  "mus-042": {
+    "speaker": "elf",
+    "nice": "Milli Vanilli! Turns out the voices were coming from somewhere else. Like Santa's 'homemade' cookies.",
+    "naughty": "Milli Vanilli faked it for two years. Mrs. Claus says that's nothing. She's been faking it since 1823."
+  },
+  "mus-043": {
+    "speaker": "santa",
+    "nice": "Backwards! Kris Kross made you jump. Santa just made himself dizzy.",
+    "naughty": "Kris Kross wore everything backwards. Santa tried it once. Took Mrs. Claus twenty minutes to find the fly."
+  },
+  "mus-045": {
+    "speaker": "santa",
+    "nice": "A symbol! Santa tried that once. The kids kept writing 'Santa' anyway.",
+    "naughty": "Prince changed his name to a symbol. Santa changed his to 'Daddy' for one night in 1994. Mrs. Claus still laughs about it."
+  },
+  "mus-047": {
+    "speaker": "elf",
+    "nice": "Hammer pants! Can't touch this... because there's too much fabric.",
+    "naughty": "Hammer pants: enough fabric to smuggle a second person in there. Some of you did. At prom."
+  },
+  "mus-053": {
+    "speaker": "santa",
+    "nice": "Twelve CDs for a penny! Santa's still getting the bills.",
+    "naughty": "Columbia House: twelve CDs for a penny, then a lifetime of guilt and invoices. The original toxic relationship."
   }
 }

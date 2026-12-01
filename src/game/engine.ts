@@ -1,13 +1,30 @@
-import type { Question } from "../types";
+import { isKids, type Category, type Question } from "../types";
 
 export const ROUND_LENGTH = 15;
 /** Santa's halfway check-in comes after this (0-based) question: after question 8 of 15. */
-export const MIDWAY_INDEX = Math.ceil(ROUND_LENGTH / 2) - 1;
+export const midwayIndex = (length: number) => Math.ceil(length / 2) - 1;
+export const MIDWAY_INDEX = midwayIndex(ROUND_LENGTH);
 /** Share of questions right for Santa's nice-list verdict (9 of 15). */
 export const NICE_SHARE = 0.6;
 export const QUESTION_MS = 15_000;
 export const BASE_POINTS = 100;
 export const MAX_SPEED_BONUS = 100;
+
+export interface RoundConfig {
+  length: number;
+  questionMs: number;
+  /** MC Jingles reads each answer choice aloud too (for kids who can't read yet). */
+  readChoices: boolean;
+  kids: boolean;
+}
+
+/** Grown-ups: 15 questions, 15 s. Kids: 10 questions, 25 s; the little ones hear the choices read. */
+export function roundConfig(category: Category): RoundConfig {
+  if (!isKids(category)) {
+    return { length: ROUND_LENGTH, questionMs: QUESTION_MS, readChoices: false, kids: false };
+  }
+  return { length: 10, questionMs: 25_000, readChoices: category === "kidslittle", kids: true };
+}
 
 type Rng = () => number;
 
@@ -23,7 +40,12 @@ export function shuffle<T>(items: readonly T[], rng: Rng = Math.random): T[] {
 /** Shuffle a question's choices so replays look different, keeping the answer index correct. */
 export function shuffleChoices(q: Question, rng: Rng = Math.random): Question {
   const order = shuffle([0, 1, 2, 3].slice(0, q.choices.length), rng);
-  return { ...q, choices: order.map((i) => q.choices[i]), answer: order.indexOf(q.answer) };
+  return {
+    ...q,
+    choices: order.map((i) => q.choices[i]),
+    answer: order.indexOf(q.answer),
+    choiceOrder: order,
+  };
 }
 
 /**

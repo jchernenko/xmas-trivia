@@ -1,0 +1,44 @@
+{
+  "santa": {
+    "intro": [
+      "Ho ho ho! Welcome to Kids' Corner! Santa's helper M C Jingles is going to read the questions. Ready? Let's play!",
+      "Ho ho ho! Hello, little elf! Ten questions, and you can do it! Take it away, M C Jingles!",
+      "Ho ho ho! Santa loves a smart cookie. Let's see how many you can get! Here's M C Jingles!"
+    ],
+    "midway": [
+      "Ho ho ho! Halfway there! You're doing great!",
+      "Wow, look at you go! Five more to go!"
+    ],
+    "streak": [
+      "Ho ho ho! Three in a row! You're a superstar!",
+      "Wow! You're as fast as Rudolph!",
+      "Ho ho ho! Santa's putting a big gold star next to your name!"
+    ],
+    "cold": [
+      "That's okay! Even Santa gets mixed up sometimes. Keep going!",
+      "Don't worry, little elf. The next one's yours!"
+    ],
+    "nice": [
+      "Ho ho ho! Amazing job! You're on the nice list for sure! Type your initials so everyone can see!",
+      "Wow, you're a trivia champion! Santa is so proud of you! Put your initials on the board!"
+    ],
+    "naughty": [
+      "Ho ho ho! Great try! Every question makes you smarter. Put your initials on the board!",
+      "Good job playing! Santa thinks you're wonderful. Type your initials, and play again anytime!"
+    ]
+  },
+  "elf": {
+    "correct": [
+      "Yay! You got it!",
+      "Woo-hoo! Great job!",
+      "That's right! High five!",
+      "Awesome! You're so smart!"
+    ],
+    "wrong": [
+      "Oops! Nice try!",
+      "So close! You'll get the next one!",
+      "Not quite! Good guess, though!"
+    ],
+    "timeout": ["Time's up! That was a tricky one!", "Oh no, out of time! Let's try the next one!"]
+  }
+}

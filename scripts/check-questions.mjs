@@ -3,7 +3,14 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const dir = new URL("../src/data/questions/", import.meta.url).pathname;
-const CATEGORIES = { general: "gen", tvmovies: "tv", christmas: "xmas", music: "mus" };
+const CATEGORIES = {
+  general: "gen",
+  tvmovies: "tv",
+  christmas: "xmas",
+  music: "mus",
+  kidslittle: "kl",
+  kidsbig: "kb",
+};
 const TYPES = ["mc", "clip", "voice"];
 let errors = 0;
 const seen = new Set();

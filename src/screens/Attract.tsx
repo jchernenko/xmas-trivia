@@ -11,9 +11,19 @@ const BOARDS: (Category | "all")[] = [
   "tvmovies",
   "christmas",
   "mixtape",
+  "kidslittle",
+  "kidsbig",
 ];
 
-export function Attract({ scores, onPlay }: { scores: ScoreEntry[]; onPlay: () => void }) {
+export function Attract({
+  scores,
+  onPlay,
+  onKids,
+}: {
+  scores: ScoreEntry[];
+  onPlay: () => void;
+  onKids: () => void;
+}) {
   const [i, setI] = useState(0);
   useEffect(() => {
     const id = window.setInterval(() => setI((n) => (n + 1) % BOARDS.length), 6000);
@@ -30,7 +40,18 @@ export function Attract({ scores, onPlay }: { scores: ScoreEntry[]; onPlay: () =
       <Win title="HISCORES.EXE" icon="🏆" tone="green" className="attract-win">
         <Board entries={topScores(scores, cat)} category={cat} />
       </Win>
-      <button className="btn btn-huge blink">▶ TOUCH TO PLAY</button>
+      <div className="attract-buttons">
+        <button className="btn btn-huge blink">▶ TOUCH TO PLAY</button>
+        <button
+          className="btn btn-huge kids-btn"
+          onClick={(e) => {
+            e.stopPropagation();
+            onKids();
+          }}
+        >
+          🧸 KIDS' CORNER
+        </button>
+      </div>
       <div className="marquee">
         <span>
           ★ Welcome to the information superhighway ★ Pick a category, answer 15 questions, get on

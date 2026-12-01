@@ -1,4 +1,4 @@
-import type { Category, Question } from "../types";
+import { isKids, type Category, type Question } from "../types";
 import { hasClip } from "../audio/media";
 
 // Every *.json in ./questions is a question bank. A missing bank (e.g. not drafted yet) is fine.
@@ -13,7 +13,7 @@ export const ALL_QUESTIONS: Question[] = Object.values(banks).flat();
 export function playablePool(category: Category, disabled: readonly string[]): Question[] {
   return ALL_QUESTIONS.filter(
     (q) =>
-      (category === "mixtape" || q.category === category) &&
+      (category === "mixtape" ? !isKids(q.category) : q.category === category) &&
       !disabled.includes(q.id) &&
       (q.type !== "clip" || (q.audio !== undefined && hasClip(q.audio))),
   );

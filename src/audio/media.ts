@@ -4,12 +4,15 @@
  *   host/<speaker>-<kind>-<n>.mp3  Santa / elf lines from src/data/lines.json, e.g. host/elf-correct-1.mp3
  *   host/naughty-<speaker>-<kind>-<n>.mp3  the same from lines-naughty.json (adults-only mode)
  *   host/quip-<questionId>-<nice|naughty>.mp3  a question-specific quip (src/data/quips.json)
+ *   host/kids-<speaker>-<kind>-<n>.mp3  the same from lines-kids.json (Kids' Corner)
  *   prompt/<questionId>.mp3        the elf reading a question
+ *   choice/<questionId>-<n>.mp3    the elf reading answer choice n (original order), Little Elves only
  *   voice/<questionId>.mp3         comic voice reading a "voice" question's script
  *   clips/<file>.mp3               song intros for clip questions
  */
 import lines from "../data/lines.json";
 import naughtyLines from "../data/lines-naughty.json";
+import kidLines from "../data/lines-kids.json";
 import quips from "../data/quips.json";
 
 const files = import.meta.glob<string>("../assets/audio/**/*.mp3", {
@@ -35,9 +38,11 @@ export interface Line {
 export function pickLine(speaker: "santa", kind: SantaKind): Line;
 export function pickLine(speaker: "elf", kind: ElfKind): Line;
 export function pickLine(speaker: Speaker, kind: string): Line {
-  const spicy = naughty ? (naughtyLines[speaker] as Record<string, string[]>)[kind] : undefined;
-  const texts = spicy?.length ? spicy : (lines[speaker] as Record<string, string[]>)[kind];
-  const prefix = spicy?.length ? "naughty-" : "";
+  // Kids' Corner beats everything; then Naughty; then the clean set. A set missing a kind falls back.
+  const set = kids ? kidLines : naughty ? naughtyLines : null;
+  const special = set ? (set[speaker] as Record<string, string[]>)[kind] : undefined;
+  const texts = special?.length ? special : (lines[speaker] as Record<string, string[]>)[kind];
+  const prefix = special?.length ? (kids ? "kids-" : "naughty-") : "";
   const i = Math.floor(Math.random() * texts.length);
   return {
     speaker,
@@ -46,10 +51,16 @@ export function pickLine(speaker: Speaker, kind: string): Line {
   };
 }
 
-/** Adults-only host lines (toggled in the admin panel). */
+/** Adults-only host lines (Naughty mode on the category screen). */
 let naughty = false;
 export const setNaughty = (n: boolean) => {
   naughty = n;
+};
+
+/** Kids' Corner: gentle, encouraging lines and no quips. */
+let kids = false;
+export const setKids = (k: boolean) => {
+  kids = k;
 };
 
 /** A joke written for this specific question, in the current Nice/Naughty mode, if it has one. */
@@ -57,7 +68,7 @@ export function quipFor(questionId: string): Line | undefined {
   const q = (quips as Record<string, { speaker: Speaker; nice: string; naughty: string }>)[
     questionId
   ];
-  if (!q) return undefined;
+  if (!q || kids) return undefined;
   const mode = naughty ? "naughty" : "nice";
   return {
     speaker: q.speaker,
@@ -67,6 +78,8 @@ export function quipFor(questionId: string): Line | undefined {
 }
 
 export const promptUrl = (questionId: string) => byPath.get(`prompt/${questionId}.mp3`);
+export const choiceUrl = (questionId: string, originalIndex: number) =>
+  byPath.get(`choice/${questionId}-${originalIndex + 1}.mp3`);
 export const voiceUrl = (questionId: string) => byPath.get(`voice/${questionId}.mp3`);
 export const clipUrl = (file: string) => byPath.get(`clips/${file}`);
 export const hasClip = (file: string) => byPath.has(`clips/${file}`);

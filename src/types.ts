@@ -1,5 +1,8 @@
 /** The four question banks. */
-export type QuestionCategory = "general" | "music" | "tvmovies" | "christmas";
+export type QuestionCategory =
+  "general" | "music" | "tvmovies" | "christmas" | "kidslittle" | "kidsbig";
+export const KID_CATEGORIES = ["kidslittle", "kidsbig"] as const;
+export const isKids = (c: string) => (KID_CATEGORIES as readonly string[]).includes(c);
 /** What a player can pick: a bank, or the Mixtape that draws from all of them. */
 export type Category = QuestionCategory | "mixtape";
 
@@ -21,8 +24,16 @@ export const CATEGORIES: { id: Category; label: string; icon: string; blurb: str
   },
 ];
 
+/** Kids' Corner: two age groups, each with its own questions and scoreboard. */
+export const KIDS: { id: Category; label: string; icon: string; ages: string }[] = [
+  { id: "kidslittle", label: "Little Elves", icon: "🐣", ages: "ages 4–7" },
+  { id: "kidsbig", label: "Big Elves", icon: "🦌", ages: "ages 8–12" },
+];
+
 export const categoryLabel = (c: Category | "all"): string =>
-  c === "all" ? "Overall" : (CATEGORIES.find((x) => x.id === c)?.label ?? c);
+  c === "all"
+    ? "Overall"
+    : (CATEGORIES.find((x) => x.id === c)?.label ?? KIDS.find((x) => x.id === c)?.label ?? c);
 
 export type QuestionType = "mc" | "clip" | "voice";
 
@@ -41,6 +52,8 @@ export interface Question {
   voiceStyle?: string;
   /** clip: file name inside src/assets/audio/clips */
   audio?: string;
+  /** Set when choices are shuffled: the original index of each displayed choice (for per-choice audio). */
+  choiceOrder?: number[];
 }
 
 export interface ScoreEntry {

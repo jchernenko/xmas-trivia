@@ -94,6 +94,7 @@ if (cmd === "voices") {
   const sets = [
     ["src/data/lines.json", ""],
     ["src/data/lines-naughty.json", "naughty-"],
+    ["src/data/lines-kids.json", "kids-"],
   ];
   for (const [file, prefix] of sets) {
     const lines = JSON.parse(readFileSync(join(root, file), "utf8"));
@@ -129,6 +130,7 @@ if (cmd === "voices") {
   const qdir = join(root, "src/data/questions");
   const promptDir = join(root, "src/assets/audio/prompt");
   const voiceDir = join(root, "src/assets/audio/voice");
+  const choiceDir = join(root, "src/assets/audio/choice");
   mkdirSync(promptDir, { recursive: true });
   mkdirSync(voiceDir, { recursive: true });
   for (const f of readdirSync(qdir).filter((x) => x.endsWith(".json"))) {
@@ -139,6 +141,14 @@ if (cmd === "voices") {
       } else {
         const voice = need(config.voices.elf, "voices.elf");
         await tts(voice, q.prompt, join(promptDir, `${q.id}.mp3`), STYLE_SETTINGS.reader);
+        // Little Elves: each answer choice is read aloud too (emoji stripped).
+        if (q.category === "kidslittle") {
+          mkdirSync(choiceDir, { recursive: true });
+          for (const [i, c] of q.choices.entries()) {
+            const text = c.replace(/^[^\p{L}\p{N}]+/u, "").trim();
+            await tts(voice, text, join(choiceDir, `${q.id}-${i + 1}.mp3`), STYLE_SETTINGS.reader);
+          }
+        }
       }
     }
   }

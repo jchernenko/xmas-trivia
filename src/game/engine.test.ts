@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { pickRound, QUESTION_MS, ROUND_LENGTH, scoreAnswer, shuffleChoices } from "./engine";
+import {
+  pickRound,
+  QUESTION_MS,
+  ROUND_LENGTH,
+  roundConfig,
+  scoreAnswer,
+  shuffleChoices,
+} from "./engine";
 import type { Question } from "../types";
 
 const q = (id: string): Question => ({
@@ -57,5 +64,29 @@ describe("pickRound", () => {
   });
   it("returns fewer than 10 when the pool is small", () => {
     expect(pickRound(pool.slice(0, 4))).toHaveLength(4);
+  });
+});
+
+describe("roundConfig", () => {
+  it("grown-ups get 15 questions at 15 seconds", () => {
+    expect(roundConfig("music")).toEqual({
+      length: 15,
+      questionMs: 15_000,
+      readChoices: false,
+      kids: false,
+    });
+  });
+  it("kids get 10 questions with more time; only Little Elves hear the choices", () => {
+    expect(roundConfig("kidslittle")).toMatchObject({
+      length: 10,
+      questionMs: 25_000,
+      readChoices: true,
+      kids: true,
+    });
+    expect(roundConfig("kidsbig")).toMatchObject({ length: 10, readChoices: false, kids: true });
+  });
+  it("shuffled choices remember their original order", () => {
+    const s = shuffleChoices(q("x"));
+    expect(s.choiceOrder?.map((i) => ["a", "b", "c", "d"][i])).toEqual(s.choices);
   });
 });

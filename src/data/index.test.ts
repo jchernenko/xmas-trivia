@@ -7,7 +7,14 @@ describe("playablePool", () => {
     expect(new Set(mix.map((q) => q.category))).toEqual(
       new Set(["general", "music", "tvmovies", "christmas"]),
     );
-    expect(mix.length).toBe(ALL_QUESTIONS.filter((q) => q.type !== "clip").length);
+    expect(mix.length).toBe(
+      ALL_QUESTIONS.filter((q) => q.type !== "clip" && !q.category.startsWith("kids")).length,
+    );
+  });
+  it("Kids' Corner banks stay out of the Mixtape and have their own pools", () => {
+    expect(playablePool("mixtape", []).some((q) => q.category.startsWith("kids"))).toBe(false);
+    expect(playablePool("kidslittle", []).length).toBeGreaterThanOrEqual(10);
+    expect(playablePool("kidsbig", []).length).toBeGreaterThanOrEqual(10);
   });
   it("a single category only returns its own questions, minus disabled ones", () => {
     const music = playablePool("music", ["mus-001"]);

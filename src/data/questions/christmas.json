@@ -583,5 +583,240 @@
     "fact": "In \"A Rugrats Chanukah,\" Tommy and the babies imagine they're in the Hanukkah story.",
     "difficulty": "easy",
     "confidence": "high"
+  },
+  {
+    "id": "xmas-051",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In A Christmas Story, what does Ralphie want more than anything for Christmas?",
+    "choices": [
+      "A Lionel train set",
+      "A Radio Orphan Annie ring",
+      "A Red Ryder BB gun",
+      "A Daisy pogo stick"
+    ],
+    "answer": 2,
+    "fact": "Every adult's warning was the same: you'll shoot your eye out.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-052",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In Christmas Vacation, what critter leaps out of the Griswolds' Christmas tree?",
+    "choices": ["A squirrel", "A raccoon", "A cat", "A possum"],
+    "answer": 0,
+    "fact": "Cousin Eddie's dog Snots chases it through the house in total holiday chaos.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-053",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In Home Alone, which comedy legend plays the polka king who drives Kate home in a van?",
+    "choices": ["Chris Farley", "John Belushi", "Rick Moranis", "John Candy"],
+    "answer": 3,
+    "fact": "Candy improvised much of his role as Gus Polinski, 'The Polka King of the Midwest.'",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-054",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In The Santa Clause (1994), what's the name of Scott Calvin's young son?",
+    "choices": ["Kevin", "Charlie", "Bobby", "Danny"],
+    "answer": 1,
+    "fact": "Charlie was played by Eric Lloyd, who returned for both sequels.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-055",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Who plays the charming angel Dudley in The Preacher's Wife (1996), opposite Whitney Houston?",
+    "choices": ["Denzel Washington", "Will Smith", "Morgan Freeman", "Wesley Snipes"],
+    "answer": 0,
+    "fact": "Whitney's soundtrack is often called one of the best-selling gospel albums of all time.",
+    "difficulty": "medium",
+    "confidence": "check"
+  },
+  {
+    "id": "xmas-056",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In Mickey's Once Upon a Christmas (1999), Huey, Dewey and Louie get stuck doing what?",
+    "choices": [
+      "Locked in the toy shop",
+      "Trapped in a snow globe",
+      "Reliving Christmas Day",
+      "Lost at the North Pole"
+    ],
+    "answer": 2,
+    "fact": "It's basically Groundhog Day, Disney-duck style, until they learn their lesson.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-057",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In The Simpsons' 'Marge Be Not Proud' (1995), what video game does Bart shoplift?",
+    "choices": ["Itchy & Scratchy Land", "Bonestorm", "Mega Death Kart", "Krusty's Fun House"],
+    "answer": 1,
+    "fact": "Bart later gets the much less cool 'Lee Carvallo's Putting Challenge' instead.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-058",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "What was the title of Boyz II Men's 1993 holiday album?",
+    "choices": [
+      "Motownphilly Christmas",
+      "Under the Mistletoe",
+      "A Very Boyz Christmas",
+      "Christmas Interpretations"
+    ],
+    "answer": 3,
+    "fact": "It included 'Let It Snow,' a duet-style holiday ballad with Brian McKnight.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-059",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which boy band released \"Merry Christmas, Happy Holidays\" in 1998?",
+    "choices": ["*NSYNC", "Backstreet Boys", "98 Degrees", "Hanson"],
+    "answer": 0,
+    "fact": "It appeared on their 1998 holiday album, Home for Christmas.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-060",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which hip-hop group's \"Christmas in Hollis\" (1987) became a 90's holiday radio staple?",
+    "choices": ["Beastie Boys", "Salt-N-Pepa", "LL Cool J", "Run-DMC"],
+    "answer": 3,
+    "fact": "It's technically from 1987, and it plays in Argyle's limo in Die Hard.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-061",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Tamagotchi, the virtual pet that needed constant feeding, was made by which toy company?",
+    "choices": ["Hasbro", "Mattel", "Bandai", "Tiger Electronics"],
+    "answer": 2,
+    "fact": "It hit the US in 1997, and schools started banning them almost immediately.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-062",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which color Ranger led the original Mighty Morphin Power Rangers team?",
+    "choices": ["Blue", "Red", "Green", "Black"],
+    "answer": 1,
+    "fact": "Power Rangers figures sold out so fast in 1993 that parents fought over store shipments.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-063",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which tech company made the interactive ActiMates Barney doll in 1997?",
+    "choices": ["Microsoft", "Apple", "Sony", "IBM"],
+    "answer": 0,
+    "fact": "It could talk to your TV and PC, making it Barney's most high-tech hug yet.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-064",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which pump-action water blaster, a must-have 90's gift, was invented by a NASA engineer?",
+    "choices": ["Water Warrior", "Super Soaker", "Nerf Blaster", "Squirt Master"],
+    "answer": 1,
+    "fact": "Lonnie Johnson came up with the Super Soaker after a homemade heat-pump experiment shot water across his bathroom.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-065",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In the original 90's Pokémon card craze, which holographic card was the most coveted?",
+    "choices": ["Pikachu", "Mewtwo", "Blastoise", "Charizard"],
+    "answer": 3,
+    "fact": "First-edition holo Charizards now sell for staggering sums at auction.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-066",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "The original Polly Pocket playsets were tiny worlds that folded into what?",
+    "choices": ["A lunchbox", "A locket", "A makeup compact", "A pencil case"],
+    "answer": 2,
+    "fact": "The first Polly was made by a dad for his daughter, using her makeup compact.",
+    "difficulty": "medium",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-067",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "How many days does Kwanzaa last?",
+    "choices": ["Seven", "Five", "Eight", "Twelve"],
+    "answer": 0,
+    "fact": "Kwanzaa runs Dec. 26 to Jan. 1, one day for each of its seven principles.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-068",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In Rudolph the Red-Nosed Reindeer (1964), what does Hermey the elf want to be?",
+    "choices": ["A pilot", "A dentist", "A toymaker", "A singer"],
+    "answer": 1,
+    "fact": "He later puts his skills to use pulling the Abominable Snow Monster's teeth.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-069",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In A Charlie Brown Christmas, who explains what Christmas is all about?",
+    "choices": ["Lucy", "Schroeder", "Snoopy", "Linus"],
+    "answer": 3,
+    "fact": "He drops his security blanket at the key moment of his speech.",
+    "difficulty": "easy",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-070",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In a classic holiday TV ad aired since 1989, which candies ring like handbells?",
+    "choices": ["M&M's", "Peppermint Patties", "Hershey's Kisses", "Rolos"],
+    "answer": 2,
+    "fact": "The Kisses 'play' We Wish You a Merry Christmas, and the ad is still running decades later.",
+    "difficulty": "easy",
+    "confidence": "check"
   }
 ]

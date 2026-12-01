@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Snow } from "./components/Snow";
 import { Taskbar } from "./components/Taskbar";
 import { playablePool } from "./data";
-import { pickRound } from "./game/engine";
+import { pickRound, roundConfig, type RoundConfig } from "./game/engine";
 import {
   addScore,
   loadDisabled,
@@ -14,21 +14,29 @@ import {
   saveDisabled,
   saveMuted,
 } from "./game/scores";
-import { playUrl, readingMs, setMuted, setNaughty, type Line } from "./audio/media";
+import { playUrl, readingMs, setKids, setMuted, setNaughty, type Line } from "./audio/media";
 import { verdictFor } from "./game/host";
 import { sfx } from "./audio/sfx";
 import { Admin } from "./screens/Admin";
 import { Attract } from "./screens/Attract";
 import { Initials } from "./screens/Initials";
+import { Kids } from "./screens/Kids";
 import { Pick } from "./screens/Pick";
 import { Results } from "./screens/Results";
 import { Round } from "./screens/Round";
-import { categoryLabel, type Category, type Question, type ScoreEntry } from "./types";
+import { categoryLabel, isKids, type Category, type Question, type ScoreEntry } from "./types";
 
 type Screen =
   | { name: "attract" }
   | { name: "pick" }
-  | { name: "round"; category: Category; questions: Question[]; key: number }
+  | { name: "kids" }
+  | {
+      name: "round";
+      category: Category;
+      questions: Question[];
+      config: RoundConfig;
+      key: number;
+    }
   | {
       name: "initials";
       category: Category;
@@ -41,7 +49,7 @@ type Screen =
   | { name: "admin" };
 
 /** No touches for this long sends the kiosk back to the scoreboard. */
-const IDLE_MS = 60_000;
+const IDLE_MS = 90_000;
 
 export function App() {
   const [screen, setScreen] = useState<Screen>({ name: "attract" });
@@ -57,6 +65,7 @@ export function App() {
 
   const home = useCallback(() => {
     setNaughtyState(false);
+    setKids(false);
     setScreen({ name: "attract" });
   }, []);
 
@@ -76,10 +85,22 @@ export function App() {
   }, [screen.name, home]);
 
   const startRound = (category: Category) => {
-    const questions = pickRound(playablePool(category, disabled), loadRecent());
+    const config = roundConfig(category);
+    // Kids' Corner is always Nice and uses the kid-friendly Santa & elf lines.
+    if (config.kids) {
+      setNaughtyState(false);
+      setNaughty(false);
+    }
+    setKids(config.kids);
+    const questions = pickRound(playablePool(category, disabled), loadRecent(), config.length);
     pushRecent(questions.map((q) => q.id));
     sfx.startup();
-    setScreen({ name: "round", category, questions, key: Date.now() });
+    setScreen({ name: "round", category, questions, config, key: Date.now() });
+  };
+
+  const goKids = () => {
+    sfx.click();
+    setScreen({ name: "kids" });
   };
 
   const goPick = () => {
@@ -98,7 +119,14 @@ export function App() {
     <div className="desktop">
       <Snow />
       <main className="stage">
-        {screen.name === "attract" && <Attract scores={scores} onPlay={goPick} />}
+        {screen.name === "attract" && <Attract scores={scores} onPlay={goPick} onKids={goKids} />}
+        {screen.name === "kids" && (
+          <Kids
+            onPick={startRound}
+            onBack={home}
+            available={(c) => playablePool(c, disabled).length}
+          />
+        )}
         {screen.name === "pick" && (
           <Pick
             naughty={naughty}
@@ -113,6 +141,7 @@ export function App() {
             key={screen.key}
             category={screen.category}
             questions={screen.questions}
+            config={screen.config}
             onDone={(score, correct) => {
               const verdict = verdictFor(correct, screen.questions.length);
               playUrl(verdict.url, undefined, readingMs(verdict.text));
@@ -152,7 +181,9 @@ export function App() {
             entry={screen.entry}
             scores={scores}
             onDone={home}
-            onAgain={() => setScreen({ name: "pick" })}
+            onAgain={() =>
+              setScreen(isKids(screen.entry.category) ? { name: "kids" } : { name: "pick" })
+            }
           />
         )}
         {screen.name === "admin" && (

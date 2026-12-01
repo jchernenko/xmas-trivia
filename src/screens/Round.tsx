@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Speech } from "../components/Speech";
 import { Win } from "../components/Win";
-import { QUESTION_MS, scoreAnswer } from "../game/engine";
+import { scoreAnswer, type RoundConfig } from "../game/engine";
 import { reactionFor } from "../game/host";
 import {
+  choiceUrl,
   clipUrl,
   pickLine,
   playUrl,
@@ -26,6 +27,7 @@ type Phase = "intro" | "listening" | "answering" | "feedback";
 interface RoundProps {
   category: Category;
   questions: Question[];
+  config: RoundConfig;
   onDone: (score: number, correct: number) => void;
 }
 
@@ -35,7 +37,8 @@ function questionAudio(q: Question) {
   return promptUrl(q.id);
 }
 
-export function Round({ category, questions, onDone }: RoundProps) {
+export function Round({ category, questions, config, onDone }: RoundProps) {
+  const QUESTION_MS = config.questionMs;
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>("intro");
   const [intro] = useState(() => pickLine("santa", "intro"));
@@ -47,6 +50,8 @@ export function Round({ category, questions, onDone }: RoundProps) {
   const [reaction, setReaction] = useState<Line | null>(null);
   const [speechDone, setSpeechDone] = useState(true);
   const [minTimeUp, setMinTimeUp] = useState(false);
+  /** Little Elves: which displayed answer MC Jingles is reading right now. */
+  const [reading, setReading] = useState<number | null>(null);
   const deadline = useRef(Infinity);
   const answered = useRef(false);
   const streak = useRef({ right: 0, wrong: 0 });
@@ -56,10 +61,11 @@ export function Round({ category, questions, onDone }: RoundProps) {
   const showScript = q.type === "voice" && !audio;
 
   const startAnswering = useCallback(() => {
+    setReading(null);
     deadline.current = performance.now() + QUESTION_MS;
     setMsLeft(QUESTION_MS);
     setPhase("answering");
-  }, []);
+  }, [QUESTION_MS]);
 
   // Santa opens the round (skippable). Subtitle-only if his audio isn't recorded yet.
   useEffect(() => {
@@ -76,8 +82,20 @@ export function Round({ category, questions, onDone }: RoundProps) {
     answered.current = false;
     deadline.current = Infinity;
     setPhase("listening");
-    if (audio) playUrl(audio, startAnswering);
-    else startAnswering();
+    // Little Elves hear the question, then each answer (its button lights up as it's read).
+    const choices =
+      config.readChoices && q.choiceOrder
+        ? q.choiceOrder.map((orig, shown) => ({ shown, url: choiceUrl(q.id, orig) }))
+        : [];
+    const readChoice = (i: number) => {
+      const c = choices[i];
+      if (!c) return startAnswering();
+      if (!c.url) return readChoice(i + 1);
+      setReading(c.shown);
+      playUrl(c.url, () => readChoice(i + 1));
+    };
+    if (audio) playUrl(audio, () => readChoice(0));
+    else readChoice(0);
     return stopSpeech;
     // eslint-disable-next-line react-hooks/exhaustive-deps -- run once per question, not per phase
   }, [index, phase === "intro"]);
@@ -90,7 +108,8 @@ export function Round({ category, questions, onDone }: RoundProps) {
       // Answering while the question is still being read earns the full speed bonus.
       const left = Math.min(QUESTION_MS, Math.max(0, deadline.current - performance.now()));
       const isRight = choice === q.answer;
-      const pts = scoreAnswer(isRight, left);
+      setReading(null);
+      const pts = scoreAnswer(isRight, left, QUESTION_MS);
       setPicked(choice);
       setLastPoints(pts);
       setScore((s) => s + pts);
@@ -106,6 +125,7 @@ export function Round({ category, questions, onDone }: RoundProps) {
         index,
         isRight,
         timedOut: choice === null,
+        total: questions.length,
         ...streak.current,
       });
       setReaction(line);
@@ -119,7 +139,7 @@ export function Round({ category, questions, onDone }: RoundProps) {
         );
       }
     },
-    [q, index],
+    [q, index, questions.length, QUESTION_MS],
   );
 
   // Countdown.
@@ -217,7 +237,7 @@ export function Round({ category, questions, onDone }: RoundProps) {
 
         <div className="answers">
           {q.choices.map((c, i) => {
-            let cls = "btn answer";
+            let cls = reading === i ? "btn answer reading" : "btn answer";
             if (phase === "feedback") {
               if (i === q.answer) cls += " right";
               else if (i === picked) cls += " wrong";

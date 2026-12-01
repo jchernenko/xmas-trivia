@@ -732,3 +732,32 @@ body {
   gap: 1em;
   min-height: 12vh;
 }
+
+.answer.reading {
+  outline: 6px solid var(--gold);
+  outline-offset: -3px;
+  background: #fff4b8;
+}
+
+/* ---------- kids' corner ---------- */
+.attract-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2em;
+}
+.btn.kids-btn {
+  background: var(--gold);
+}
+.kids-hello {
+  margin: 0 0 0.8em;
+  text-align: center;
+  font-family: var(--pixel);
+  font-size: clamp(16px, 1.5vw, 28px);
+}
+.kids-tile {
+  min-height: 34vh;
+}
+.kids-tile .pick-icon {
+  font-size: clamp(72px, 8vw, 150px);
+}
