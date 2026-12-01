@@ -15,8 +15,8 @@ Runs on an all-in-one touchscreen PC (Windows 10, with speakers) as a local web 
    - *Clip*: plays a ~5s intro from a guest-supplied MP3 → guess song/artist (multiple choice).
    - *Voice*: a comic ElevenLabs voice (deadpan, butler, dramatic, trailer) reads an overly literal description of the song, never the lyrics → guess the song.
    - *Standard* multiple choice.
-4. **Santa + elf hosts**: Santa opens each round and introduces his elf **MC Jingles**, interjects on streaks / cold runs / halfway, and gives a nice-or-naughty verdict. MC Jingles reads every question aloud (answers allowed while he reads; the clock starts when he finishes) and reacts ("Booyah!", "As if!"). All lines also shown as subtitles. **Naughty mode** (admin toggle, off by default, 🔞 in the taskbar when on) swaps in R-rated host lines for the adults-after-drinks crowd: innuendo, swearing, roasting. Never hateful.
-5. **Initials entry + admin**: arcade-style 3-letter picker; hidden admin panel (hold the taskbar clock 3s + PIN) to toggle naughty mode, mute, reset/export scores, disable a bad question.
+4. **Santa + elf hosts**: Santa opens each round and introduces his elf **MC Jingles**, interjects on streaks / cold runs / halfway, and gives a nice-or-naughty verdict. MC Jingles reads every question aloud (answers allowed while he reads; the clock starts when he finishes) and reacts ("Booyah!", "As if!"). All lines also shown as subtitles. **Nice / Naughty mode** (picked on the category screen; Naughty needs a grown-up math check like 17 × 6; resets to Nice on the scoreboard; 😈 in the taskbar when on) swaps in R-rated host lines for the adults-after-drinks crowd: innuendo, swearing, roasting. Never hateful.
+5. **Initials entry + admin**: arcade-style 3-letter picker; hidden admin panel (hold the taskbar clock 3s + PIN) to mute, reset/export scores, disable a bad question.
 
 ## Out of scope for v1
 - Live AI calls during the party (everything is pre-generated)

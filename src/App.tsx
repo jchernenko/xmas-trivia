@@ -7,14 +7,12 @@ import {
   addScore,
   loadDisabled,
   loadMuted,
-  loadNaughty,
   loadRecent,
   loadScores,
   pushRecent,
   resetScores,
   saveDisabled,
   saveMuted,
-  saveNaughty,
 } from "./game/scores";
 import { playUrl, readingMs, setMuted, setNaughty, type Line } from "./audio/media";
 import { verdictFor } from "./game/host";
@@ -52,13 +50,15 @@ export function App() {
   const [muted, setMutedState] = useState(() => loadMuted());
 
   useEffect(() => setMuted(muted), [muted]);
-  const [naughty, setNaughtyState] = useState(() => {
-    const n = loadNaughty();
-    setNaughty(n);
-    return n;
-  });
+  // Nice/Naughty is chosen per player on the category screen (naughty needs a grown-up check) and
+  // resets to Nice whenever the kiosk goes back to the scoreboard.
+  const [naughty, setNaughtyState] = useState(false);
+  useEffect(() => setNaughty(naughty), [naughty]);
 
-  const home = useCallback(() => setScreen({ name: "attract" }), []);
+  const home = useCallback(() => {
+    setNaughtyState(false);
+    setScreen({ name: "attract" });
+  }, []);
 
   // Idle reset (not in admin, so the host can take their time there).
   useEffect(() => {
@@ -101,6 +101,8 @@ export function App() {
         {screen.name === "attract" && <Attract scores={scores} onPlay={goPick} />}
         {screen.name === "pick" && (
           <Pick
+            naughty={naughty}
+            onNaughtyChange={setNaughtyState}
             onPick={startRound}
             onBack={home}
             available={(c) => playablePool(c, disabled).length}
@@ -169,12 +171,6 @@ export function App() {
               resetScores();
               setScores([]);
             }}
-            naughty={naughty}
-            onToggleNaughty={() => {
-              saveNaughty(!naughty);
-              setNaughty(!naughty);
-              setNaughtyState(!naughty);
-            }}
             onToggleMute={() => {
               saveMuted(!muted);
               setMutedState(!muted);
@@ -183,7 +179,12 @@ export function App() {
           />
         )}
       </main>
-      <Taskbar onStart={goPick} onSecret={() => setScreen({ name: "admin" })} task={taskLabel} />
+      <Taskbar
+        onStart={goPick}
+        onSecret={() => setScreen({ name: "admin" })}
+        task={taskLabel}
+        naughty={naughty}
+      />
     </div>
   );
 }

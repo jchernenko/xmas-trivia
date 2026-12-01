@@ -35,7 +35,7 @@ export function Taskbar({ onStart, onSecret, task, naughty }: TaskbarProps) {
         onPointerLeave={release}
         onPointerCancel={release}
       >
-        {naughty && "🔞 "}🔊 {now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
+        {naughty && "😈 "}🔊 {now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}
       </span>
     </nav>
   );

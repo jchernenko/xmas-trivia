@@ -9,8 +9,6 @@ interface AdminProps {
   scores: ScoreEntry[];
   disabled: string[];
   muted: boolean;
-  naughty: boolean;
-  onToggleNaughty: () => void;
   onToggleQuestion: (id: string) => void;
   onResetScores: () => void;
   onToggleMute: () => void;
@@ -58,8 +56,6 @@ function AdminPanel({
   scores,
   disabled,
   muted,
-  naughty,
-  onToggleNaughty,
   onToggleQuestion,
   onResetScores,
   onToggleMute,
@@ -93,9 +89,6 @@ function AdminPanel({
         status={`${scores.length} scores saved · ${disabled.length} questions disabled`}
       >
         <div className="admin-actions">
-          <button className={naughty ? "btn danger" : "btn"} onClick={onToggleNaughty}>
-            {naughty ? "🔞 Naughty mode: ON" : "😇 Naughty mode: OFF"}
-          </button>
           <button className="btn" onClick={onToggleMute}>
             {muted ? "🔇 Unmute" : "🔊 Mute"}
           </button>
