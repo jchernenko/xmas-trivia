@@ -20,16 +20,17 @@ Other scripts:
 | `npm run check:questions`        | Validate every question bank in `src/data/questions`                            |
 | `npm run audio:voices`           | List ElevenLabs voices on the account                                           |
 | `npm run audio:audition`         | Generate one sample line per voice in `scripts/audio-config.json` → `audition/` |
-| `npm run audio:host`             | Generate host voice lines → `src/assets/audio/host/`                            |
-| `npm run audio:questions`        | Generate the Music "voice" question readings → `src/assets/audio/voice/`        |
+| `npm run audio:host` | Santa + MC Jingles lines (`src/data/lines.json`) → `src/assets/audio/host/` |
+| `npm run audio:questions` | MC Jingles reads every question → `src/assets/audio/prompt/`; comic voices read Music "voice" scripts → `src/assets/audio/voice/` |
 
 Audio scripts skip files that already exist, so re-running only pays for new lines. Delete a file to regenerate it.
 
 ## Content
 
 - **Questions:** `src/data/questions/<category>.json`. Types: `mc` (multiple choice), `voice` (AI voice reads `script`; shown as text if no recording), `clip` (song intro from `src/assets/audio/clips/<audio>`; skipped until the file exists).
-- **Host lines:** `scripts/host-lines.json`.
-- **Voices:** set `hostVoice` and `styleVoices` in `scripts/audio-config.json`.
+- **Hosts:** Santa opens each round, interjects (3-in-a-row streak, 3 wrong in a row, halfway) and gives the nice/naughty verdict. His elf MC Jingles reads every question and reacts to answers. Their lines are in `src/data/lines.json`; every line is also shown as a subtitle, which is the fallback when a recording is missing.
+- **Voices:** set `voices.santa`, `voices.elf` and `styleVoices` in `scripts/audio-config.json`.
+- **Running the audio scripts in a Claude Code cloud session:** prefix with `NODE_USE_ENV_PROXY=1` so Node's `fetch` goes through the sandbox proxy, and set `ELEVENLABS_API_KEY=proxy-injected`. The proxy supplies the real key.
 
 ## Env vars
 

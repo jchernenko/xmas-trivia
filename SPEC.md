@@ -13,9 +13,9 @@ Runs on an all-in-one touchscreen PC (Windows 10, with speakers) as a local web 
 2. **Category pick + round**: 4 categories: General 90's, Music, TV & Movies, 90's Christmas (bonus). 10 random questions per round, 4 answer buttons, 15s timer, speed-based scoring, no repeats within a round.
 3. **Music round question types** (mixed in one round):
    - *Clip*: plays a ~5s intro from a guest-supplied MP3 → guess song/artist (multiple choice).
-   - *Lyric voice*: an ElevenLabs voice reads lyrics in a comically wrong style (e.g. deadpan butler) → guess the song.
+   - *Voice*: a comic ElevenLabs voice (deadpan, butler, dramatic, trailer) reads an overly literal description of the song, never the lyrics → guess the song.
    - *Standard* multiple choice.
-4. **Host voice**: pre-generated ElevenLabs lines for round start, correct/wrong reactions, and results ("Booyah!", "As if!").
+4. **Santa + elf hosts**: Santa opens each round and introduces his elf **MC Jingles**, interjects on streaks / cold runs / halfway, and gives a nice-or-naughty verdict. MC Jingles reads every question aloud (answers allowed while he reads; the clock starts when he finishes) and reacts ("Booyah!", "As if!"). All lines also shown as subtitles.
 5. **Initials entry + admin**: arcade-style 3-letter picker; hidden admin panel (e.g. long-press a corner + PIN) to reset scores, disable a bad question, export scores.
 
 ## Out of scope for v1
@@ -24,7 +24,7 @@ Runs on an all-in-one touchscreen PC (Windows 10, with speakers) as a local web 
 - Hosting it online
 
 ## Data
-- `questions.json` (bundled): id, category, type (`mc` | `clip` | `lyric`), prompt, choices[4], answerIndex, audioFile?, enabled
+- `src/data/questions/<category>.json` (bundled): id, category, type (`mc` | `clip` | `voice`), prompt, choices[4], answer, fact, script?, voiceStyle?, audio?
 - `scores` (browser localStorage on the kiosk, exportable as JSON): initials, category, score, timestamp
 - Target pool: ~50 questions per category (Music: ~15 clips, ~15 lyric voice, ~20 standard)
 
@@ -32,7 +32,7 @@ Runs on an all-in-one touchscreen PC (Windows 10, with speakers) as a local web 
 None for players. Admin panel behind a hidden gesture + PIN (it's a party, not a bank).
 
 ## Design
-TBD: to be agreed before building UI. Proposed: Windows 95 / early-web meets Christmas (see conversation).
+Agreed: **Windows 95 meets Christmas.** Teal desktop with pixel snow, beveled gray windows with red/green/navy title bars, a taskbar with a 🎅 Start button, pixel fonts (Press Start 2P for titles, VT323 for body, bundled for offline), and a green-on-black high-score table. Big touch targets, at least 11vh answer buttons.
 
 ## AI
 Build-time only, run as scripts on a dev machine, never on the kiosk:

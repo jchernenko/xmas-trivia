@@ -1,8 +1,9 @@
 // Build-time audio generation with ElevenLabs. Never runs on the kiosk.
 //   infisical run --env=dev -- node scripts/gen-audio.mjs voices     list voices on the account
 //   ... audition [outDir]   one sample line per voice in audio-config.json "auditionVoices"
-//   ... host                host lines  -> src/assets/audio/host/<kind>-<n>.mp3
-//   ... questions           voice Qs    -> src/assets/audio/voice/<id>.mp3
+//   ... host                Santa + elf lines (src/data/lines.json) -> src/assets/audio/host/<speaker>-<kind>-<n>.mp3
+//   ... questions           elf reads each prompt -> src/assets/audio/prompt/<id>.mp3
+//                           comic voices read "voice" scripts -> src/assets/audio/voice/<id>.mp3
 // Existing files are skipped, so re-running only pays for what's new. Delete a file to redo it.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -31,6 +32,9 @@ async function api(path, init = {}) {
 // Voice settings per comic style: lower stability = more expressive.
 const STYLE_SETTINGS = {
   host: { stability: 0.35, similarity_boost: 0.8, style: 0.6 },
+  santa: { stability: 0.35, similarity_boost: 0.8, style: 0.6 },
+  elf: { stability: 0.3, similarity_boost: 0.8, style: 0.7 },
+  reader: { stability: 0.5, similarity_boost: 0.8, style: 0.4 },
   deadpan: { stability: 0.9, similarity_boost: 0.8, style: 0 },
   butler: { stability: 0.75, similarity_boost: 0.8, style: 0.2 },
   dramatic: { stability: 0.25, similarity_boost: 0.8, style: 0.9 },
@@ -84,31 +88,35 @@ if (cmd === "voices") {
     );
   }
 } else if (cmd === "host") {
-  const voice = need(config.hostVoice, "hostVoice");
-  const lines = JSON.parse(readFileSync(join(root, "scripts/host-lines.json"), "utf8"));
+  const lines = JSON.parse(readFileSync(join(root, "src/data/lines.json"), "utf8"));
   const dir = join(root, "src/assets/audio/host");
   mkdirSync(dir, { recursive: true });
-  for (const [kind, texts] of Object.entries(lines)) {
-    for (const [i, text] of texts.entries())
-      await tts(voice, text, join(dir, `${kind}-${i + 1}.mp3`));
+  for (const [speaker, kinds] of Object.entries(lines)) {
+    const voice = config.voices[speaker];
+    if (!voice) {
+      console.log(`  (no voice set for "${speaker}" in audio-config.json, skipping)`);
+      continue;
+    }
+    for (const [kind, texts] of Object.entries(kinds)) {
+      for (const [i, text] of texts.entries())
+        await tts(voice, text, join(dir, `${speaker}-${kind}-${i + 1}.mp3`), STYLE_SETTINGS[speaker]);
+    }
   }
 } else if (cmd === "questions") {
   const qdir = join(root, "src/data/questions");
-  const dir = join(root, "src/assets/audio/voice");
-  mkdirSync(dir, { recursive: true });
+  const promptDir = join(root, "src/assets/audio/prompt");
+  const voiceDir = join(root, "src/assets/audio/voice");
+  mkdirSync(promptDir, { recursive: true });
+  mkdirSync(voiceDir, { recursive: true });
   for (const f of readdirSync(qdir).filter((x) => x.endsWith(".json"))) {
     for (const q of JSON.parse(readFileSync(join(qdir, f), "utf8"))) {
-      if (q.type !== "voice") continue;
-      const voice = need(
-        config.styleVoices[q.voiceStyle] || config.hostVoice,
-        `styleVoices.${q.voiceStyle}`,
-      );
-      await tts(
-        voice,
-        q.script,
-        join(dir, `${q.id}.mp3`),
-        STYLE_SETTINGS[q.voiceStyle] ?? STYLE_SETTINGS.host,
-      );
+      if (q.type === "voice") {
+        const voice = need(config.styleVoices[q.voiceStyle], `styleVoices.${q.voiceStyle}`);
+        await tts(voice, q.script, join(voiceDir, `${q.id}.mp3`), STYLE_SETTINGS[q.voiceStyle]);
+      } else {
+        const voice = need(config.voices.elf, "voices.elf");
+        await tts(voice, q.prompt, join(promptDir, `${q.id}.mp3`), STYLE_SETTINGS.reader);
+      }
     }
   }
 } else {

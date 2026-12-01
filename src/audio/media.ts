@@ -1,10 +1,13 @@
 /**
  * Pre-generated audio bundled with the app (works offline). Any file can be missing; callers get
- * `undefined` and carry on silently.
- *   host/<kind>-<n>.mp3   host voice lines, e.g. host/correct-1.mp3
- *   voice/<questionId>.mp3  voice-question readings, e.g. voice/mus-021.mp3
- *   clips/<file>.mp3      song intros for clip questions
+ * `undefined` and carry on silently (Santa/elf lines still show as subtitles).
+ *   host/<speaker>-<kind>-<n>.mp3  Santa / elf lines from src/data/lines.json, e.g. host/elf-correct-1.mp3
+ *   prompt/<questionId>.mp3        the elf reading a question
+ *   voice/<questionId>.mp3         comic voice reading a "voice" question's script
+ *   clips/<file>.mp3               song intros for clip questions
  */
+import lines from "../data/lines.json";
+
 const files = import.meta.glob<string>("../assets/audio/**/*.mp3", {
   eager: true,
   query: "?url",
@@ -15,14 +18,25 @@ const byPath = new Map(
   Object.entries(files).map(([path, url]) => [path.replace("../assets/audio/", ""), url]),
 );
 
-export type HostKind = "start" | "correct" | "wrong" | "great" | "meh";
+export type Speaker = "santa" | "elf";
+export type SantaKind = keyof typeof lines.santa;
+export type ElfKind = keyof typeof lines.elf;
 
-export function hostLineUrl(kind: HostKind): string | undefined {
-  const options = [...byPath.entries()].filter(([p]) => p.startsWith(`host/${kind}-`));
-  if (!options.length) return undefined;
-  return options[Math.floor(Math.random() * options.length)][1];
+export interface Line {
+  speaker: Speaker;
+  text: string;
+  url?: string;
 }
 
+export function pickLine(speaker: "santa", kind: SantaKind): Line;
+export function pickLine(speaker: "elf", kind: ElfKind): Line;
+export function pickLine(speaker: Speaker, kind: string): Line {
+  const texts = (lines[speaker] as Record<string, string[]>)[kind];
+  const i = Math.floor(Math.random() * texts.length);
+  return { speaker, text: texts[i], url: byPath.get(`host/${speaker}-${kind}-${i + 1}.mp3`) };
+}
+
+export const promptUrl = (questionId: string) => byPath.get(`prompt/${questionId}.mp3`);
 export const voiceUrl = (questionId: string) => byPath.get(`voice/${questionId}.mp3`);
 export const clipUrl = (file: string) => byPath.get(`clips/${file}`);
 export const hasClip = (file: string) => byPath.has(`clips/${file}`);
@@ -46,8 +60,11 @@ export function stopSpeech() {
   }
 }
 
-/** Play a file; `done` fires once when it ends, fails, or immediately when muted/missing. */
-export function playUrl(url: string | undefined, done?: () => void) {
+/**
+ * Play a file; `done` fires once when it ends or fails. With no file (or muted) it waits
+ * `silentMs` instead, so a subtitle-only line still stays up long enough to read.
+ */
+export function playUrl(url: string | undefined, done?: () => void, silentMs = 0) {
   stopSpeech();
   let finished = false;
   const finish = () => {
@@ -56,7 +73,11 @@ export function playUrl(url: string | undefined, done?: () => void) {
     done?.();
   };
   if (!url || muted) {
-    finish();
+    if (silentMs > 0) {
+      const el = { onended: null, onerror: null, pause: () => window.clearTimeout(t) };
+      const t = window.setTimeout(finish, silentMs);
+      current = el as unknown as HTMLAudioElement;
+    } else finish();
     return;
   }
   const el = new Audio(url);
@@ -65,3 +86,6 @@ export function playUrl(url: string | undefined, done?: () => void) {
   el.onerror = finish;
   el.play().catch(finish);
 }
+
+/** Reading time for a subtitle-only line. */
+export const readingMs = (text: string) => Math.min(6000, 1500 + text.length * 45);

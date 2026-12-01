@@ -1,14 +1,27 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Speech } from "../components/Speech";
 import { Win } from "../components/Win";
 import { QUESTION_MS, scoreAnswer } from "../game/engine";
-import { clipUrl, hostLineUrl, playUrl, stopSpeech, voiceUrl } from "../audio/media";
+import { reactionFor } from "../game/host";
+import {
+  clipUrl,
+  pickLine,
+  playUrl,
+  promptUrl,
+  readingMs,
+  stopSpeech,
+  voiceUrl,
+  type Line,
+} from "../audio/media";
 import { sfx } from "../audio/sfx";
 import { categoryLabel, type Category, type Question } from "../types";
 
-const FEEDBACK_MS = 4500;
+const FEEDBACK_MIN_MS = 4000;
 const LETTERS = ["A", "B", "C", "D"];
 
-type Phase = "listening" | "answering" | "feedback";
+/** intro: Santa's welcome · listening: question audio playing (answers already allowed, clock not
+ *  started) · answering: clock running · feedback: result, fact and a Santa/elf reaction. */
+type Phase = "intro" | "listening" | "answering" | "feedback";
 
 interface RoundProps {
   category: Category;
@@ -16,23 +29,29 @@ interface RoundProps {
   onDone: (score: number, correct: number) => void;
 }
 
+function questionAudio(q: Question) {
+  if (q.type === "voice") return voiceUrl(q.id);
+  if (q.type === "clip") return q.audio ? clipUrl(q.audio) : undefined;
+  return promptUrl(q.id);
+}
+
 export function Round({ category, questions, onDone }: RoundProps) {
   const [index, setIndex] = useState(0);
-  const [phase, setPhase] = useState<Phase>("listening");
+  const [phase, setPhase] = useState<Phase>("intro");
+  const [intro] = useState(() => pickLine("santa", "intro"));
   const [msLeft, setMsLeft] = useState(QUESTION_MS);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
   const [correct, setCorrect] = useState(0);
   const [lastPoints, setLastPoints] = useState(0);
-  const deadline = useRef(0);
+  const [reaction, setReaction] = useState<Line | null>(null);
+  const [speechDone, setSpeechDone] = useState(true);
+  const [minTimeUp, setMinTimeUp] = useState(false);
+  const deadline = useRef(Infinity);
   const answered = useRef(false);
+  const streak = useRef({ right: 0, wrong: 0 });
   const q = questions[index];
-  const audio =
-    q.type === "voice"
-      ? voiceUrl(q.id)
-      : q.type === "clip" && q.audio
-        ? clipUrl(q.audio)
-        : undefined;
+  const audio = questionAudio(q);
   // Voice questions with no recording yet fall back to showing the script on screen.
   const showScript = q.type === "voice" && !audio;
 
@@ -42,36 +61,64 @@ export function Round({ category, questions, onDone }: RoundProps) {
     setPhase("answering");
   }, []);
 
-  // New question: play its audio (if any), then start the clock.
+  // Santa opens the round (skippable). Subtitle-only if his audio isn't recorded yet.
   useEffect(() => {
+    if (phase !== "intro") return;
+    playUrl(intro.url, () => setPhase("listening"), readingMs(intro.text));
+    return stopSpeech;
+  }, [phase, intro]);
+
+  // New question: play its audio, then start the clock.
+  useEffect(() => {
+    if (phase === "intro") return;
     setPicked(null);
+    setReaction(null);
     answered.current = false;
+    deadline.current = Infinity;
     setPhase("listening");
     if (audio) playUrl(audio, startAnswering);
     else startAnswering();
     return stopSpeech;
-  }, [index, audio, startAnswering]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once per question, not per phase
+  }, [index, phase === "intro"]);
 
   const answer = useCallback(
     (choice: number | null) => {
       if (answered.current) return;
       answered.current = true;
-      const left = Math.max(0, deadline.current - performance.now());
+      stopSpeech();
+      // Answering while the question is still being read earns the full speed bonus.
+      const left = Math.min(QUESTION_MS, Math.max(0, deadline.current - performance.now()));
       const isRight = choice === q.answer;
       const pts = scoreAnswer(isRight, left);
       setPicked(choice);
       setLastPoints(pts);
       setScore((s) => s + pts);
       if (isRight) setCorrect((c) => c + 1);
-      setPhase("feedback");
+      streak.current = isRight
+        ? { right: streak.current.right + 1, wrong: 0 }
+        : { right: 0, wrong: streak.current.wrong + 1 };
       if (isRight) sfx.correct();
       else sfx.wrong();
-      // Host reactions on about half the answers so they stay funny.
-      if (Math.random() < 0.5) {
-        window.setTimeout(() => playUrl(hostLineUrl(isRight ? "correct" : "wrong")), 400);
+
+      const line = reactionFor({
+        index,
+        isRight,
+        timedOut: choice === null,
+        ...streak.current,
+      });
+      setReaction(line);
+      setMinTimeUp(false);
+      setSpeechDone(!line);
+      setPhase("feedback");
+      if (line) {
+        window.setTimeout(
+          () => playUrl(line.url, () => setSpeechDone(true), readingMs(line.text)),
+          450,
+        );
       }
     },
-    [q],
+    [q, index],
   );
 
   // Countdown.
@@ -92,15 +139,38 @@ export function Round({ category, questions, onDone }: RoundProps) {
     else setIndex((i) => i + 1);
   }, [index, questions.length, onDone, score, correct]);
 
-  // Auto-advance after feedback.
+  // Auto-advance once the fact has been up a few seconds and Santa/the elf has finished talking.
   useEffect(() => {
     if (phase !== "feedback") return;
-    const id = window.setTimeout(next, FEEDBACK_MS);
+    const id = window.setTimeout(() => setMinTimeUp(true), FEEDBACK_MIN_MS);
     return () => window.clearTimeout(id);
-  }, [phase, next]);
+  }, [phase, index]);
+  useEffect(() => {
+    if (phase === "feedback" && minTimeUp && speechDone) {
+      const id = window.setTimeout(next, 600);
+      return () => window.clearTimeout(id);
+    }
+  }, [phase, minTimeUp, speechDone, next]);
+
+  if (phase === "intro") {
+    return (
+      <div className="screen center">
+        <Win title="SANTA.EXE" icon="🎅" tone="green" className="intro-win">
+          <div className="intro-santa">🎅</div>
+          <Speech line={intro} big />
+          <div className="row-end">
+            <button className="btn" onClick={() => setPhase("listening")}>
+              Skip ▸
+            </button>
+          </div>
+        </Win>
+      </div>
+    );
+  }
 
   const segments = 20;
   const filled = Math.ceil((msLeft / QUESTION_MS) * segments);
+  const listening = phase === "listening";
 
   return (
     <div className="screen center">
@@ -113,27 +183,28 @@ export function Round({ category, questions, onDone }: RoundProps) {
           <>
             <span>Score: {score}</span>
             <span>Correct: {correct}</span>
-            <span>{phase === "answering" ? `${Math.ceil(msLeft / 1000)}s` : ""}</span>
+            <span>
+              {phase === "answering"
+                ? `${Math.ceil(msLeft / 1000)}s`
+                : listening && q.type === "mc" && audio
+                  ? "🧝 MC Jingles is reading…"
+                  : ""}
+            </span>
           </>
         }
       >
         <div className="progress" aria-label="time left">
           {Array.from({ length: segments }, (_, i) => (
-            <span
-              key={i}
-              className={i < (phase === "listening" ? segments : filled) ? "seg on" : "seg"}
-            />
+            <span key={i} className={i < (listening ? segments : filled) ? "seg on" : "seg"} />
           ))}
         </div>
 
         <p className="prompt">{q.prompt}</p>
 
-        {audio && (
+        {audio && q.type !== "mc" && (
           <div className="listen">
-            <span className={phase === "listening" ? "speaker pulse" : "speaker"}>📢</span>
-            <span>
-              {phase === "listening" ? "Listen up..." : q.type === "clip" ? "Name that tune!" : ""}
-            </span>
+            <span className={listening ? "speaker pulse" : "speaker"}>📢</span>
+            <span>{listening ? "Listen up…" : q.type === "clip" ? "Name that tune!" : ""}</span>
             {phase === "answering" && (
               <button className="btn" onClick={() => playUrl(audio)}>
                 ↻ Replay
@@ -155,7 +226,7 @@ export function Round({ category, questions, onDone }: RoundProps) {
               <button
                 key={i}
                 className={cls}
-                disabled={phase !== "answering"}
+                disabled={phase === "feedback"}
                 onClick={() => answer(i)}
               >
                 <span className="answer-letter">{LETTERS[i]}</span>
@@ -176,6 +247,7 @@ export function Round({ category, questions, onDone }: RoundProps) {
                   : "AS IF! ✗"}
             </strong>
             {q.fact && <span className="fact">💡 {q.fact}</span>}
+            {reaction && <Speech line={reaction} />}
             <span className="tap-next">tap to continue ▸</span>
           </div>
         )}

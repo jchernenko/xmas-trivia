@@ -14,7 +14,8 @@ import {
   saveDisabled,
   saveMuted,
 } from "./game/scores";
-import { hostLineUrl, playUrl, setMuted } from "./audio/media";
+import { playUrl, readingMs, setMuted, type Line } from "./audio/media";
+import { verdictFor } from "./game/host";
 import { sfx } from "./audio/sfx";
 import { Admin } from "./screens/Admin";
 import { Attract } from "./screens/Attract";
@@ -28,7 +29,14 @@ type Screen =
   | { name: "attract" }
   | { name: "pick" }
   | { name: "round"; category: Category; questions: Question[]; key: number }
-  | { name: "initials"; category: Category; score: number; correct: number; total: number }
+  | {
+      name: "initials";
+      category: Category;
+      score: number;
+      correct: number;
+      total: number;
+      verdict: Line;
+    }
   | { name: "results"; entry: ScoreEntry }
   | { name: "admin" };
 
@@ -64,7 +72,6 @@ export function App() {
     const questions = pickRound(playablePool(category, disabled), loadRecent());
     pushRecent(questions.map((q) => q.id));
     sfx.startup();
-    playUrl(hostLineUrl("start"));
     setScreen({ name: "round", category, questions, key: Date.now() });
   };
 
@@ -98,13 +105,15 @@ export function App() {
             category={screen.category}
             questions={screen.questions}
             onDone={(score, correct) => {
-              playUrl(hostLineUrl(correct >= 7 ? "great" : "meh"));
+              const verdict = verdictFor(correct);
+              playUrl(verdict.url, undefined, readingMs(verdict.text));
               setScreen({
                 name: "initials",
                 category: screen.category,
                 score,
                 correct,
                 total: screen.questions.length,
+                verdict,
               });
             }}
           />
@@ -114,6 +123,7 @@ export function App() {
             score={screen.score}
             correct={screen.correct}
             total={screen.total}
+            verdict={screen.verdict}
             onSave={(initials) => {
               const entry: ScoreEntry = {
                 initials,

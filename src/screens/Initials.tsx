@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Win } from "../components/Win";
 import { sfx } from "../audio/sfx";
+import { Speech } from "../components/Speech";
+import type { Line } from "../audio/media";
 
 const KEYS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
@@ -8,8 +10,10 @@ export function Initials({
   score,
   correct,
   total,
+  verdict,
   onSave,
 }: {
+  verdict: Line;
   score: number;
   correct: number;
   total: number;
@@ -27,6 +31,7 @@ export function Initials({
         <p className="big-score">
           {score} <small>points</small>
         </p>
+        <Speech line={verdict} />
         <p className="sub">
           {correct} of {total} correct. Enter your initials:
         </p>

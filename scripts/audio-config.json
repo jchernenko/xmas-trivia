@@ -1,32 +1,17 @@
 {
   "model": "eleven_multilingual_v2",
-  "hostVoice": "",
+  "voices": {
+    "santa": "",
+    "elf": "7zoixx2reelPHqsL6WsW"
+  },
   "styleVoices": {
-    "deadpan": "",
-    "dramatic": "",
-    "butler": "",
-    "trailer": ""
+    "deadpan": "SAz9YHcvj6GT2YYXdXww",
+    "butler": "JBFqnCBsd6RMkjVDRZzb",
+    "dramatic": "KZE95Y4yOlNm03HNbQke",
+    "trailer": "FF7KdobWPaiR0vkcALHF"
   },
   "auditionVoices": [
-    {
-      "id": "TX3LPaxmHKxFdv7VOQHJ",
-      "name": "1-Liam-energetic"
-    },
-    {
-      "id": "IKne3meq5aSn9XLyUdCD",
-      "name": "2-Charlie-hyped"
-    },
-    {
-      "id": "FGY2WhTYpPnrIDTdsKH5",
-      "name": "3-Laura-sassy"
-    },
-    {
-      "id": "N2lVS1w4EtoT3dr4eOWO",
-      "name": "4-Callum-trickster"
-    },
-    {
-      "id": "iP95p4xoKVk53GoZ742B",
-      "name": "5-Chris-charming"
-    }
+    { "id": "MDLAMJ0jxkpYkjXbmG4t", "name": "Santa-JerryB" },
+    { "id": "miOYKewB8xd44lXxU1yw", "name": "Santa-Carter" }
   ]
 }

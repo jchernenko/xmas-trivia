@@ -1,0 +1,57 @@
+{
+  "santa": {
+    "intro": [
+      "Ho ho ho! Welcome to the North Pole's most radical trivia game! I'm busy checking my list, so here's my head elf. Give it up for... M C Jingles!",
+      "Ho ho ho! Ten questions stand between you and the nice list. And reading them to you, straight from the workshop... my main elf, M C Jingles!",
+      "Well, well, well. Another challenger! Ho ho ho! Jingles, get out here, buddy. Show 'em how we do trivia at the North Pole!",
+      "Ho ho ho! Mrs. Claus says I'm not allowed to host anymore after the Tickle Me Elmo incident. So here's M C Jingles!"
+    ],
+    "midway": [
+      "Ho ho ho! Halfway there. I'm making a list, and I'm checking it twice.",
+      "Five down, five to go! Mrs. Claus is watching too, you know.",
+      "Ho ho ho! You're doing... something. Keep going!"
+    ],
+    "streak": [
+      "Ho ho ho! Three in a row! Somebody's going on the nice list!",
+      "Now that's what I call a Christmas miracle! Keep it rolling!",
+      "Ho ho ho! You're on fire! Not the chimney kind, the good kind."
+    ],
+    "cold": [
+      "Coal. I'm just saying... coal.",
+      "Ho ho... oh no. Three wrong in a row. The reindeer are embarrassed for you.",
+      "Hmm. I'm moving you to the 'needs improvement' list. That's a real list."
+    ],
+    "nice": [
+      "Ho ho ho! That was totally awesome! You're going straight to the top of the nice list. Put your initials on the board!",
+      "Ho ho ho! Booyah, as the kids say! Nice list, no question. Enter your initials!"
+    ],
+    "naughty": [
+      "Ho ho ho... well. Let's just say the elves will be stocking up on coal. Enter your initials anyway!",
+      "Ho ho hmm. Naughty list. But hey, there's always next Christmas! Enter your initials."
+    ]
+  },
+  "elf": {
+    "correct": [
+      "Booyah!",
+      "All that and a bag of chips!",
+      "Da bomb!",
+      "That's phat. With a P H!",
+      "Whoomp! There it is!",
+      "Cowabunga, dude!",
+      "Oh snap! Nailed it!"
+    ],
+    "wrong": [
+      "As if!",
+      "Talk to the hand!",
+      "Psych! Wrong answer!",
+      "Don't have a cow, man.",
+      "Oof. Not even close, dude.",
+      "Eat my shorts! That's wrong!"
+    ],
+    "timeout": [
+      "Hello? McFly? Time's up!",
+      "Too slow, yo! Time's up!",
+      "Earth to player! Time's up!"
+    ]
+  }
+}

@@ -451,7 +451,7 @@ body {
 }
 .feedback {
   margin-top: 1em;
-  min-height: 4.6em;
+  min-height: 6.4em;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -617,4 +617,42 @@ body {
 
 .feedback.placeholder {
   visibility: hidden;
+}
+
+/* ---------- Santa & elf ---------- */
+.intro-win {
+  width: min(900px, 92vw);
+  text-align: center;
+}
+.intro-santa {
+  font-size: clamp(80px, 10vw, 180px);
+  line-height: 1.1;
+  animation: pulse 0.9s ease-in-out infinite alternate;
+}
+.speech {
+  margin: 0.3em 0;
+  padding: 0.4em 0.8em;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 0.6em;
+  font-size: 1.15em;
+  text-align: left;
+}
+.speech.big {
+  font-size: 1.5em;
+}
+.speech-who {
+  font-family: var(--pixel);
+  font-size: 0.55em;
+}
+.speech-santa .speech-who {
+  color: var(--red-a);
+}
+.speech-elf .speech-who {
+  color: var(--green-a);
+}
+.feedback .speech {
+  flex: 1 1 100%;
+  margin: 0;
+  padding: 0.2em 0.7em;
 }
