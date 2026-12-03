@@ -2,7 +2,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Speech } from "../components/Speech";
 import { Win } from "../components/Win";
 import {
+  BLIZZARD_MS,
+  BLIZZARD_MULTIPLIER,
   fiftyFifty,
+  isBlizzard,
   pickSnowball,
   scoreAnswer,
   SNOWBALL_MULTIPLIER,
@@ -76,16 +79,19 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
   const streak = useRef({ right: 0, wrong: 0 });
   const q = questions[index];
   const isSnowball = index === snowball;
+  // The Blizzard (the round's expert question, always last) gets more time and triple points.
+  const blizzard = isBlizzard(q);
+  const questionMs = blizzard ? BLIZZARD_MS : QUESTION_MS;
   const audio = questionAudio(q);
   // Voice questions with no recording yet fall back to showing the script on screen.
   const showScript = q.type === "voice" && !audio;
 
   const startAnswering = useCallback(() => {
     setReading(null);
-    deadline.current = performance.now() + QUESTION_MS;
-    setMsLeft(QUESTION_MS);
+    deadline.current = performance.now() + questionMs;
+    setMsLeft(questionMs);
     setPhase("answering");
-  }, [QUESTION_MS]);
+  }, [questionMs]);
 
   // Santa opens the round (skippable). Subtitle-only if his audio isn't recorded yet.
   useEffect(() => {
@@ -128,8 +134,8 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
       else readChoice(0);
     };
     // The Snowball gets Santa's announcement (and a snowy banner) before the question is read.
-    if (index === snowball) {
-      const line = pickLine("santa", "snowball");
+    if (index === snowball || isBlizzard(q)) {
+      const line = pickLine("santa", isBlizzard(q) ? "blizzard" : "snowball");
       setAnnounce(line);
       sfx.startup();
       playUrl(line.url, readQuestion, readingMs(line.text));
@@ -144,10 +150,12 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
       answered.current = true;
       stopSpeech();
       // Answering while the question is still being read earns the full speed bonus.
-      const left = Math.min(QUESTION_MS, Math.max(0, deadline.current - performance.now()));
+      const left = Math.min(questionMs, Math.max(0, deadline.current - performance.now()));
       const isRight = choice === q.answer;
       setReading(null);
-      const pts = scoreAnswer(isRight, left, QUESTION_MS) * (isSnowball ? SNOWBALL_MULTIPLIER : 1);
+      const pts =
+        scoreAnswer(isRight, left, questionMs) *
+        (isSnowball ? SNOWBALL_MULTIPLIER : blizzard ? BLIZZARD_MULTIPLIER : 1);
       setElfHelp(null);
       setPicked(choice);
       setLastPoints(pts);
@@ -178,7 +186,7 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
         );
       }
     },
-    [q, index, questions.length, QUESTION_MS, isSnowball],
+    [q, index, questions.length, questionMs, isSnowball, blizzard],
   );
 
   // Countdown.
@@ -247,7 +255,7 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
   }
 
   const segments = 20;
-  const filled = Math.ceil((msLeft / QUESTION_MS) * segments);
+  const filled = Math.ceil((msLeft / questionMs) * segments);
   const listening = phase === "listening";
 
   return (
@@ -256,7 +264,9 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
         title={`Question ${index + 1} of ${questions.length} — ${categoryLabel(category)}${category === "mixtape" ? ` · ${categoryLabel(q.category)}` : ""}`}
         icon="❓"
         tone="red"
-        className={isSnowball ? "round-win snowball" : "round-win"}
+        className={
+          blizzard ? "round-win blizzard" : isSnowball ? "round-win snowball" : "round-win"
+        }
         status={
           <>
             <span>Score: {score}</span>
@@ -278,6 +288,11 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
         </div>
 
         {isSnowball && <div className="snowball-banner">❄️ SNOWBALL! DOUBLE POINTS ❄️</div>}
+        {blizzard && (
+          <div className="snowball-banner blizzard-banner">
+            🌨️ BLIZZARD! FINAL QUESTION · TRIPLE POINTS 🌨️
+          </div>
+        )}
         {announce && <Speech line={announce} />}
         <p className="prompt">{q.prompt}</p>
 
@@ -347,7 +362,7 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
           <div className="feedback" onClick={next}>
             <strong className={picked === q.answer ? "ok" : "nope"}>
               {picked === q.answer
-                ? `${isSnowball ? "SNOWBALL!" : "ALL THAT!"} +${lastPoints}`
+                ? `${isSnowball ? "SNOWBALL!" : blizzard ? "BLIZZARD!" : "ALL THAT!"} +${lastPoints}`
                 : picked === null
                   ? "TIME'S UP!"
                   : "AS IF! ✗"}

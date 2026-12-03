@@ -1045,3 +1045,31 @@ body {
   width: 26px;
   height: 26px;
 }
+
+/* ---------- blizzard ---------- */
+.round-win.blizzard {
+  box-shadow:
+    0 0 0 6px #e6f6ff,
+    0 0 60px 20px rgba(120, 190, 255, 0.95),
+    inset -2px -2px 0 var(--shadow),
+    inset 2px 2px 0 var(--hi);
+  animation: shiver 0.12s linear 8;
+}
+.blizzard-banner {
+  color: #fff;
+  background: repeating-linear-gradient(45deg, #0a3a7a 0 12px, #1a5aa8 12px 24px);
+  border-color: #fff;
+}
+@keyframes shiver {
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .round-win.blizzard {
+    animation: none;
+  }
+}

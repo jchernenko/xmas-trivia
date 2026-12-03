@@ -48,7 +48,7 @@ export interface Question {
   choices: string[];
   answer: number;
   fact?: string;
-  difficulty?: "easy" | "medium" | "hard";
+  difficulty?: "easy" | "medium" | "hard" | "expert";
   confidence?: "high" | "check";
   /** voice: text read aloud by the AI voice (also shown on screen if the audio is missing) */
   script?: string;

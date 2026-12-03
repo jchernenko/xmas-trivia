@@ -778,5 +778,317 @@
     "fact": "The game dates back to 1971, but its Apple II version made it a 90's computer-lab staple.",
     "difficulty": "easy",
     "confidence": "high"
+  },
+  {
+    "id": "gen-071",
+    "category": "general",
+    "type": "mc",
+    "prompt": "The Super Soaker water blaster was originally sold by which toy company?",
+    "choices": ["Tyco", "Mattel", "Larami", "Kenner"],
+    "answer": 2,
+    "fact": "Inventor Lonnie Johnson was a NASA engineer; Hasbro only bought Larami later, in 1995.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-072",
+    "category": "general",
+    "type": "mc",
+    "prompt": "Which studio developed the 1997 N64 shooter GoldenEye 007?",
+    "choices": ["Rare", "Factor 5", "Retro Studios", "Nintendo EAD"],
+    "answer": 0,
+    "fact": "Rare built it with a small team, most of whom had never made a video game before.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-073",
+    "category": "general",
+    "type": "mc",
+    "prompt": "Before it was called Yahoo!, the site went by what name?",
+    "choices": [
+      "Stanford Web Index",
+      "Jerry's Link Library",
+      "The Web Yellow Pages",
+      "Jerry and David's Guide"
+    ],
+    "answer": 3,
+    "fact": "Stanford students Jerry Yang and David Filo renamed it Yahoo! in 1994.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-074",
+    "category": "general",
+    "type": "mc",
+    "prompt": "Hotmail was originally styled \"HoTMaiL.\" Which acronym was hidden in the capitals?",
+    "choices": ["HTTP", "HTML", "TCP", "MTL"],
+    "answer": 1,
+    "fact": "Hotmail launched on July 4, 1996, a nod to \"freedom\" from ISP-based email.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-075",
+    "category": "general",
+    "type": "mc",
+    "prompt": "Nintendo's 1995 Virtual Boy headset showed games in which color?",
+    "choices": ["Red", "Green", "Amber", "Blue"],
+    "answer": 0,
+    "fact": "Red LEDs were the cheapest option, and the console flopped within about a year.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-076",
+    "category": "general",
+    "type": "mc",
+    "prompt": "Linus Torvalds was a university student in which country when he started Linux in 1991?",
+    "choices": ["Sweden", "Norway", "Finland", "Denmark"],
+    "answer": 2,
+    "fact": "He was studying at the University of Helsinki and announced it as \"just a hobby.\"",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-077",
+    "category": "general",
+    "type": "mc",
+    "prompt": "Which NHL team won the 1994 Stanley Cup, ending a 54-year drought?",
+    "choices": ["Vancouver Canucks", "New York Rangers", "Detroit Red Wings", "New Jersey Devils"],
+    "answer": 1,
+    "fact": "Fans had taunted the Rangers with chants of \"1940!\" until they beat Vancouver in Game 7.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-078",
+    "category": "general",
+    "type": "mc",
+    "prompt": "Which studio created Crash Bandicoot for the PlayStation?",
+    "choices": ["Insomniac Games", "Sucker Punch", "Rare", "Naughty Dog"],
+    "answer": 3,
+    "fact": "Insomniac, a tempting guess, made Spyro the Dragon, which came out in 1998.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-079",
+    "category": "general",
+    "type": "mc",
+    "prompt": "Bubble Tape came in a round case. How much gum was rolled up inside?",
+    "choices": ["6 feet", "3 feet", "10 feet", "12 feet"],
+    "answer": 0,
+    "fact": "Its ads called it \"six feet of bubble gum\" and \"for you, not them.\"",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-080",
+    "category": "general",
+    "type": "mc",
+    "prompt": "In 90's slang, a really good-looking guy was a what, after a family of actor brothers?",
+    "choices": ["A Wahlberg", "A Sheen", "A Brady", "A Baldwin"],
+    "answer": 3,
+    "fact": "Alec, Daniel, William and Stephen Baldwin made the name shorthand for hunky.",
+    "difficulty": "hard",
+    "confidence": "check"
+  },
+  {
+    "id": "gen-081",
+    "category": "general",
+    "type": "mc",
+    "prompt": "Kate Moss and Mark Wahlberg starred in famous 1992 underwear ads for which brand?",
+    "choices": ["Tommy Hilfiger", "Guess", "Calvin Klein", "Gap"],
+    "answer": 2,
+    "fact": "Wahlberg was still known as rapper Marky Mark when the billboards went up.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-082",
+    "category": "general",
+    "type": "mc",
+    "prompt": "Which sneaker brand set off the early-90's craze for light-up shoes?",
+    "choices": ["British Knights", "L.A. Gear", "Reebok", "K-Swiss"],
+    "answer": 1,
+    "fact": "Its \"L.A. Lights\" had blinking lights in the heels and sold millions of pairs.",
+    "difficulty": "hard",
+    "confidence": "check"
+  },
+  {
+    "id": "gen-083",
+    "category": "general",
+    "type": "mc",
+    "prompt": "Hi-C's green Ecto Cooler juice box featured which character on the label?",
+    "choices": ["Stay Puft", "Gumby", "Oscar the Grouch", "Slimer"],
+    "answer": 3,
+    "fact": "It started as a Ghostbusters tie-in and kept going for years after the cartoon ended.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-084",
+    "category": "general",
+    "type": "mc",
+    "prompt": "On April Fools' Day 1996, Taco Bell ran ads claiming it had bought what?",
+    "choices": ["The Liberty Bell", "The Alamo", "The Statue of Liberty", "Mount Rushmore"],
+    "answer": 0,
+    "fact": "It said it would be renamed the \"Taco Liberty Bell,\" and plenty of people believed it.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-085",
+    "category": "general",
+    "type": "mc",
+    "prompt": "Michael Jordan played minor league baseball in 1994 for which team?",
+    "choices": ["Nashville Sounds", "Durham Bulls", "Birmingham Barons", "Charlotte Knights"],
+    "answer": 2,
+    "fact": "He hit .202 for the White Sox farm team before returning to the Bulls in 1995.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-086",
+    "category": "general",
+    "type": "mc",
+    "prompt": "Which Game Freak programmer secretly slipped Mew into Pokemon Red and Green?",
+    "choices": ["Satoshi Tajiri", "Shigeki Morimoto", "Ken Sugimori", "Junichi Masuda"],
+    "answer": 1,
+    "fact": "He added it near the end of development, and Mew became a schoolyard legend.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-087",
+    "category": "general",
+    "type": "mc",
+    "prompt": "The first famous webcam, at Cambridge University's Trojan Room, watched what?",
+    "choices": ["A coffee pot", "A fish tank", "A parking lot", "A lava lamp"],
+    "answer": 0,
+    "fact": "Researchers used it to avoid walking to an empty pot; it went on the web in 1993.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-088",
+    "category": "general",
+    "type": "mc",
+    "prompt": "Sun's Java programming language (1995) was originally named what?",
+    "choices": ["Maple", "Cedar", "Espresso", "Oak"],
+    "answer": 3,
+    "fact": "It was named after an oak tree outside creator James Gosling's office window.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-089",
+    "category": "general",
+    "type": "mc",
+    "prompt": "The 1993 puzzle game Myst was created by which pair of brothers?",
+    "choices": [
+      "John and Tom Romero",
+      "Ken and Roberta Williams",
+      "Rand and Robyn Miller",
+      "Philip and Andrew Oliver"
+    ],
+    "answer": 2,
+    "fact": "Their studio Cyan made it on Macs, and it was the best-selling PC game ever until The Sims.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-090",
+    "category": "general",
+    "type": "mc",
+    "prompt": "The first \"Got Milk?\" ad (1993) had a man fail a radio quiz about whom?",
+    "choices": ["Aaron Burr", "Alexander Hamilton", "Paul Revere", "Benjamin Franklin"],
+    "answer": 0,
+    "fact": "His mouth full of peanut butter, he couldn't say the answer. Michael Bay directed it.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-091",
+    "category": "general",
+    "type": "mc",
+    "prompt": "Donkey Kong Country's 1994 graphics were pre-rendered on which company's computers?",
+    "choices": ["NeXT", "Silicon Graphics", "Commodore Amiga", "Sun Microsystems"],
+    "answer": 1,
+    "fact": "Rare turned 3D models made on pricey SGI workstations into Super Nintendo sprites.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-092",
+    "category": "general",
+    "type": "mc",
+    "prompt": "The first ever SMS text message, sent in December 1992, said what?",
+    "choices": ["Hello World", "Can you hear me?", "Happy holidays", "Merry Christmas"],
+    "answer": 3,
+    "fact": "Engineer Neil Papworth typed it on a PC and sent it to a Vodafone director's phone.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-093",
+    "category": "general",
+    "type": "mc",
+    "prompt": "Magic: The Gathering (1993) was designed by which math PhD?",
+    "choices": ["Gary Gygax", "Richard Garfield", "Peter Adkison", "Steve Jackson"],
+    "answer": 1,
+    "fact": "He proposed to his girlfriend with a custom-made Magic card.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-094",
+    "category": "general",
+    "type": "mc",
+    "prompt": "In a 1996 Pepsi Stuff ad, how many Pepsi Points would \"buy\" a Harrier jet?",
+    "choices": ["700,000", "1 million", "7 million", "70 million"],
+    "answer": 2,
+    "fact": "A student raised about $700,000 to claim it, and a court ruled the ad was a joke.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-095",
+    "category": "general",
+    "type": "mc",
+    "prompt": "In 1998, 77-year-old John Glenn returned to space aboard which shuttle?",
+    "choices": ["Discovery", "Endeavour", "Atlantis", "Columbia"],
+    "answer": 0,
+    "fact": "He became the oldest person in space, 36 years after his first orbit of Earth.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-096",
+    "category": "general",
+    "type": "mc",
+    "prompt": "What was the first balloon to fly nonstop around the world, in 1999?",
+    "choices": [
+      "Virgin Global Challenger",
+      "Solo Spirit",
+      "Spirit of Freedom",
+      "Breitling Orbiter 3"
+    ],
+    "answer": 3,
+    "fact": "Bertrand Piccard and Brian Jones made the trip in about 20 days.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "gen-097",
+    "category": "general",
+    "type": "mc",
+    "prompt": "Orbitz, the 1997 drink with gel balls floating in it, came from which company?",
+    "choices": ["Snapple", "Clearly Canadian", "SoBe", "Arizona"],
+    "answer": 1,
+    "fact": "Its marketing called it a \"texturally enhanced alternative beverage.\"",
+    "difficulty": "expert",
+    "confidence": "check"
   }
 ]

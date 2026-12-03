@@ -887,5 +887,332 @@
         ["santa", "Merry Christmas, everybody. The shitter was full."]
       ]
     }
+  },
+  {
+    "id": "xmas-073",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In Home Alone, who plays \"Old Man Marley,\" the snow-shoveling neighbor Kevin fears?",
+    "choices": ["Brian Dennehy", "Ralph Foody", "Roberts Blossom", "Larry Hankin"],
+    "answer": 2,
+    "fact": "Ralph Foody played the gangster Johnny, and Larry Hankin played Officer Balzak.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-074",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Home Alone's McCallister house sits in which real Chicago suburb?",
+    "choices": ["Winnetka", "Evanston", "Oak Park", "Naperville"],
+    "answer": 0,
+    "fact": "The red-brick house at 671 Lincoln Ave is still a holiday pilgrimage spot.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-075",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "What is the name of the toy store Kevin visits in Home Alone 2?",
+    "choices": ["FAO Schwarz", "Hummel's Toy Barn", "Merriweather's Toys", "Duncan's Toy Chest"],
+    "answer": 3,
+    "fact": "Its owner, Mr. Duncan, was played by Eddie Bracken.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-076",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Tim Curry plays the Plaza's suspicious concierge in Home Alone 2. What is his name?",
+    "choices": ["Mr. Cedric", "Mr. Hector", "Mr. Duncan", "Mr. Hollis"],
+    "answer": 1,
+    "fact": "Rob Schneider played Cedric, the bellhop who sniffs out Kevin's tip.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-077",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In Christmas Vacation, what's the name of Clark's stingy boss who cancels the bonuses?",
+    "choices": ["Frank Shirley", "Todd Chester", "Art Smith", "Bill Hanson"],
+    "answer": 0,
+    "fact": "Frank Shirley was played by Brian Doyle-Murray, Bill Murray's older brother.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-078",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Who played teenage Audrey Griswold in Christmas Vacation (1989)?",
+    "choices": ["Dana Barron", "Christina Applegate", "Juliette Lewis", "Mae Whitman"],
+    "answer": 2,
+    "fact": "Johnny Galecki, later of The Big Bang Theory, played her brother Rusty.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-079",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In The Santa Clause, who plays Neal, the psychiatrist married to Scott's ex-wife?",
+    "choices": ["Peter Boyle", "Judge Reinhold", "Fred Willard", "Steve Guttenberg"],
+    "answer": 1,
+    "fact": "Peter Boyle played Mr. Whittle, Scott's boss at the toy company.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-080",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "What is Arnold Schwarzenegger's character's name in Jingle All the Way?",
+    "choices": ["Ted Maltin", "Myron Larabee", "Jamie Langston", "Howard Langston"],
+    "answer": 3,
+    "fact": "Phil Hartman played Ted, the smarmy neighbor; Jamie is Howard's son.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-081",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In The Muppet Christmas Carol, which Muppets play the ghost(s) of Jacob and Robert Marley?",
+    "choices": [
+      "Bunsen and Beaker",
+      "Rizzo and Gonzo",
+      "Statler and Waldorf",
+      "Sam Eagle and Fozzie"
+    ],
+    "answer": 2,
+    "fact": "The film invented a second Marley brother so both hecklers could haunt Scrooge.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-082",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Danny Elfman sang for Jack Skellington, but who provided his speaking voice?",
+    "choices": ["Chris Sarandon", "Paul Reubens", "Ken Page", "William Hickey"],
+    "answer": 0,
+    "fact": "Ken Page voiced Oogie Boogie; Paul Reubens voiced Lock.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-083",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "The Preacher's Wife (1996) is a remake of which 1947 film starring Cary Grant?",
+    "choices": [
+      "It's a Wonderful Life",
+      "Here Comes Mr. Jordan",
+      "Heaven Can Wait",
+      "The Bishop's Wife"
+    ],
+    "answer": 3,
+    "fact": "Cary Grant played the angel Dudley, the same role Denzel took on in 1996.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-084",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In the 1994 Miracle on 34th Street, Macy's declined to take part. Which store employs Kris?",
+    "choices": ["Shopper's Express", "Cole's", "Gimbels", "Bloomingdale's"],
+    "answer": 1,
+    "fact": "Shopper's Express is the rival chain that schemes to discredit Kris.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-085",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In Jack Frost (1998), what gift from Jack magically brings him back as a snowman?",
+    "choices": ["A snow globe", "A guitar pick", "A harmonica", "A pocket watch"],
+    "answer": 2,
+    "fact": "Jack's son Charlie plays the harmonica one night and his dad returns.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-086",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which 1996 Mattel Cabbage Patch doll became infamous for chewing on kids' hair?",
+    "choices": ["Munchtime Kids", "Yummy Tummy Kids", "Lunchbox Pals", "Snacktime Kids"],
+    "answer": 3,
+    "fact": "Mattel added warning labels and offered refunds after hair-chomping reports.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-087",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which two actors played the ghostly couple in The X-Files' 1998 Christmas episode?",
+    "choices": [
+      "Ed Asner & Lily Tomlin",
+      "Ed Asner & Betty White",
+      "Martin Landau & Lily Tomlin",
+      "Peter Boyle & Ellen Burstyn"
+    ],
+    "answer": 0,
+    "fact": "The episode is titled \"How the Ghosts Stole Christmas.\"",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-088",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "What is the name of Buzz's pet tarantula in Home Alone?",
+    "choices": ["Slash", "Axl", "Ozzy", "Fang"],
+    "answer": 1,
+    "fact": "Named after Guns N' Roses frontman Axl Rose; it was a real tarantula on set.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-089",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Many Home Alone interior sets were built inside the gym of which closed Illinois high school?",
+    "choices": ["Glenbrook North", "Maine East", "Evanston Township", "New Trier West"],
+    "answer": 3,
+    "fact": "The school had closed in the 1980s, leaving a huge gym ready for soundstage use.",
+    "difficulty": "expert",
+    "confidence": "check"
+  },
+  {
+    "id": "xmas-090",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which actor played Bernard, the head elf, in The Santa Clause?",
+    "choices": ["David Krumholtz", "Seth Green", "Jason Biggs", "Jonathan Silverman"],
+    "answer": 0,
+    "fact": "Krumholtz later starred in the TV crime drama Numb3rs.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-091",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Disney released The Nightmare Before Christmas in 1993 under which of its film labels?",
+    "choices": [
+      "Hollywood Pictures",
+      "Miramax Films",
+      "Touchstone Pictures",
+      "Buena Vista Pictures"
+    ],
+    "answer": 2,
+    "fact": "Disney feared it was too dark for its own banner, then rereleased it as Disney in 2006.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-092",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Who directed The Muppet Christmas Carol (1992), the first Muppet film after Jim Henson's death?",
+    "choices": ["Frank Oz", "Brian Henson", "Kirk Thatcher", "Jerry Juhl"],
+    "answer": 1,
+    "fact": "Brian, Jim Henson's son, made his feature directing debut with it.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-093",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Which song sung by Belle was cut from The Muppet Christmas Carol's theatrical release?",
+    "choices": [
+      "When Love Is Gone",
+      "Thankful Heart",
+      "It Feels Like Christmas",
+      "One More Sleep 'Til Christmas"
+    ],
+    "answer": 0,
+    "fact": "It survived on home video and was restored in a 2020 extended cut.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-094",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Who directed National Lampoon's Christmas Vacation (1989)?",
+    "choices": ["Harold Ramis", "Chris Columbus", "Stuart Gillard", "Jeremiah S. Chechik"],
+    "answer": 3,
+    "fact": "It was Chechik's feature debut; Harold Ramis directed the original Vacation.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-095",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "In Jingle All the Way, what is the name of Turbo-Man's arch-nemesis?",
+    "choices": ["Booster", "Dr. Fury", "Dementor", "Malvoleus"],
+    "answer": 2,
+    "fact": "Booster is Turbo-Man's sidekick; Sinbad's mailman ends up dressed as Dementor.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-096",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "What was the name of the purple Beanie Baby bear released in 1997 in memory of Princess Diana?",
+    "choices": ["Diana", "Princess", "Peace", "Royal"],
+    "answer": 1,
+    "fact": "Peace was a real tie-dye Beanie bear, which is what makes it a tempting guess.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-097",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Who sang \"You're a Mean One, Mr. Grinch\" in the 1966 Grinch special, uncredited?",
+    "choices": ["Boris Karloff", "Burl Ives", "Paul Frees", "Thurl Ravenscroft"],
+    "answer": 3,
+    "fact": "Ravenscroft was also the longtime voice of Tony the Tiger. Karloff narrated.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-098",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Nora Ephron's Mixed Nuts (1994), starring Steve Martin, remakes which French comedy?",
+    "choices": [
+      "Le Père Noël est une ordure",
+      "Les Visiteurs",
+      "La Cage aux Folles",
+      "Trois hommes et un couffin"
+    ],
+    "answer": 0,
+    "fact": "The 1982 French original is a cult Christmas classic in France.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "xmas-099",
+    "category": "christmas",
+    "type": "mc",
+    "prompt": "Who scored Home Alone, earning Oscar nominations for the score and \"Somewhere in My Memory\"?",
+    "choices": ["Alan Silvestri", "James Horner", "John Williams", "Bruce Broughton"],
+    "answer": 2,
+    "fact": "Williams also scored Home Alone 2, his collaboration with Chris Columbus continuing on Harry Potter.",
+    "difficulty": "expert",
+    "confidence": "high"
   }
 ]

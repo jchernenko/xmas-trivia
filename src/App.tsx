@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Snow } from "./components/Snow";
 import { Taskbar } from "./components/Taskbar";
 import { playablePool } from "./data";
-import { pickRound, roundConfig, type RoundConfig } from "./game/engine";
+import { GROWN_UP_MIX, pickRound, roundConfig, type RoundConfig } from "./game/engine";
 import {
   addScore,
   loadDisabled,
@@ -153,7 +153,13 @@ export function App() {
       setNaughty(false);
     }
     setKids(config.kids);
-    const questions = pickRound(playablePool(category, disabled), loadRecent(), config.length);
+    const questions = pickRound(
+      playablePool(category, disabled),
+      loadRecent(),
+      config.length,
+      Math.random,
+      config.kids ? undefined : GROWN_UP_MIX,
+    );
     void putRecent(pushRecent(questions.map((q) => q.id)));
     sfx.startup();
     setScreen({ name: "round", category, questions, config, key: Date.now() });

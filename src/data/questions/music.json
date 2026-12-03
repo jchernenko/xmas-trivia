@@ -633,5 +633,322 @@
     "fact": "It began as a farewell tour for his band, Jane's Addiction.",
     "difficulty": "hard",
     "confidence": "high"
+  },
+  {
+    "id": "mus-056",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Which 1997 Radiohead album includes 'Paranoid Android' and 'Karma Police'?",
+    "choices": ["The Bends", "Kid A", "OK Computer", "Pablo Honey"],
+    "answer": 2,
+    "fact": "OK Computer won the Grammy for Best Alternative Music Album.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-057",
+    "category": "music",
+    "type": "mc",
+    "prompt": "What was The Notorious B.I.G.'s real name?",
+    "choices": ["Christopher Wallace", "Shawn Carter", "Sean Combs", "Earl Simmons"],
+    "answer": 0,
+    "fact": "Biggie also went by 'Biggie Smalls', a name borrowed from a 1975 movie gangster.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-058",
+    "category": "music",
+    "type": "mc",
+    "prompt": "What was the title of Pearl Jam's 1991 debut album?",
+    "choices": ["Vs.", "Vitalogy", "Yield", "Ten"],
+    "answer": 3,
+    "fact": "The album is named after basketball star Mookie Blaylock's jersey number.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-059",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Scottish singer Shirley Manson fronted which 90's band?",
+    "choices": ["Hole", "Garbage", "The Cardigans", "Sneaker Pimps"],
+    "answer": 1,
+    "fact": "Garbage's drummer Butch Vig had already produced Nirvana's 'Nevermind'.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-060",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Who had a 1997 hit with 'Sunny Came Home'?",
+    "choices": ["Shawn Colvin", "Paula Cole", "Jewel", "Sheryl Crow"],
+    "answer": 0,
+    "fact": "It won both Record and Song of the Year at the 1998 Grammys.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-061",
+    "category": "music",
+    "type": "mc",
+    "prompt": "What was the title of Wu-Tang Clan's 1993 debut album?",
+    "choices": [
+      "Wu-Tang Forever",
+      "Liquid Swords",
+      "Enter the Wu-Tang (36 Chambers)",
+      "Only Built 4 Cuban Linx"
+    ],
+    "answer": 2,
+    "fact": "The '36 Chambers' nods to the kung fu film 'The 36th Chamber of Shaolin'.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-062",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Lauryn Hill and Wyclef Jean formed the Fugees with which rapper?",
+    "choices": ["Q-Tip", "Pras Michel", "Mos Def", "Phife Dawg"],
+    "answer": 1,
+    "fact": "Pras and Wyclef are cousins.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-063",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Who was the Smashing Pumpkins' bassist for most of the 90's?",
+    "choices": ["Kim Gordon", "Kim Deal", "Gail Greenwood", "D'arcy Wretzky"],
+    "answer": 3,
+    "fact": "D'arcy left the band in 1999, shortly before its first breakup.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-064",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Faith Hill married which fellow country star in 1996?",
+    "choices": ["Kenny Chesney", "Clint Black", "Tim McGraw", "Travis Tritt"],
+    "answer": 2,
+    "fact": "They first toured together on McGraw's Spontaneous Combustion Tour in 1996.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-065",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Which act had the 1990 hit 'Gonna Make You Sweat (Everybody Dance Now)'?",
+    "choices": ["C+C Music Factory", "Technotronic", "Snap!", "Black Box"],
+    "answer": 0,
+    "fact": "Martha Wash sang the famous hook but wasn't credited at first; she sued and won.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-066",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Which band had the 1993 one-hit wonder 'What's Up?'",
+    "choices": ["The Cranberries", "4 Non Blondes", "Letters to Cleo", "Veruca Salt"],
+    "answer": 1,
+    "fact": "Singer Linda Perry later wrote 'Beautiful' for Christina Aguilera.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-067",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Which 1994 album broke The Offspring into the mainstream?",
+    "choices": ["Americana", "Ixnay on the Hombre", "Insomniac", "Smash"],
+    "answer": 3,
+    "fact": "Smash sold millions on Epitaph, an indie label run by Bad Religion's Brett Gurewitz.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-068",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Brothers K-Ci and JoJo first found fame in which R&B group?",
+    "choices": ["Jodeci", "Dru Hill", "Shai", "Silk"],
+    "answer": 0,
+    "fact": "As a duo, K-Ci & JoJo hit No. 1 in 1998 with 'All My Life'.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-069",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Layne Staley was the lead singer of which Seattle band?",
+    "choices": ["Soundgarden", "Mudhoney", "Alice in Chains", "Screaming Trees"],
+    "answer": 2,
+    "fact": "Staley also sang in the grunge supergroup Mad Season, alongside Pearl Jam's Mike McCready.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-070",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Master P founded which New Orleans hip-hop label?",
+    "choices": ["Cash Money Records", "Rap-A-Lot Records", "Ruff Ryders", "No Limit Records"],
+    "answer": 3,
+    "fact": "No Limit's albums were famous for their flashy Pen & Pixel cover art.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-071",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Biggie's 1994 hit 'Juicy' is built on a sample of which song?",
+    "choices": [
+      "Isley Bros - Between the Sheets",
+      "Mtume - Juicy Fruit",
+      "Diana Ross - I'm Coming Out",
+      "Herb Alpert - Rise"
+    ],
+    "answer": 1,
+    "fact": "The other three were sampled on 'Big Poppa', 'Mo Money Mo Problems' and 'Hypnotize'.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-072",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Where does the name 'Foo Fighters' come from?",
+    "choices": [
+      "WWII pilots' slang for UFOs",
+      "A Bruce Lee movie",
+      "A Marvel comic villain",
+      "A Seattle dive bar"
+    ],
+    "answer": 0,
+    "fact": "Dave Grohl recorded almost all of the band's 1995 debut album by himself.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-073",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Radiohead's 'Creep' added co-writer credits over its likeness to which song?",
+    "choices": ["Bus Stop", "Long Cool Woman", "He Ain't Heavy", "The Air That I Breathe"],
+    "answer": 3,
+    "fact": "That Hollies hit was written by Albert Hammond and Mike Hazlewood, now credited on 'Creep'.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-074",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Mariah Carey's 1995 No. 1 'Fantasy' samples which song?",
+    "choices": ["Once in a Lifetime", "Rapture", "Genius of Love", "The Message"],
+    "answer": 2,
+    "fact": "'Genius of Love' was by Tom Tom Club, the Talking Heads side project.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-075",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Rage Against the Machine guitarist Tom Morello graduated from which university?",
+    "choices": ["Yale", "Harvard", "Stanford", "Princeton"],
+    "answer": 1,
+    "fact": "He earned a degree in social studies before moving to LA to play guitar.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-076",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Weezer's 'Buddy Holly' video drops the band into which TV show?",
+    "choices": ["Happy Days", "Laverne & Shirley", "The Wonder Years", "American Bandstand"],
+    "answer": 0,
+    "fact": "Spike Jonze directed it, and it came bundled on the Windows 95 CD.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-077",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Which Seattle indie label first put out records by Soundgarden and Mudhoney?",
+    "choices": ["SST", "K Records", "Sub Pop", "Epitaph"],
+    "answer": 2,
+    "fact": "Sub Pop famously sold 'LOSER' T-shirts as merch.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-078",
+    "category": "music",
+    "type": "mc",
+    "prompt": "How many straight weeks did '(Everything I Do) I Do It for You' spend at UK No. 1?",
+    "choices": ["10", "12", "18", "16"],
+    "answer": 3,
+    "fact": "Bryan Adams' Robin Hood ballad still holds the UK record for consecutive weeks at No. 1.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-079",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Warren G's 'Regulate' is built on which Michael McDonald song?",
+    "choices": [
+      "What a Fool Believes",
+      "I Keep Forgettin'",
+      "Takin' It to the Streets",
+      "Yah Mo B There"
+    ],
+    "answer": 1,
+    "fact": "Nate Dogg sang the hook; the song came from the 'Above the Rim' soundtrack.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-080",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Which single won 1995's 'Battle of Britpop' chart race?",
+    "choices": ["Roll With It", "Parklife", "Country House", "Some Might Say"],
+    "answer": 2,
+    "fact": "Blur's 'Country House' outsold Oasis' 'Roll With It', but Oasis won the album war.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-081",
+    "category": "music",
+    "type": "mc",
+    "prompt": "Before Fatboy Slim, Norman Cook played bass in which 80's band?",
+    "choices": ["The Housemartins", "The Beautiful South", "The Smiths", "Happy Mondays"],
+    "answer": 0,
+    "fact": "Ex-Housemartins formed The Beautiful South, while Cook went the dance route.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "mus-082",
+    "category": "music",
+    "type": "mc",
+    "prompt": "What is Garth Brooks' real first name?",
+    "choices": ["Gartrell", "Garrison", "Theodore", "Troyal"],
+    "answer": 3,
+    "fact": "Garth is his middle name: he was born Troyal Garth Brooks in Tulsa.",
+    "difficulty": "expert",
+    "confidence": "high"
   }
 ]

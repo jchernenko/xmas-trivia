@@ -31,8 +31,8 @@ export function validEntry(e) {
   // "initials" holds the player's name (the field kept its original name so old scores still load).
   if (typeof initials !== "string" || !/^[A-Z](?:[A-Z '-]{0,8}[A-Z])?$/.test(initials)) return null;
   if (!CATEGORIES.includes(category)) return null;
-  // Max: 15 questions at 200 points, one of them a double-points Snowball.
-  if (!Number.isInteger(score) || score < 0 || score > 3200) return null;
+  // Max: 15 questions at 200 points, with a double-points Snowball and a triple-points Blizzard.
+  if (!Number.isInteger(score) || score < 0 || score > 3600) return null;
   if (!Number.isInteger(correct) || correct < 0 || correct > 15) return null;
   if (!Number.isInteger(at) || at < 1_600_000_000_000 || at > 4_000_000_000_000) return null;
   return { initials, category, score, correct, at };

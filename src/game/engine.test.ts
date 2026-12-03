@@ -131,3 +131,42 @@ describe("movie scenes", () => {
     }
   });
 });
+
+describe("grown-up round mix", () => {
+  const make = (prefix: string, difficulty: "easy" | "medium" | "hard" | "expert", count: number) =>
+    Array.from({ length: count }, (_, i) => ({ ...q(`${prefix}-${i}`), difficulty }));
+  const pool = [
+    ...make("e", "easy", 30),
+    ...make("m", "medium", 20),
+    ...make("h", "hard", 10),
+    ...make("x", "expert", 5),
+  ];
+  it("takes 5 easy, 6 medium, 3 hard and finishes on one Blizzard", async () => {
+    const { pickRound, GROWN_UP_MIX, isBlizzard } = await import("./engine");
+    for (let i = 0; i < 30; i++) {
+      const r = pickRound(pool, [], 15, Math.random, GROWN_UP_MIX);
+      const count = (d: string) => r.filter((x) => x.difficulty === d).length;
+      expect([count("easy"), count("medium"), count("hard"), count("expert")]).toEqual([
+        5, 6, 3, 1,
+      ]);
+      expect(isBlizzard(r[14])).toBe(true);
+      expect(r.slice(0, 14).some(isBlizzard)).toBe(false);
+    }
+  });
+  it("tops up from other levels when one runs short, without extra Blizzards", async () => {
+    const { pickRound, GROWN_UP_MIX } = await import("./engine");
+    const thin = [...make("e", "easy", 30), ...make("m", "medium", 2), ...make("x", "expert", 3)];
+    const r = pickRound(thin, [], 15, Math.random, GROWN_UP_MIX);
+    expect(r).toHaveLength(15);
+    expect(r.filter((x) => x.difficulty === "expert")).toHaveLength(1);
+  });
+  it("still works with no Blizzard questions at all", async () => {
+    const { pickRound, GROWN_UP_MIX } = await import("./engine");
+    const r = pickRound(make("e", "easy", 30), [], 15, Math.random, GROWN_UP_MIX);
+    expect(r).toHaveLength(15);
+  });
+  it("the Snowball can never land on the Blizzard (last question)", async () => {
+    const { pickSnowball } = await import("./engine");
+    for (let i = 0; i < 200; i++) expect(pickSnowball(15)).toBeLessThan(14);
+  });
+});

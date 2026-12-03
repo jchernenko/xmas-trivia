@@ -55,26 +55,77 @@ export function shuffleChoices(q: Question, rng: Rng = Math.random): Question {
 /** Movie scenes run ~30 s, so a round gets at most this many. */
 export const MAX_SCENES_PER_ROUND = 2;
 
+export type Difficulty = "easy" | "medium" | "hard" | "expert";
+export type Mix = Record<Difficulty, number>;
+
+/** A grown-up round: mostly easy and medium, a few hard, and one Blizzard (expert) to finish. */
+export const GROWN_UP_MIX: Mix = { easy: 5, medium: 6, hard: 3, expert: 1 };
+
+/** The Blizzard is worth triple and gets a longer clock. */
+export const BLIZZARD_MULTIPLIER = 3;
+export const BLIZZARD_MS = 20_000;
+export const isBlizzard = (q: Question) => q.difficulty === "expert";
+
+/**
+ * Pick a round. Questions seen recently (by earlier players) are only used once the fresh ones run
+ * out, so back-to-back players at a party mostly get different questions. With a mix, the round
+ * takes that many of each difficulty (topping up from the rest if a level runs short), shuffles
+ * them, and saves the Blizzard for last.
+ */
 export function pickRound(
   pool: readonly Question[],
   recentIds: readonly string[] = [],
   n = ROUND_LENGTH,
   rng: Rng = Math.random,
+  mix?: Mix,
 ): Question[] {
   const recent = new Set(recentIds);
-  const fresh = shuffle(
-    pool.filter((q) => !recent.has(q.id)),
-    rng,
-  );
-  // Oldest-seen first among the recent ones, so the most recent are the last resort.
-  const stale = recentIds
-    .map((id) => pool.find((q) => q.id === id))
-    .filter((q): q is Question => !!q);
+  const freshFirst = (list: readonly Question[]) => [
+    ...shuffle(
+      list.filter((q) => !recent.has(q.id)),
+      rng,
+    ),
+    // Oldest-seen first among the recent ones, so the most recent are the last resort.
+    ...recentIds.map((id) => list.find((q) => q.id === id)).filter((q): q is Question => !!q),
+  ];
+  const used = new Set<string>();
   let scenes = 0;
-  const capped = [...fresh, ...stale].filter((q) =>
-    q.type === "scene" ? ++scenes <= MAX_SCENES_PER_ROUND : true,
+  const take = (list: readonly Question[], count: number): Question[] => {
+    const out: Question[] = [];
+    for (const q of freshFirst(list)) {
+      if (out.length >= count) break;
+      if (used.has(q.id)) continue;
+      if (q.type === "scene" && scenes >= MAX_SCENES_PER_ROUND) continue;
+      if (q.type === "scene") scenes++;
+      used.add(q.id);
+      out.push(q);
+    }
+    return out;
+  };
+  const level = (q: Question) => q.difficulty ?? "easy";
+
+  if (!mix) return take(pool, n).map((q) => shuffleChoices(q, rng));
+
+  const finale = take(
+    pool.filter((q) => level(q) === "expert"),
+    mix.expert,
   );
-  return capped.slice(0, n).map((q) => shuffleChoices(q, rng));
+  const body: Question[] = [];
+  for (const d of ["easy", "medium", "hard"] as const) {
+    body.push(
+      ...take(
+        pool.filter((q) => level(q) === d),
+        mix[d],
+      ),
+    );
+  }
+  body.push(
+    ...take(
+      pool.filter((q) => level(q) !== "expert"),
+      n - finale.length - body.length,
+    ),
+  );
+  return [...shuffle(body, rng), ...finale].slice(0, n).map((q) => shuffleChoices(q, rng));
 }
 
 /** 100 points for a correct answer plus up to 100 for speed. Wrong or timed out: 0. */

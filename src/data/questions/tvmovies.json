@@ -905,7 +905,7 @@
     "prompt": "Which movie are the North Pole Players acting out?",
     "choices": ["Godzilla", "Jurassic Park", "Congo", "Twister"],
     "answer": 1,
-    "fact": "The T. rex's roar in Jurassic Park was built from baby elephant, tiger and alligator sounds.",
+    "fact": "Jurassic Park became the highest-grossing movie ever in 1993, a record it held until Titanic.",
     "difficulty": "easy",
     "confidence": "high",
     "scene": {
@@ -1305,5 +1305,312 @@
         ]
       ]
     }
+  },
+  {
+    "id": "tv-085",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "On Friends, Rachel loses the apartment quiz by guessing Chandler's job is a 'transpond-' what?",
+    "choices": ["Transponder", "Transformer", "Transponster", "Transmitter"],
+    "answer": 2,
+    "fact": "Chandler actually worked in statistical analysis and data reconfiguration. Nobody knew that either.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-086",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "On Seinfeld, Elaine spent several seasons working at which catalog company?",
+    "choices": ["J. Peterman", "Pendant Publishing", "Sharper Image", "Lands' End"],
+    "answer": 0,
+    "fact": "J. Peterman is a real catalog company, famous for its flowery product descriptions.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-087",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "Who played Aunt Viv for the first three seasons of The Fresh Prince of Bel-Air?",
+    "choices": ["Daphne Maxwell Reid", "Jasmine Guy", "Phylicia Rashad", "Janet Hubert"],
+    "answer": 3,
+    "fact": "Daphne Maxwell Reid took over the role from season four onward.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-088",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "On The X-Files, what was the name of Fox Mulder's abducted younger sister?",
+    "choices": ["Melissa", "Samantha", "Diana", "Sarah"],
+    "answer": 1,
+    "fact": "Melissa was Scully's sister; Samantha's disappearance drove Mulder for the whole series.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-089",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "What is Mr. Burns's first name on The Simpsons?",
+    "choices": ["Charles", "Montgomery", "Waylon", "Clancy"],
+    "answer": 0,
+    "fact": "His full name is Charles Montgomery Burns. Waylon belongs to his loyal Smithers.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-090",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "On Saved by the Bell, what does the 'A.C.' in A.C. Slater stand for?",
+    "choices": ["Andrew Charles", "Adam Christopher", "Albert Clifford", "Anthony Carl"],
+    "answer": 2,
+    "fact": "Slater's favorite nickname for Zack was 'Preppie'.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-091",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "In Jurassic Park, which computer programmer shuts down the park's security to smuggle out embryos?",
+    "choices": ["Ray Arnold", "Dennis Nedry", "Donald Gennaro", "Robert Muldoon"],
+    "answer": 1,
+    "fact": "He hid the embryos in a fake can of Barbasol shaving cream. Ah ah ah, you didn't say the magic word!",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-092",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "In Titanic, what is the last name of Rose's wealthy fiance, Cal?",
+    "choices": ["DeWitt Bukater", "Lovejoy", "Ismay", "Hockley"],
+    "answer": 3,
+    "fact": "Billy Zane played Caledon Hockley; Lovejoy was his menacing valet.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-093",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "In The Matrix, what is the name of Morpheus's hovercraft?",
+    "choices": ["Logos", "Osiris", "Nebuchadnezzar", "Mjolnir"],
+    "answer": 2,
+    "fact": "It's named after a Babylonian king; its plaque reads 'Mark III No. 11'.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-094",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "In Men in Black, Agent J was an NYPD officer named James ___ before joining MIB.",
+    "choices": ["Carter", "Jackson", "Williams", "Edwards"],
+    "answer": 3,
+    "fact": "Kay recruits him after he chases a disguised alien up the Guggenheim on foot.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-095",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "Who provided the speaking voice of adult Simba in The Lion King?",
+    "choices": ["Matthew Broderick", "Jonathan Taylor Thomas", "Rob Lowe", "Nathan Lane"],
+    "answer": 0,
+    "fact": "Jonathan Taylor Thomas voiced young Simba; Nathan Lane voiced Timon.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-096",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "What are the call letters of the Seattle radio station where Frasier Crane hosts his show?",
+    "choices": ["KBHR", "KACL", "KSEA", "KJOY"],
+    "answer": 1,
+    "fact": "KACL broadcast at 780 AM. KBHR was the radio station on Northern Exposure.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-097",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "Which actor played the mad bomber Howard Payne in Speed?",
+    "choices": ["Jeff Daniels", "Gary Busey", "Christopher Walken", "Dennis Hopper"],
+    "answer": 3,
+    "fact": "Jeff Daniels played Jack's partner Harry, who meets a grim end at Payne's house.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-098",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "What was Clarissa's last name on Nickelodeon's Clarissa Explains It All?",
+    "choices": ["Darling", "Sterling", "Spellman", "Taylor"],
+    "answer": 0,
+    "fact": "Melissa Joan Hart played Clarissa before becoming Sabrina Spellman.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-099",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "On Legends of the Hidden Temple, what was the giant talking stone head called?",
+    "choices": ["Zacatec", "Toltec", "Olmec", "Quetzal"],
+    "answer": 2,
+    "fact": "Host Kirk Fogg did the running around; Olmec told the legends.",
+    "difficulty": "hard",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-100",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "What is the Soup Nazi's real name on Seinfeld?",
+    "choices": ["Al Yeganeh", "Yev Kassem", "Babu Bhatt", "Poppie"],
+    "answer": 1,
+    "fact": "Al Yeganeh was the real NYC soup man who inspired him; he reportedly hated the episode.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-101",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "On Friends, what is the name of Joey's beloved stuffed penguin?",
+    "choices": ["Hugsy", "Pengy", "Waddles", "Mr. Flippers"],
+    "answer": 0,
+    "fact": "Joey's rule: Joey doesn't share food, and he doesn't share Hugsy with Emma.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-102",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "The T. rex roar in Jurassic Park was built mainly from the sound of which animal?",
+    "choices": ["A grizzly bear", "A camel", "A howler monkey", "A baby elephant"],
+    "answer": 3,
+    "fact": "Sound designer Gary Rydstrom blended the baby elephant with tiger and alligator sounds.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-103",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "Whose hands are actually seen drawing Rose's nude portrait in Titanic?",
+    "choices": [
+      "Leonardo DiCaprio's",
+      "A hired sketch artist's",
+      "James Cameron's",
+      "Billy Zane's"
+    ],
+    "answer": 2,
+    "fact": "Cameron, a lefty, drew it himself; the shot was flipped so it would look like right-handed Jack.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-104",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "The Matrix's famous falling green code was made from scans of what?",
+    "choices": ["Bible verses", "Sushi recipes", "Stock prices", "Phone book pages"],
+    "answer": 1,
+    "fact": "Designer Simon Whiteley scanned characters from his wife's Japanese cookbooks.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-105",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "Mike Myers based Dr. Evil's voice and mannerisms on which real person?",
+    "choices": ["Donald Pleasence", "Marlon Brando", "Christopher Walken", "Lorne Michaels"],
+    "answer": 3,
+    "fact": "Myers often did his Lorne Michaels impression around the SNL office.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-106",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "Michael Jackson voiced a character on The Simpsons in 1991 under which fake name?",
+    "choices": ["John Jay Smith", "Joe Dakota", "Jack Johnson", "Leon Kompowsky"],
+    "answer": 0,
+    "fact": "Leon Kompowsky was the character; a soundalike sang because of Jackson's record contract.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-107",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "Phoebe's twin Ursula was first a waitress on which other sitcom?",
+    "choices": ["Caroline in the City", "Seinfeld", "Mad About You", "Wings"],
+    "answer": 2,
+    "fact": "Lisa Kudrow played Ursula on both NBC shows, and Friends turned her into Phoebe's twin.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-108",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "Who doubled for Tom Hanks in some of Forrest Gump's cross-country running scenes?",
+    "choices": [
+      "His son Colin Hanks",
+      "His brother Jim Hanks",
+      "Gary Sinise",
+      "An Olympic marathoner"
+    ],
+    "answer": 1,
+    "fact": "Jim Hanks also voices Woody in many Toy Story games and toys.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-109",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "Pretty Woman began as a much darker script with what title?",
+    "choices": ["3000", "Hollywood Boulevard", "Rodeo Drive", "Cinderella Story"],
+    "answer": 0,
+    "fact": "The title referred to the fee Edward paid Vivian for the week.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-110",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "In Ace Ventura, Lt. Lois Einhorn is secretly which disgraced ex-Dolphins kicker?",
+    "choices": ["Roger Podacter", "Ray Funkle", "Woodstock", "Ray Finkle"],
+    "answer": 3,
+    "fact": "Finkle missed the game-winning kick in Super Bowl XVII and blamed Dan Marino.",
+    "difficulty": "expert",
+    "confidence": "high"
+  },
+  {
+    "id": "tv-111",
+    "category": "tvmovies",
+    "type": "mc",
+    "prompt": "In Toy Story, what is the last name of Andy's toy-torturing neighbor, Sid?",
+    "choices": ["Davis", "Reynolds", "Phillips", "Barker"],
+    "answer": 2,
+    "fact": "Sid shows up in Toy Story 3 as a garbage man, still wearing his skull T-shirt.",
+    "difficulty": "expert",
+    "confidence": "high"
   }
 ]
