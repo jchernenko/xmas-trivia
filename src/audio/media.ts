@@ -9,6 +9,7 @@
  *   choice/<questionId>-<n>.mp3    the elf reading answer choice n (original order), Little Elves only
  *   voice/<questionId>.mp3         comic voice reading a "voice" question's script
  *   clips/<file>.mp3               song intros for clip questions
+ *   sfx/<name>.mp3                 celebration sounds (champion, reveal, grand, coal, kids)
  *   scene/<questionId>-<nice|naughty>.mp3  a North Pole Players movie scene (voices + sound bed, mixed)
  */
 import lines from "../data/lines.json";
@@ -165,3 +166,16 @@ export function playUrl(url: string | undefined, done?: () => void, silentMs = 0
 
 /** Reading time for a subtitle-only line. */
 export const readingMs = (text: string) => Math.min(6000, 1500 + text.length * 45);
+
+export type Effect = "champion" | "reveal" | "grand" | "coal" | "kids";
+/** Effects are mixed louder than speech, so they play underneath Santa at this volume. */
+const EFFECT_VOLUME = 0.45;
+
+/** Play a celebration sound on its own channel, so it doesn't cut off whoever is talking. */
+export function playEffect(name: Effect) {
+  const url = byPath.get(`sfx/${name}.mp3`);
+  if (!url || muted) return;
+  const el = new Audio(url);
+  el.volume = EFFECT_VOLUME;
+  el.play().catch(() => {});
+}

@@ -231,8 +231,7 @@ export function App() {
               // Taking #1 on a board (with someone to dethrone) sets off the champion alert.
               const champ = isNewChampion(all, entry);
               const champion = champ ? pickLine("santa", "champion") : null;
-              sfx.fanfare();
-              if (champion) window.setTimeout(() => sfx.fanfare(), 700);
+              if (!champion) sfx.fanfare();
               setScreen({ name: "results", entry, champion });
             }}
           />

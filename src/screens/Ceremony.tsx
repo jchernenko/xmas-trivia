@@ -1,7 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
 import { Speech } from "../components/Speech";
 import { Win } from "../components/Win";
-import { ceremonyLine, playUrl, readingMs, stopSpeech, withSpeaker } from "../audio/media";
+import {
+  ceremonyLine,
+  playEffect,
+  playUrl,
+  readingMs,
+  stopSpeech,
+  withSpeaker,
+} from "../audio/media";
+import { Confetti } from "../components/Confetti";
 import { fetchVoice } from "../game/remote";
 import { sfx } from "../audio/sfx";
 import { buildAwards } from "../game/awards";
@@ -25,6 +33,7 @@ export function Ceremony({
   const awards = useMemo(() => buildAwards(scores), [scores]);
   const [step, setStep] = useState(0);
   const [revealed, setRevealed] = useState(false);
+  const [burst, setBurst] = useState(0);
   const award = awards[step];
   const line = ceremonyLine(mode, award.key);
 
@@ -49,7 +58,8 @@ export function Ceremony({
       const callout = fetchVoice(award.winner.initials).then((l) => l.callout);
       t = window.setTimeout(() => {
         setRevealed(true);
-        sfx.fanfare();
+        playEffect(award.key === "coal" ? "coal" : award.key === "overall" ? "grand" : "reveal");
+        if (award.key !== "coal") setBurst((b) => b + 1);
         void callout.then((line) => {
           if (line) window.setTimeout(() => playUrl(withSpeaker({ ...line }).url), 500);
         });
@@ -66,6 +76,7 @@ export function Ceremony({
 
   return (
     <div className="screen center" onClick={next}>
+      <Confetti burst={burst} />
       <Win title="AWARDS.EXE" icon="🎤" tone="red" className="ceremony-win">
         <div className="ceremony-trophy">
           {award.key === "coal" ? "🪨" : award.key === "outro" ? "🎄" : "🏆"}

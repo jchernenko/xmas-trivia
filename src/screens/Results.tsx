@@ -4,7 +4,8 @@ import { Win } from "../components/Win";
 import { rankOf, topScores } from "../game/scores";
 import { categoryLabel, type ScoreEntry } from "../types";
 import { Speech } from "../components/Speech";
-import { playUrl, readingMs, stopSpeech, withSpeaker, type Line } from "../audio/media";
+import { playEffect, playUrl, readingMs, stopSpeech, withSpeaker, type Line } from "../audio/media";
+import { Confetti } from "../components/Confetti";
 import { waitForVoice } from "../game/remote";
 import { isKids } from "../types";
 
@@ -35,6 +36,11 @@ export function Results({
   // champions hear the generic line and kids hear nothing extra.
   const kids = isKids(entry.category);
   const [spoken, setSpoken] = useState<Line | null>(champion);
+  // The champion party starts straight away: confetti and cheering, then Santa (named if ready).
+  useEffect(() => {
+    if (champion) playEffect(kids ? "kids" : "champion");
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per results screen
+  }, []);
   useEffect(() => {
     const kind = champion
       ? kids
@@ -64,6 +70,7 @@ export function Results({
   const rank = rankOf(scores, entry, entry.category);
   return (
     <div className="screen center">
+      {champion && <Confetti burst={1} />}
       <Win
         title={champion ? "NEW_CHAMPION.EXE" : "RESULTS.TXT"}
         icon={champion ? "🏆" : "📄"}

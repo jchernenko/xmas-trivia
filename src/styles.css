@@ -312,7 +312,14 @@ body {
 .board-row.me {
   background: var(--red-b);
   color: #fff;
-  animation: blink 0.8s steps(1) infinite;
+  /* Flash the row's background, never the text, so the name stays readable. */
+  animation: me-flash 0.8s steps(1) infinite;
+}
+@keyframes me-flash {
+  50% {
+    background: #000;
+    color: var(--gold);
+  }
 }
 .board-name {
   min-width: 4ch;
@@ -972,4 +979,11 @@ body {
 }
 .admin-scores .qlist {
   max-height: 30vh;
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
 }
