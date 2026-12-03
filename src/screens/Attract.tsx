@@ -4,6 +4,7 @@ import { Speech } from "../components/Speech";
 import { Win } from "../components/Win";
 import { pickLine, playUrl, readingMs, stopSpeech, withSpeaker, type Line } from "../audio/media";
 import { fetchVoice } from "../game/remote";
+import { duckMusic, startMusic, stopMusic } from "../audio/music";
 import { topScores } from "../game/scores";
 import type { Category, ScoreEntry } from "../types";
 
@@ -28,13 +29,21 @@ export function Attract({
   onPlay,
   onKids,
   heckles,
+  music,
 }: {
   scores: ScoreEntry[];
   onPlay: () => void;
   onKids: () => void;
   /** MC Jingles calling people over (turned off in the admin panel). */
   heckles: boolean;
+  /** Play the music folder's songs while the scoreboard is up (admin panel switch). */
+  music: boolean;
 }) {
+  useEffect(() => {
+    if (!music) return;
+    void startMusic();
+    return stopMusic;
+  }, [music]);
   const [i, setI] = useState(0);
   useEffect(() => {
     const id = window.setInterval(() => setI((n) => (n + 1) % BOARDS.length), 6000);
@@ -60,9 +69,11 @@ export function Attract({
             ? withSpeaker({ ...options[Math.floor(Math.random() * options.length)] })
             : pickLine("elf", "heckle");
         setHeckle(line);
+        duckMusic(true);
         playUrl(
           line.url,
           () => {
+            duckMusic(false);
             hide = window.setTimeout(() => setHeckle(null), 2500);
           },
           readingMs(line.text),

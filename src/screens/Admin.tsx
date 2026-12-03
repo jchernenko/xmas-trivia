@@ -15,6 +15,8 @@ interface AdminProps {
   onToggleMute: () => void;
   heckles: boolean;
   onToggleHeckles: () => void;
+  music: boolean;
+  onToggleMusic: () => void;
   onClose: () => void;
   onCeremony: (mode: "nice" | "naughty") => void;
 }
@@ -66,6 +68,8 @@ function AdminPanel({
   onToggleMute,
   heckles,
   onToggleHeckles,
+  music,
+  onToggleMusic,
   onClose,
   onCeremony,
 }: AdminProps) {
@@ -105,6 +109,9 @@ function AdminPanel({
           </button>
           <button className="btn danger" onClick={() => onCeremony("naughty")}>
             🎤 Awards ceremony (Naughty)
+          </button>
+          <button className="btn" onClick={onToggleMusic}>
+            {music ? "🎵 Scoreboard music: ON" : "🎵 Scoreboard music: OFF"}
           </button>
           <button className="btn" onClick={onToggleHeckles}>
             {heckles ? "📣 Heckles: ON" : "🤫 Heckles: OFF"}

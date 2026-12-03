@@ -51,6 +51,28 @@ describe("validEntry", () => {
   });
 });
 
+describe("music folder", () => {
+  it("lists songs and serves them, but nothing else", async () => {
+    const music = join(dir, "music");
+    mkdirSync(music);
+    writeFileSync(join(music, "All I Want.mp3"), "x");
+    writeFileSync(join(music, "notes.txt"), "x");
+    writeFileSync(join(dir, "secret.mp3"), "x");
+    const s2 = createServer({ distDir: dist, dataDir: join(dir, "data2"), musicDir: music });
+    await new Promise((ok) => s2.listen(0, "127.0.0.1", ok));
+    const b2 = `http://127.0.0.1:${s2.address().port}`;
+    expect((await (await fetch(b2 + "/api/music")).json()).tracks).toEqual(["All I Want.mp3"]);
+    const song = await fetch(b2 + "/music/" + encodeURIComponent("All I Want.mp3"));
+    expect(song.headers.get("content-type")).toBe("audio/mpeg");
+    expect((await fetch(b2 + "/music/notes.txt")).status).toBe(404);
+    expect((await fetch(b2 + "/music/..%2fsecret.mp3")).status).toBe(404);
+    s2.close();
+  });
+  it("with no music folder, the list is just empty", async () => {
+    expect((await (await fetch(base + "/api/music")).json()).tracks).toEqual([]);
+  });
+});
+
 describe("score server", () => {
   it("saves scores to disk and they survive a restart", async () => {
     expect(

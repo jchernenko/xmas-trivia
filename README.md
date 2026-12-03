@@ -41,6 +41,8 @@ Audio scripts skip files that already exist, so re-running only pays for new lin
 - **Awards ceremony:** in the admin panel, start the North Pole Trivia Awards (Nice or Naughty script). Santa presents each category champion, Most Rounds Played, the Lump of Coal (lowest grown-up score, never a kid) and the Grand Champion. Tap to skip ahead. Script: `src/data/ceremony.json`.
 - **Names:** players type a name of up to 10 letters on an on-screen keyboard. A family-friendly filter blocks rude names ("Santa says: try a nicer name!"), and the admin panel can remove any score that slips through.
 - **Name voices (needs internet):** when a player saves their name, the kiosk server asks ElevenLabs to record a few lines with it: Santa's champion alert ("Dave just took number one!"), MC Jingles' heckles ("Dave is the champ to beat!"), Santa's awards-ceremony call-out, and praise for kids. They're saved under `data/voices/` and recorded once per name, at about 50–150 credits a player. Every call has a 15-second timeout. If the PC is offline or ElevenLabs fails, the game just uses the generic lines. Rude names are never sent (the same filter as the name screen), and removing a name's last score in the admin panel deletes its recordings. Code: `server/voice.mjs`.
+- **Scoreboard music:** put your own MP3s (or .m4a/.ogg/.wav) in a `music` folder inside the game folder. They play shuffled, quietly, only on the scoreboard. The music dips while MC Jingles heckles and fades out the moment a game starts, so it never plays over questions, scenes or clips. The folder isn't in Git. Turn it on or off in the admin panel.
+- **Volume:** tap the 🔊 speaker in the taskbar for a volume slider and a Mute box. It controls every sound, including the music, and is remembered.
 - **Nice / Naughty mode:** players pick it on the category screen. Switching to Naughty asks a quick grown-up math question (a 6-to-9 times table, e.g. 7 × 8). It resets to Nice whenever the kiosk returns to the scoreboard, and a 😈 shows in the taskbar while it's on. It swaps Santa and MC Jingles to the R-rated lines in `src/data/lines-naughty.json` (questions don't change).
 - **Voices:** set `voices.santa`, `voices.elf` and `styleVoices` in `scripts/audio-config.json`.
 - **Running the audio scripts in a Claude Code cloud session:** prefix with `NODE_USE_ENV_PROXY=1` so Node's `fetch` goes through the sandbox proxy, and set `ELEVENLABS_API_KEY=proxy-injected`. The proxy supplies the real key.
@@ -57,7 +59,7 @@ Audio scripts skip files that already exist, so re-running only pays for new lin
 1. Install Node 22 on the PC and copy the repo over.
 2. **Set your own admin PIN** (the default, 1225, is easy to guess): create a file named `.env.local` in the project folder containing one line, `VITE_ADMIN_PIN=` followed by your 4 digits. It's read when the game is built and never committed.
 3. Double-click **`START TRIVIA.bat`**. The first time, it installs everything. Then it starts the game server in its own window (leave it open) and opens Edge full screen on the game.
-   - Manual alternative: `npm start`, then `msedge --kiosk http://localhost:4173 --edge-kiosk-type=fullscreen`.
+   - Manual alternative: `npm start`, then `msedge --kiosk http://localhost:4173 --edge-kiosk-type=fullscreen --autoplay-policy=no-user-gesture-required`.
 4. Quit with a keyboard: Alt+F4 closes Edge, then close the server window.
 
 **Before guests arrive:** test as much as you like, then open the admin panel and use **🗑️ Reset scores** (it asks to confirm, and keeps a dated backup of what it wiped).

@@ -32,5 +32,5 @@ pause
 exit /b 1
 
 :ready
-start "" msedge --kiosk http://localhost:4173 --edge-kiosk-type=fullscreen --no-first-run
+start "" msedge --kiosk http://localhost:4173 --edge-kiosk-type=fullscreen --no-first-run --autoplay-policy=no-user-gesture-required
 exit /b 0

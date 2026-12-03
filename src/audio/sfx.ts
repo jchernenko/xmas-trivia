@@ -1,4 +1,4 @@
-import { isMuted } from "./media";
+import { getVolume, isMuted } from "./media";
 
 /** Tiny synthesized sound effects (no files needed). */
 let ctx: AudioContext | null = null;
@@ -28,7 +28,7 @@ function tone(
   const gain = c.createGain();
   osc.type = type;
   osc.frequency.setValueAtTime(freq, t);
-  gain.gain.setValueAtTime(vol, t);
+  gain.gain.setValueAtTime(Math.max(0.0001, vol * getVolume()), t);
   gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   osc.connect(gain).connect(c.destination);
   osc.start(t);

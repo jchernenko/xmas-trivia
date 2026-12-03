@@ -2,7 +2,7 @@
 // Listens on 127.0.0.1 only, so nothing else on the network can reach it.
 // Started by server/start.mjs (npm start).
 import { createServer as httpServer } from "node:http";
-import { createReadStream, existsSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readdirSync, statSync } from "node:fs";
 import { extname, isAbsolute, join, relative, resolve } from "node:path";
 import { createStore, validEntry, validIds } from "./store.mjs";
 import { createVoice } from "./voice.mjs";
@@ -48,7 +48,10 @@ function readJson(req) {
   });
 }
 
-export function createServer({ distDir, dataDir, voice: voiceOptions = {} }) {
+const MUSIC_FILE = /^[^/\\]{1,200}\.(mp3|m4a|ogg|wav)$/i;
+const MUSIC_TYPES = { ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".ogg": "audio/ogg", ".wav": "audio/wav" };
+
+export function createServer({ distDir, dataDir, musicDir, voice: voiceOptions = {} }) {
   const store = createStore(dataDir);
   const voice = createVoice({ dataDir, ...voiceOptions });
   const root = resolve(distDir);
@@ -59,6 +62,14 @@ export function createServer({ distDir, dataDir, voice: voiceOptions = {} }) {
     if (req.method !== "GET" && req.headers["x-trivia"] !== "1")
       return send(res, 403, { error: "forbidden" });
     if (req.method === "GET" && path === "/api/state") return send(res, 200, store.get());
+    if (req.method === "GET" && path === "/api/music") {
+      // Whatever songs are in the music folder (not in Git): the scoreboard plays them shuffled.
+      const tracks =
+        musicDir && existsSync(musicDir)
+          ? readdirSync(musicDir).filter((f) => MUSIC_FILE.test(f) && !f.startsWith("."))
+          : [];
+      return send(res, 200, { tracks });
+    }
     if (req.method === "GET" && path.startsWith("/api/voice/")) {
       const name = decodeURIComponent(path.slice("/api/voice/".length));
       return send(res, 200, { enabled: voice.enabled, lines: voice.list(name) });
@@ -120,6 +131,21 @@ export function createServer({ distDir, dataDir, voice: voiceOptions = {} }) {
 
   return httpServer((req, res) => {
     const path = new URL(req.url ?? "/", "http://localhost").pathname;
+    const musicFile = path.match(/^\/music\/([^/]+)$/);
+    if (musicFile && req.method === "GET" && musicDir) {
+      let name;
+      try {
+        name = decodeURIComponent(musicFile[1]);
+      } catch {
+        return send(res, 400, { error: "bad path" });
+      }
+      const p = join(musicDir, name);
+      if (!MUSIC_FILE.test(name) || name.startsWith(".") || !existsSync(p)) {
+        return send(res, 404, { error: "not found" });
+      }
+      res.writeHead(200, { "content-type": MUSIC_TYPES[extname(name).toLowerCase()], "cache-control": "no-cache" });
+      return createReadStream(p).pipe(res);
+    }
     const voiceFile = path.match(/^\/voice\/([^/]+)\/([^/]+)$/);
     if (voiceFile && req.method === "GET") {
       const p = voice.file(voiceFile[1], voiceFile[2]);

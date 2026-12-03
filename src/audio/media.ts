@@ -116,6 +116,21 @@ export const voiceUrl = (questionId: string) => byPath.get(`voice/${questionId}.
 export const clipUrl = (file: string) => byPath.get(`clips/${file}`);
 export const hasClip = (file: string) => byPath.has(`clips/${file}`);
 
+/** Master volume, 0–1, from the taskbar volume control. Applies to every sound in the game. */
+let volume = 1;
+export const setVolume = (v: number) => {
+  volume = Math.min(1, Math.max(0, v));
+  if (current) current.volume = volume;
+  for (const fn of volumeListeners) fn(volume);
+};
+export const getVolume = () => volume;
+const volumeListeners = new Set<(v: number) => void>();
+/** Get told when the master volume changes (the music player uses this). */
+export function onVolume(fn: (v: number) => void) {
+  volumeListeners.add(fn);
+  return () => volumeListeners.delete(fn);
+}
+
 let muted = false;
 export const setMuted = (m: boolean) => {
   muted = m;
@@ -157,6 +172,7 @@ export function playUrl(url: string | undefined, done?: () => void, silentMs = 0
   }
   const el = new Audio(url);
   el.playbackRate = rateFor.get(url) ?? 1;
+  el.volume = volume;
   el.preservesPitch = true;
   current = el;
   el.onended = finish;
@@ -176,6 +192,6 @@ export function playEffect(name: Effect) {
   const url = byPath.get(`sfx/${name}.mp3`);
   if (!url || muted) return;
   const el = new Audio(url);
-  el.volume = EFFECT_VOLUME;
+  el.volume = EFFECT_VOLUME * volume;
   el.play().catch(() => {});
 }

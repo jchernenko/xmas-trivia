@@ -7,7 +7,9 @@ import {
   addScore,
   loadDisabled,
   loadHeckles,
+  loadMusicOn,
   loadMuted,
+  loadVolume,
   loadRecent,
   loadScores,
   isNewChampion,
@@ -18,7 +20,9 @@ import {
   resetScores,
   saveDisabled,
   saveHeckles,
+  saveMusicOn,
   saveMuted,
+  saveVolume,
   saveRecent,
   saveScores,
 } from "./game/scores";
@@ -37,10 +41,12 @@ import {
   readingMs,
   setKids,
   setMuted,
+  setVolume,
   setNaughty,
   type Line,
 } from "./audio/media";
 import { verdictFor } from "./game/host";
+import { refreshMusicVolume } from "./audio/music";
 import { sfx } from "./audio/sfx";
 import { Admin } from "./screens/Admin";
 import { Ceremony } from "./screens/Ceremony";
@@ -87,7 +93,13 @@ export function App() {
   /** Name typed by the current player, so "Play again" pre-fills it. Cleared on the scoreboard. */
   const [lastName, setLastName] = useState("");
 
-  useEffect(() => setMuted(muted), [muted]);
+  useEffect(() => {
+    setMuted(muted);
+    refreshMusicVolume();
+  }, [muted]);
+  const [musicOn, setMusicOn] = useState(() => loadMusicOn());
+  const [volume, setVolumeState] = useState(() => loadVolume());
+  useEffect(() => setVolume(volume), [volume]);
 
   // On start-up, load what the kiosk server saved to disk, and send it anything this browser saved
   // while the server was unreachable. Without the server the game runs on the browser's copy.
@@ -169,7 +181,13 @@ export function App() {
       <Snow />
       <main className="stage">
         {screen.name === "attract" && (
-          <Attract scores={scores} onPlay={goPick} onKids={goKids} heckles={heckles} />
+          <Attract
+            scores={scores}
+            onPlay={goPick}
+            onKids={goKids}
+            heckles={heckles}
+            music={musicOn}
+          />
         )}
         {screen.name === "kids" && (
           <Kids
@@ -270,6 +288,11 @@ export function App() {
               setScores([]);
               void resetRemoteScores();
             }}
+            music={musicOn}
+            onToggleMusic={() => {
+              saveMusicOn(!musicOn);
+              setMusicOn(!musicOn);
+            }}
             heckles={heckles}
             onToggleHeckles={() => {
               saveHeckles(!heckles);
@@ -291,6 +314,16 @@ export function App() {
         onStart={goPick}
         onSecret={() => setScreen({ name: "admin" })}
         task={taskLabel}
+        volume={volume}
+        muted={muted}
+        onVolume={(v) => {
+          saveVolume(v);
+          setVolumeState(v);
+        }}
+        onMute={(m) => {
+          saveMuted(m);
+          setMutedState(m);
+        }}
         naughty={naughty}
       />
     </div>

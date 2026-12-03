@@ -11,3 +11,6 @@ audition/
 
 # Kiosk scores saved by the server (back these up, don't commit them)
 /data/
+
+# Your own scoreboard songs (stay on the kiosk PC, never in Git)
+/music/

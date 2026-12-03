@@ -9,6 +9,8 @@ const KEYS = {
   disabled: "trivia95.disabledQuestions",
   recent: "trivia95.recentQuestions",
   muted: "trivia95.muted",
+  volume: "trivia95.volume",
+  music: "trivia95.music",
   heckles: "trivia95.heckles",
 };
 
@@ -110,3 +112,8 @@ export function removeScore(entry: ScoreEntry, s?: Storage): ScoreEntry[] {
   saveScores(all, s);
   return all;
 }
+
+export const loadVolume = (s?: Storage) => read<number>(KEYS.volume, 0.8, s);
+export const saveVolume = (v: number, s?: Storage) => write(KEYS.volume, v, s);
+export const loadMusicOn = (s?: Storage) => read<boolean>(KEYS.music, true, s);
+export const saveMusicOn = (on: boolean, s?: Storage) => write(KEYS.music, on, s);

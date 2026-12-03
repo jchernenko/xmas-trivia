@@ -9,12 +9,14 @@ import { createServer } from "./index.mjs";
 const here = fileURLToPath(new URL("..", import.meta.url));
 const port = Number(process.env.PORT ?? 4173);
 const dataDir = process.env.DATA_DIR ?? join(here, "data");
+const musicDir = process.env.MUSIC_DIR ?? join(here, "music");
 const config = JSON.parse(readFileSync(join(here, "scripts/audio-config.json"), "utf8"));
 const apiKey = process.env.ELEVENLABS_API_KEY;
 
 const server = createServer({
   distDir: join(here, "dist"),
   dataDir,
+  musicDir,
   voice: { apiKey, voices: config.voices, log: (m) => console.log(m) },
 });
 server.listen(port, "127.0.0.1", () => {
@@ -24,5 +26,6 @@ server.listen(port, "127.0.0.1", () => {
       ? "Name voices: ON (Santa and MC Jingles will say players' names while the PC is online)"
       : "Name voices: OFF (no ElevenLabs key; start with START TRIVIA.bat via Infisical to turn on)",
   );
+  console.log(`Scoreboard music: put MP3s in ${musicDir}`);
   console.log("Leave this window open during the party. Press Ctrl+C to stop.");
 });
