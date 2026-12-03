@@ -40,6 +40,7 @@ Audio scripts skip files that already exist, so re-running only pays for new lin
 - **Heckles:** while nobody's playing, MC Jingles calls people over about every 3–4 minutes and shows the champ to beat. Heckles are always clean (there's no naughty version), and the admin panel can turn them off.
 - **Awards ceremony:** in the admin panel, start the North Pole Trivia Awards (Nice or Naughty script). Santa presents each category champion, Most Rounds Played, the Lump of Coal (lowest grown-up score, never a kid) and the Grand Champion. Tap to skip ahead. Script: `src/data/ceremony.json`.
 - **Names:** players type a name of up to 10 letters on an on-screen keyboard. A family-friendly filter blocks rude names ("Santa says: try a nicer name!"), and the admin panel can remove any score that slips through.
+- **Name voices (needs internet):** when a player saves their name, the kiosk server asks ElevenLabs to record a few lines with it: Santa's champion alert ("Dave just took number one!"), MC Jingles' heckles ("Dave is the champ to beat!"), Santa's awards-ceremony call-out, and praise for kids. They're saved under `data/voices/` and recorded once per name, at about 50–150 credits a player. Every call has a 15-second timeout. If the PC is offline or ElevenLabs fails, the game just uses the generic lines. Rude names are never sent (the same filter as the name screen), and removing a name's last score in the admin panel deletes its recordings. Code: `server/voice.mjs`.
 - **Nice / Naughty mode:** players pick it on the category screen. Switching to Naughty asks a quick grown-up math question (e.g. 17 × 6). It resets to Nice whenever the kiosk returns to the scoreboard, and a 😈 shows in the taskbar while it's on. It swaps Santa and MC Jingles to the R-rated lines in `src/data/lines-naughty.json` (questions don't change).
 - **Voices:** set `voices.santa`, `voices.elf` and `styleVoices` in `scripts/audio-config.json`.
 - **Running the audio scripts in a Claude Code cloud session:** prefix with `NODE_USE_ENV_PROXY=1` so Node's `fetch` goes through the sandbox proxy, and set `ELEVENLABS_API_KEY=proxy-injected`. The proxy supplies the real key.
@@ -49,7 +50,7 @@ Audio scripts skip files that already exist, so re-running only pays for new lin
 | Name                 | Used by                  | Notes                                              |
 | -------------------- | ------------------------ | -------------------------------------------------- |
 | `VITE_ADMIN_PIN`     | kiosk app, at build time | Admin panel PIN. Defaults to `1225`. Not a secret. |
-| `ELEVENLABS_API_KEY` | `audio:*` scripts only   | In Infisical (`dev`). Never bundled into the app.  |
+| `ELEVENLABS_API_KEY` | `audio:*` scripts, and the kiosk server for name voices | In Infisical (`dev` for the scripts, `prod` for the kiosk). Read only by Node, never sent to the browser. |
 
 ## At the party (Windows 10 kiosk)
 
@@ -62,6 +63,11 @@ Audio scripts skip files that already exist, so re-running only pays for new lin
 **Before guests arrive:** test as much as you like, then open the admin panel and use **🗑️ Reset scores** (it asks to confirm, and keeps a dated backup of what it wiped).
 
 **Kiosk PC checklist:** pause Windows Update for a week, set sleep and screen-off to Never, turn on Focus Assist so notifications don't pop over the game, set the volume high, and keep a USB keyboard hidden nearby.
+
+**Turning on name voices (one-time, on the kiosk PC):**
+1. Make sure the `ELEVENLABS_API_KEY` secret is in this app's Infisical project, in the **prod** environment (or change `INFISICAL_ENV` at the top of `START TRIVIA.bat`).
+2. Install the Infisical CLI for Windows (see Infisical's CLI install docs), then in the game folder run `infisical login` and `infisical init` and pick this project.
+3. Connect the PC to the Wi-Fi. `START TRIVIA.bat` now starts the server through Infisical, and the server window says **"Name voices: ON"**. If Infisical isn't set up, it says OFF and everything else works as normal.
 
 **Scores are saved to disk** in `data/state.json`: every new score is written straight away, along with disabled questions and the "recently shown" list. They survive Edge crashing or closing (kiosk mode is a private window that forgets its own storage), a closed window and a reboot. A `.bak` copy of the previous version sits next to it, and "Reset scores" first saves a dated `scores-reset-*.json`. If the server is ever unreachable, the game keeps scores in the browser and sends them to the server on the next start. The server only listens on the PC itself (localhost), so nothing else on the Wi-Fi can reach it. To keep the scores after the party, copy the `data/` folder.
 

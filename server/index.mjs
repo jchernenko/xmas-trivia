@@ -5,6 +5,7 @@ import { createServer as httpServer } from "node:http";
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { extname, isAbsolute, join, relative, resolve } from "node:path";
 import { createStore, validEntry, validIds } from "./store.mjs";
+import { createVoice } from "./voice.mjs";
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -47,8 +48,9 @@ function readJson(req) {
   });
 }
 
-export function createServer({ distDir, dataDir }) {
+export function createServer({ distDir, dataDir, voice: voiceOptions = {} }) {
   const store = createStore(dataDir);
+  const voice = createVoice({ dataDir, ...voiceOptions });
   const root = resolve(distDir);
 
   async function api(req, res, path) {
@@ -57,6 +59,10 @@ export function createServer({ distDir, dataDir }) {
     if (req.method !== "GET" && req.headers["x-trivia"] !== "1")
       return send(res, 403, { error: "forbidden" });
     if (req.method === "GET" && path === "/api/state") return send(res, 200, store.get());
+    if (req.method === "GET" && path.startsWith("/api/voice/")) {
+      const name = decodeURIComponent(path.slice("/api/voice/".length));
+      return send(res, 200, { enabled: voice.enabled, lines: voice.list(name) });
+    }
     let body;
     try {
       body = await readJson(req);
@@ -71,7 +77,14 @@ export function createServer({ distDir, dataDir }) {
     if (req.method === "POST" && path === "/api/scores/remove") {
       const entry = validEntry(body.entry);
       if (!entry) return send(res, 400, { error: "bad score" });
-      return send(res, 200, { scores: store.removeScore(entry) });
+      const scores = store.removeScore(entry);
+      // A name with no scores left (e.g. a rude one) also loses its recordings.
+      if (!scores.some((s) => s.initials === entry.initials)) voice.forget(entry.initials);
+      return send(res, 200, { scores });
+    }
+    if (req.method === "POST" && path === "/api/voice/request") {
+      const ok = voice.request(String(body.name ?? ""), { kids: !!body.kids, naughty: !!body.naughty });
+      return send(res, ok ? 202 : 200, { queued: ok, enabled: voice.enabled });
     }
     if (req.method === "POST" && path === "/api/scores/reset") {
       store.resetScores();
@@ -107,6 +120,13 @@ export function createServer({ distDir, dataDir }) {
 
   return httpServer((req, res) => {
     const path = new URL(req.url ?? "/", "http://localhost").pathname;
+    const voiceFile = path.match(/^\/voice\/([^/]+)\/([^/]+)$/);
+    if (voiceFile && req.method === "GET") {
+      const p = voice.file(voiceFile[1], voiceFile[2]);
+      if (!p) return send(res, 404, { error: "not found" });
+      res.writeHead(200, { "content-type": "audio/mpeg", "cache-control": "no-cache" });
+      return createReadStream(p).pipe(res);
+    }
     if (path.startsWith("/api/")) {
       api(req, res, path).catch(() => send(res, 500, { error: "server error" }));
     } else if (req.method === "GET" || req.method === "HEAD") {

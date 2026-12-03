@@ -6,7 +6,7 @@ A touchscreen trivia station for a 90's-Christmas-themed house party (~20 guests
 ## Type
 - [x] **Prototype**: one-night event, no real users' personal data (first names or nicknames only, up to 10 letters). Simplest stack, lighter rules (secrets and spend limits still apply).
 
-Runs on an all-in-one touchscreen PC (Windows 10, with speakers) as a local web app in Edge/Chrome kiosk mode. **Must work fully offline at the party**: all questions, audio and voice lines are generated ahead of time and bundled into the app.
+Runs on an all-in-one touchscreen PC (Windows 10, with speakers) as a local web app in Edge/Chrome kiosk mode. **Must work fully offline at the party**: all questions, audio and voice lines are generated ahead of time and bundled into the app. The one exception is name voices, which use the internet when available and quietly fall back to generic lines when not.
 
 ## v1 features
 1. **Attract / scoreboard screen**: rotating top-10 boards (overall + per category), falling snow, "TOUCH TO PLAY". Returns here after ~60s of no touches.
@@ -19,6 +19,8 @@ Runs on an all-in-one touchscreen PC (Windows 10, with speakers) as a local web 
 5. **Name entry + admin**: on-screen keyboard for a name of up to 10 letters with a family-friendly filter; hidden admin panel (hold the taskbar clock 3s + PIN) to mute, remove a score, reset/export scores, disable a bad question.
 
 6. **Kids' Corner**: Little Elves (4–7) and Big Elves (8–12), each with ~40 easy questions (Christmas classics, today's kids' shows/movies, games & toys, animals & winter) and its own scoreboard. 10 questions, 25 s each, always Nice, encouraging lines; Little Elves hear every answer choice read aloud. Kids' scores stay off the grown-up Overall board.
+
+7. **Name voices**: with the kiosk PC online and the ElevenLabs key provided by Infisical, the local server records each player's name into Santa's champion line, MC Jingles' heckles, the awards call-out and kids' praise (cached; 15 s timeout; generic lines as fallback; family-friendly filter before anything is sent).
 
 ## Out of scope for v1
 - Live AI calls during the party (everything is pre-generated)

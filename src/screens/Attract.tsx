@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Board } from "../components/Board";
 import { Speech } from "../components/Speech";
 import { Win } from "../components/Win";
-import { pickLine, playUrl, readingMs, stopSpeech, type Line } from "../audio/media";
+import { pickLine, playUrl, readingMs, stopSpeech, withSpeaker, type Line } from "../audio/media";
+import { fetchVoice } from "../game/remote";
 import { topScores } from "../game/scores";
 import type { Category, ScoreEntry } from "../types";
 
@@ -42,13 +43,22 @@ export function Attract({
   const cat = BOARDS[i];
 
   const [heckle, setHeckle] = useState<Line | null>(null);
+  const scoresRef = useRef(scores);
+  scoresRef.current = scores;
   useEffect(() => {
     if (!heckles) return;
     let timer = 0;
     let hide = 0;
     const schedule = (ms: number) => {
-      timer = window.setTimeout(() => {
-        const line = pickLine("elf", "heckle");
+      timer = window.setTimeout(async () => {
+        // Most heckles name the current champ, if MC Jingles has recorded their name.
+        const champName = topScores(scoresRef.current, "all")[0]?.initials;
+        const named = champName ? await fetchVoice(champName) : {};
+        const options = ["heckle-1", "heckle-2"].map((k) => named[k]).filter(Boolean);
+        const line: Line =
+          options.length && Math.random() < 0.7
+            ? withSpeaker({ ...options[Math.floor(Math.random() * options.length)] })
+            : pickLine("elf", "heckle");
         setHeckle(line);
         playUrl(
           line.url,

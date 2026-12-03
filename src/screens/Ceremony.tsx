@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Speech } from "../components/Speech";
 import { Win } from "../components/Win";
-import { ceremonyLine, playUrl, readingMs, stopSpeech } from "../audio/media";
+import { ceremonyLine, playUrl, readingMs, stopSpeech, withSpeaker } from "../audio/media";
+import { fetchVoice } from "../game/remote";
 import { sfx } from "../audio/sfx";
 import { buildAwards } from "../game/awards";
 import type { ScoreEntry } from "../types";
@@ -44,9 +45,14 @@ export function Ceremony({
         return;
       }
       sfx.drumroll();
+      // Look up Santa saying the winner's name while the drums roll.
+      const callout = fetchVoice(award.winner.initials).then((l) => l.callout);
       t = window.setTimeout(() => {
         setRevealed(true);
         sfx.fanfare();
+        void callout.then((line) => {
+          if (line) window.setTimeout(() => playUrl(withSpeaker({ ...line }).url), 500);
+        });
         t = window.setTimeout(next, REVEAL_HOLD_MS);
       }, 1600);
     };

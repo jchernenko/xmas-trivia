@@ -7,7 +7,18 @@ cd /d "%~dp0"
 where node >nul 2>&1 || (echo Node.js is not installed. Install Node 22 from nodejs.org, then try again. & pause & exit /b 1)
 if not exist node_modules (echo First run: installing... & call npm ci || (pause & exit /b 1))
 
+rem Name voices: the ElevenLabs key comes from Infisical (never stored in this folder).
+rem One-time setup on this PC: install the Infisical CLI, then run "infisical login" and
+rem "infisical init" in this folder. Change INFISICAL_ENV if your key is in another environment.
+set INFISICAL_ENV=prod
+where infisical >nul 2>&1 && if exist .infisical.json (
+  echo Starting with name voices ^(Infisical, %INFISICAL_ENV%^)...
+  start "Trivia server - leave this open" cmd /k infisical run --env=%INFISICAL_ENV% -- npm start
+  goto started
+)
+echo Infisical isn't set up here, so starting WITHOUT name voices. Everything else works.
 start "Trivia server - leave this open" cmd /k npm start
+:started
 
 echo Starting the game, one moment...
 set /a tries=0

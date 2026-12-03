@@ -37,7 +37,7 @@ export const SPEAKER_RATE: Record<Speaker, number> = { santa: 1.2, elf: 1 };
 
 /** Remembers who speaks each recording, so playUrl() can use the right speed. */
 const rateFor = new Map<string, number>();
-function withSpeaker<T extends { speaker: Speaker; url?: string }>(line: T): T {
+export function withSpeaker<T extends { speaker: Speaker; url?: string }>(line: T): T {
   if (line.url) rateFor.set(line.url, SPEAKER_RATE[line.speaker]);
   return line;
 }

@@ -28,6 +28,7 @@ import {
   putDisabled,
   putRecent,
   removeRemoteScore,
+  requestVoice,
   resetRemoteScores,
 } from "./game/remote";
 import {
@@ -225,14 +226,13 @@ export function App() {
               const all = addScore(entry);
               setScores(all);
               void postScore(entry);
+              // Have Santa and MC Jingles record lines with this name (if the PC is online).
+              void requestVoice(initials, { kids: isKids(screen.category), naughty });
               // Taking #1 on a board (with someone to dethrone) sets off the champion alert.
               const champ = isNewChampion(all, entry);
               const champion = champ ? pickLine("santa", "champion") : null;
-              if (champion) {
-                sfx.fanfare();
-                window.setTimeout(() => sfx.fanfare(), 700);
-                playUrl(champion.url, undefined, readingMs(champion.text));
-              } else sfx.fanfare();
+              sfx.fanfare();
+              if (champion) window.setTimeout(() => sfx.fanfare(), 700);
               setScreen({ name: "results", entry, champion });
             }}
           />
@@ -241,6 +241,7 @@ export function App() {
           <Results
             entry={screen.entry}
             champion={screen.champion}
+            naughty={naughty}
             scores={scores}
             onDone={home}
             onAgain={() =>
