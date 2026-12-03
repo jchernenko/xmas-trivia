@@ -818,5 +818,36 @@
     "fact": "The Kisses 'play' We Wish You a Merry Christmas, and the ad is still running decades later.",
     "difficulty": "easy",
     "confidence": "high"
+  },
+  {
+    "id": "xmas-071",
+    "category": "christmas",
+    "type": "scene",
+    "prompt": "Which movie are the North Pole Players acting out?",
+    "choices": ["Jingle All the Way", "The Santa Clause", "Home Alone", "Dennis the Menace"],
+    "answer": 2,
+    "fact": "Home Alone was the highest-grossing live-action comedy for more than 20 years.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "scene": {
+      "sfx": "Creaky house at night, footsteps on stairs, a swinging paint can hitting with a loud bonk",
+      "nice": [
+        ["elf", "Santa! Everyone flew to Florida and they left me behind!"],
+        ["santa", "Ho ho ho. Don't worry, Jingles. Set the traps. The burglars are coming."],
+        [
+          "elf",
+          "Okay! Paint cans on ropes at the top of the stairs! Ice on the steps! A red-hot doorknob!"
+        ],
+        ["santa", "Here they come... and... BONK! Right in the face! Ho ho ho!"],
+        ["elf", "Gotcha! Keep the change, you filthy reindeer!"]
+      ],
+      "naughty": [
+        ["elf", "Santa, the burglars are coming! Set the traps!"],
+        ["santa", "Paint cans on ropes! Swinging at head height!"],
+        ["elf", "Santa, you hung them way too low. That's not head height."],
+        ["santa", "...Oh. Oh no. OHHH! Right in the jingle bells!"],
+        ["elf", "That's what you get for setting traps after eight eggnogs."]
+      ]
+    }
   }
 ]

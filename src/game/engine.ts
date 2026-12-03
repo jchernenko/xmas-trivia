@@ -52,6 +52,9 @@ export function shuffleChoices(q: Question, rng: Rng = Math.random): Question {
  * Pick a round. Questions seen recently (by earlier players) are only used once the fresh ones run
  * out, so back-to-back players at a party mostly get different questions.
  */
+/** Movie scenes run ~30 s, so a round gets at most this many. */
+export const MAX_SCENES_PER_ROUND = 2;
+
 export function pickRound(
   pool: readonly Question[],
   recentIds: readonly string[] = [],
@@ -67,7 +70,11 @@ export function pickRound(
   const stale = recentIds
     .map((id) => pool.find((q) => q.id === id))
     .filter((q): q is Question => !!q);
-  return [...fresh, ...stale].slice(0, n).map((q) => shuffleChoices(q, rng));
+  let scenes = 0;
+  const capped = [...fresh, ...stale].filter((q) =>
+    q.type === "scene" ? ++scenes <= MAX_SCENES_PER_ROUND : true,
+  );
+  return capped.slice(0, n).map((q) => shuffleChoices(q, rng));
 }
 
 /** 100 points for a correct answer plus up to 100 for speed. Wrong or timed out: 0. */

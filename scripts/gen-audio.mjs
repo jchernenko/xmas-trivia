@@ -2,11 +2,13 @@
 //   infisical run --env=dev -- node scripts/gen-audio.mjs voices     list voices on the account
 //   ... audition [outDir]   one sample line per voice in audio-config.json "auditionVoices"
 //   ... host                Santa + elf lines (src/data/lines.json + lines-naughty.json) -> src/assets/audio/host/<speaker>-<kind>-<n>.mp3
+//   ... scenes              North Pole Players movie scenes (needs ffmpeg) -> scene/<id>-<nice|naughty>.mp3
 //   ... quips               question-specific jokes (src/data/quips.json) -> host/quip-<id>-<nice|naughty>.mp3
 //   ... questions           elf reads each prompt -> src/assets/audio/prompt/<id>.mp3
 //                           comic voices read "voice" scripts -> src/assets/audio/voice/<id>.mp3
 // Existing files are skipped, so re-running only pays for what's new. Delete a file to redo it.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -124,6 +126,70 @@ if (cmd === "voices") {
     for (const [key, text] of Object.entries(lines))
       await tts(voice, text, join(dir, `ceremony-${mode}-${key}.mp3`), STYLE_SETTINGS.santa);
   }
+} else if (cmd === "scenes") {
+  // Each scene: record every line (cached), make a sound bed, then mix with ffmpeg into one file.
+  // Needs ffmpeg installed. Santa is sped up to match the game (SPEAKER_RATE in src/audio/media.ts).
+  const SANTA_RATE = 1.2;
+  const cache = join(root, "audition/scene-cache");
+  const dir = join(root, "src/assets/audio/scene");
+  mkdirSync(cache, { recursive: true });
+  mkdirSync(dir, { recursive: true });
+  const qdir = join(root, "src/data/questions");
+  for (const f of readdirSync(qdir).filter((x) => x.endsWith(".json"))) {
+    for (const q of JSON.parse(readFileSync(join(qdir, f), "utf8"))) {
+      if (q.type !== "scene") continue;
+      const bed = join(cache, `${q.id}-bed.mp3`);
+      if (!existsSync(bed)) {
+        try {
+          const res = await api("/sound-generation", {
+            method: "POST",
+            body: JSON.stringify({ text: q.scene.sfx, duration_seconds: 22 }),
+          });
+          writeFileSync(bed, Buffer.from(await res.arrayBuffer()));
+          console.log(`  ok    sound bed ${q.id}`);
+        } catch (e) {
+          console.error(`  FAIL  sound bed ${q.id}: ${e.message}`);
+        }
+      }
+      for (const mode of ["nice", "naughty"]) {
+        const out = join(dir, `${q.id}-${mode}.mp3`);
+        if (existsSync(out)) {
+          console.log(`  skip  ${out.replace(root, "")}`);
+          continue;
+        }
+        const parts = [];
+        for (const [i, [who, text]] of q.scene[mode].entries()) {
+          const file = join(cache, `${q.id}-${mode}-${i}-${who}.mp3`);
+          await tts(need(config.voices[who], `voices.${who}`), text, file, STYLE_SETTINGS[who]);
+          if (!existsSync(file)) break;
+          parts.push([file, who]);
+        }
+        if (parts.length !== q.scene[mode].length) {
+          console.error(`  FAIL  ${q.id} ${mode}: a line didn't record; scene skipped`);
+          continue;
+        }
+        const args = ["-loglevel", "error", "-y"];
+        for (const [file] of parts) args.push("-i", file);
+        const hasBed = existsSync(bed);
+        if (hasBed) args.push("-stream_loop", "-1", "-i", bed);
+        let graph = "";
+        parts.forEach(([, who], i) => {
+          graph += `[${i}:a]${who === "santa" ? `atempo=${SANTA_RATE},` : ""}aresample=44100,apad=pad_dur=0.35[l${i}];`;
+        });
+        graph += parts.map((_, i) => `[l${i}]`).join("") + `concat=n=${parts.length}:v=0:a=1,adelay=900|900,apad=pad_dur=1[v]`;
+        if (hasBed) {
+          graph += `;[${parts.length}:a]volume=0.22,afade=t=in:d=1[bed];[v][bed]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,loudnorm=I=-16:TP=-1.5[m]`;
+        } else graph += `;[v]loudnorm=I=-16:TP=-1.5[m]`;
+        args.push("-filter_complex", graph, "-map", "[m]", "-ar", "44100", "-b:a", "128k", out);
+        try {
+          execFileSync("ffmpeg", args, { stdio: "inherit" });
+          console.log(`  ok    ${out.replace(root, "")}`);
+        } catch (e) {
+          console.error(`  FAIL  mixing ${q.id} ${mode}: ${e.message}`);
+        }
+      }
+    }
+  }
 } else if (cmd === "quips") {
   const quips = JSON.parse(readFileSync(join(root, "src/data/quips.json"), "utf8"));
   const dir = join(root, "src/assets/audio/host");
@@ -163,6 +229,6 @@ if (cmd === "voices") {
   }
 } else {
   console.log(
-    "Usage: node scripts/gen-audio.mjs voices | audition [dir] | host | quips | ceremony | questions",
+    "Usage: node scripts/gen-audio.mjs voices | audition [dir] | host | quips | ceremony | scenes | questions",
   );
 }

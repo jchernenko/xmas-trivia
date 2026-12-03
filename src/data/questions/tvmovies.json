@@ -788,5 +788,490 @@
     "fact": "It was the \"Mutt Cutts\" pet-grooming van, and Harry spent his life savings on it.",
     "difficulty": "easy",
     "confidence": "high"
+  },
+  {
+    "id": "tv-071",
+    "category": "tvmovies",
+    "type": "scene",
+    "prompt": "Which movie are the North Pole Players acting out?",
+    "choices": ["Waterworld", "Free Willy", "Titanic", "Speed 2: Cruise Control"],
+    "answer": 2,
+    "fact": "Titanic won 11 Oscars, tying the all-time record held by Ben-Hur.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "scene": {
+      "sfx": "Ocean waves against the hull of a large ship at sea, gentle wind, distant creaking wood",
+      "nice": [
+        ["elf", "Santa? Why have you dragged me to the very front of this enormous boat?"],
+        ["santa", "Close your eyes. Step up onto the railing. Now hold on to my belly."],
+        ["elf", "This is a safety violation. ...Okay. Fine. I'm doing it."],
+        ["santa", "Now open your arms. Wide. Wider!"],
+        [
+          "elf",
+          "Santa... I'm FLYING! This is just like the sleigh! Except wet. And it ends sad later."
+        ],
+        ["santa", "Shh. Don't think about the iceberg. Nobody ever thinks about the iceberg."]
+      ],
+      "naughty": [
+        ["elf", "Santa, why are we in the back seat of a car, in the cargo hold of a giant ship?"],
+        [
+          "santa",
+          "Because I want you to draw me, Jingles. Like one of your French elves. Wearing only this hat."
+        ],
+        ["elf", "I did not sign up for this. My contract says toys."],
+        ["santa", "Ho ho ho. Now press your hand against the window. Slowly. Dramatically."],
+        ["elf", "It's all steamed up! Santa, it's forty below in here. How is it STEAMED UP?"],
+        ["santa", "Santa runs hot, baby. Santa runs hot."]
+      ]
+    }
+  },
+  {
+    "id": "tv-072",
+    "category": "tvmovies",
+    "type": "scene",
+    "prompt": "Which movie are the North Pole Players acting out?",
+    "choices": ["Jerry Maguire", "The Waterboy", "Tin Cup", "Any Given Sunday"],
+    "answer": 0,
+    "fact": "Cuba Gooding Jr. won an Oscar for playing the football player in Jerry Maguire.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "scene": {
+      "sfx": "Busy office ambience, phone line crackle, fax machine in the background",
+      "nice": [
+        ["elf", "Santa, I'm your agent. What do I have to do to keep you happy this Christmas?"],
+        ["santa", "It's very simple, Jingles. I want you to yell it. Show me the... COOKIES!"],
+        ["elf", "Show you the cookies?"],
+        ["santa", "Louder! With feeling! SHOW! ME! THE! COOKIES!"],
+        ["elf", "SHOW ME THE COOKIES! ...Can I go home now? The other elves are staring."],
+        ["santa", "Ho ho ho! That's my elf. You complete me."]
+      ],
+      "naughty": [
+        [
+          "santa",
+          "Mrs. Claus. I came here tonight to say something. Since I met you, I've gained four hundred pounds. You... complete me."
+        ],
+        ["elf", "Santa, she's in her bathrobe. She was asleep. It's three in the morning."],
+        ["santa", "Shut up, Jingles, I'm having a moment."],
+        ["elf", "Ma'am, he's had six eggnogs. Just say yes so we can all go to bed."],
+        [
+          "elf",
+          "...She says you had her at 'four hundred pounds.' Honestly? That's a little disturbing."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "tv-073",
+    "category": "tvmovies",
+    "type": "scene",
+    "prompt": "Which movie are the North Pole Players acting out?",
+    "choices": ["Notting Hill", "Runaway Bride", "Sleepless in Seattle", "Pretty Woman"],
+    "answer": 3,
+    "fact": "Pretty Woman was the third highest-grossing movie worldwide in 1990, behind Ghost and Home Alone.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "scene": {
+      "sfx": "Upscale boutique, door bell chime, quiet classical music murmur, shopping bags rustling",
+      "nice": [
+        [
+          "elf",
+          "Excuse me, sir. I don't think we have anything in your... size. Or your price range. Please leave."
+        ],
+        ["santa", "Ho ho... oh. Okay."],
+        ["santa", "Remember me? You wouldn't help me yesterday. You work on commission, right?"],
+        ["elf", "Uh... yes?"],
+        [
+          "santa",
+          "Big mistake. HUGE. Now if you'll excuse me, I have shopping to do. For two billion children."
+        ]
+      ],
+      "naughty": [
+        ["elf", "Santa, why are you standing on Hollywood Boulevard in thigh-high boots?"],
+        ["santa", "The sleigh broke down. Santa needs bus fare."],
+        ["elf", "So you put on FISHNETS?"],
+        ["santa", "Ho ho ho. Somebody rich is going to pull up, and Santa is going to negotiate."],
+        [
+          "elf",
+          "Nobody is paying for— oh no. That car's stopping. Santa, the man says three thousand bucks for the week!"
+        ],
+        ["santa", "Tell him Santa doesn't kiss on the mouth. Then get in the car, Jingles."]
+      ]
+    }
+  },
+  {
+    "id": "tv-074",
+    "category": "tvmovies",
+    "type": "scene",
+    "prompt": "Which movie are the North Pole Players acting out?",
+    "choices": ["Godzilla", "Jurassic Park", "Congo", "Twister"],
+    "answer": 1,
+    "fact": "The T. rex's roar in Jurassic Park was built from baby elephant, tiger and alligator sounds.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "scene": {
+      "sfx": "Heavy rain, distant thunder, slow deep booming footsteps getting closer",
+      "nice": [
+        ["elf", "Santa, look at your cocoa. The cocoa is... rippling."],
+        ["santa", "Hmm. Something big is coming. Something with very large feet."],
+        [
+          "elf",
+          "Is it a dinosaur? Should I hold really still? I heard they can't see you if you hold really still."
+        ],
+        ["santa", "No, Jingles. It's worse. It's Rudolph. And he found the cookie jar."],
+        ["elf", "Everybody RUN!"]
+      ],
+      "naughty": [
+        ["elf", "Santa. Your eggnog is rippling."],
+        ["santa", "Uh oh. Those footsteps... those are Mrs. Claus's footsteps."],
+        ["elf", "She found the receipts from the office party, didn't she."],
+        ["santa", "Objects in the mirror are angrier than they appear. Jingles, drive! DRIVE!"],
+        ["elf", "Santa, it's a SLEIGH. It doesn't have a mirror. And she is GAINING on us!"]
+      ]
+    }
+  },
+  {
+    "id": "tv-075",
+    "category": "tvmovies",
+    "type": "scene",
+    "prompt": "Which movie are the North Pole Players acting out?",
+    "choices": ["Total Recall", "The Matrix", "The Fifth Element", "Johnny Mnemonic"],
+    "answer": 1,
+    "fact": "The Matrix's falling green code was made from Japanese characters in a sushi cookbook.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "scene": {
+      "sfx": "Rain on a window, low electronic hum, distant thunder",
+      "nice": [
+        [
+          "santa",
+          "This is your last chance, Jingles. Take the candy cane, and you wake up in your bed believing whatever you want to believe."
+        ],
+        ["santa", "Take the peppermint, and I show you just how deep the chimney goes."],
+        ["elf", "Can I have both? I'm on a sugar diet. The diet is sugar."],
+        ["santa", "No. Choose."],
+        [
+          "elf",
+          "Fine. The peppermint. ...Whoa. I know kung fu. Wait, no. I know how to wrap presents. That's way less cool."
+        ]
+      ],
+      "naughty": [
+        ["santa", "Red pill or blue pill, Jingles. Choose wisely."],
+        ["elf", "Santa... that blue one is not from the Matrix. That's from your nightstand."],
+        ["santa", "Ho ho... oh. Then which one did Santa take an hour ago?"],
+        ["elf", "The blue one."],
+        [
+          "santa",
+          "Well. That explains the sleigh situation. Somebody call Mrs. Claus. And a doctor. Four hours, Jingles. FOUR HOURS."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "tv-076",
+    "category": "tvmovies",
+    "type": "scene",
+    "prompt": "Which movie are the North Pole Players acting out?",
+    "choices": ["Con Air", "Broken Arrow", "Die Hard with a Vengeance", "Speed"],
+    "answer": 3,
+    "fact": "To film Speed's bus jump, the crew used a ramp, and the gap was added later with effects.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "scene": {
+      "sfx": "Rushing wind at high speed, fast jingling sleigh bells, a bomb timer beeping",
+      "nice": [
+        [
+          "elf",
+          "Santa! There's a bomb on the sleigh! If we drop below fifty miles an hour, Christmas explodes!"
+        ],
+        [
+          "santa",
+          "Then we don't slow down. Pop quiz, elf. Two billion houses, one night. What do you do?"
+        ],
+        ["elf", "Panic?"],
+        ["santa", "WRONG. You toss the presents down the chimneys. FAST!"],
+        ["elf", "I'm throwing! I'm throwing! Santa, there's a giant gap in the road ahead!"],
+        ["santa", "It's a SLEIGH, Jingles. We fly. Ho ho ho!"]
+      ],
+      "naughty": [
+        ["elf", "Santa! Rudolph ate the wrong mushrooms! He won't slow down!"],
+        ["santa", "How fast are we going?"],
+        ["elf", "Fifty! And he keeps yelling that he can see colors with his NOSE!"],
+        [
+          "santa",
+          "Okay. Nobody panic. If we drop below fifty, Rudolph starts talking about his feelings."
+        ],
+        ["elf", "Oh no, anything but that. FLOOR IT!"]
+      ]
+    }
+  },
+  {
+    "id": "tv-077",
+    "category": "tvmovies",
+    "type": "scene",
+    "prompt": "Which movie are the North Pole Players acting out?",
+    "choices": ["Wayne's World", "Bill & Ted's Bogus Journey", "Dumb and Dumber", "Tommy Boy"],
+    "answer": 0,
+    "fact": "Wayne's World sent Queen's 'Bohemian Rhapsody' to No. 2 on the Billboard Hot 100 in 1992.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "scene": {
+      "sfx": "Small old car engine idling, cassette tape clicking into a stereo, car rocking",
+      "nice": [
+        ["elf", "Santa, pop in the tape. Track five. This is the best part."],
+        ["santa", "Ho ho ho. Ready? Wait for it... wait for it..."],
+        ["elf", "NOW! Headbang! HEADBANG!"],
+        ["santa", "Ho! Ho! Ho! Ho! Santa's hat flew off!"],
+        ["elf", "Party on, Santa!"],
+        ["santa", "Party on, Jingles! Excellent!"]
+      ],
+      "naughty": [
+        ["elf", "Track five, Santa! Headbang! HEADBANG!"],
+        ["santa", "Ho! Ho! Ho! OW. OW. Santa threw out his back."],
+        ["elf", "Are you okay?"],
+        [
+          "santa",
+          "I'm fine. I'll just do the rest of Christmas Eve like this. Folded. Like a lawn chair."
+        ],
+        ["elf", "Should I call Mrs. Claus?"],
+        [
+          "santa",
+          "No! She'll want to 'help.' Last time she helped, I couldn't sit down for a week. ...Schwing."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "tv-078",
+    "category": "tvmovies",
+    "type": "scene",
+    "prompt": "Which movie are the North Pole Players acting out?",
+    "choices": [
+      "Spy Hard",
+      "Mystery Men",
+      "Austin Powers: International Man of Mystery",
+      "The Naked Gun 33 1/3"
+    ],
+    "answer": 2,
+    "fact": "Mike Myers played Austin Powers, Dr. Evil and, in the sequels, Fat Bastard and Goldmember.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "scene": {
+      "sfx": "Ice cracking and thawing, groovy retro lounge atmosphere, hiss of a cryogenic chamber opening",
+      "nice": [
+        ["elf", "Santa! You've been frozen in the North Pole ice since 1967! Welcome back!"],
+        [
+          "santa",
+          "Ho ho ho! Groovy! Smashing! Now let's find some swinging reindeer and some... wait. What is this?"
+        ],
+        ["elf", "It's a phone. It has the whole internet on it."],
+        ["santa", "The internet? Is that like the post office? Oh, behave, little elf!"]
+      ],
+      "naughty": [
+        ["santa", "Jingles. Something terrible has happened. Santa has lost his mojo."],
+        ["elf", "Your what?"],
+        [
+          "santa",
+          "My MOJO! Someone has stolen it! Without my mojo I'm just a fat man in a velvet suit."
+        ],
+        ["elf", "You were always a fat man in a velvet suit."],
+        [
+          "santa",
+          "Find it, Jingles! Mrs. Claus has been very patient, and she has a list. And it is NOT a Christmas list. Yeah, baby."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "tv-079",
+    "category": "tvmovies",
+    "type": "scene",
+    "prompt": "Which movie are the North Pole Players acting out?",
+    "choices": ["The Mask", "Dumb and Dumber", "Liar Liar", "Ace Ventura: Pet Detective"],
+    "answer": 3,
+    "fact": "Jim Carrey had three huge hits in 1994: Ace Ventura, The Mask and Dumb and Dumber.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "scene": {
+      "sfx": "Office door creaking open, a parrot squawking, rustling papers",
+      "nice": [
+        ["elf", "Mister Detective, our reindeer is missing! Blitzen! Can you help us?"],
+        [
+          "santa",
+          "Allllrighty then! I'm on the case. First clue: hoofprints. Second clue: a half-eaten carrot. Third clue..."
+        ],
+        ["elf", "What's the third clue?"],
+        ["santa", "Blitzen is standing right behind you, eating your hat. Case closed. Ho ho ho!"]
+      ],
+      "naughty": [
+        [
+          "santa",
+          "Excuse me, Mrs. Claus. I'd like to ask you a few questions. Actually... my associate will ask you."
+        ],
+        ["elf", "Santa, why are you bending over? Santa, no. Santa, NO!"],
+        ["santa", "Hellooo down there, Mrs. Claus! Where's the eggnog?"],
+        [
+          "elf",
+          "He's talking out of his butt. He is LITERALLY talking out of his butt. Worst. Christmas. Ever."
+        ],
+        ["santa", "Allllrighty then!"]
+      ]
+    }
+  },
+  {
+    "id": "tv-080",
+    "category": "tvmovies",
+    "type": "scene",
+    "prompt": "Which movie are the North Pole Players acting out?",
+    "choices": [
+      "10 Things I Hate About You",
+      "Clueless",
+      "She's All That",
+      "Romy and Michele's High School Reunion"
+    ],
+    "answer": 1,
+    "fact": "Clueless was inspired by Jane Austen's novel Emma, moved to a Beverly Hills high school.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "scene": {
+      "sfx": "Sleigh bells, a car horn honking, crashing into a mailbox, snow thumping",
+      "nice": [
+        [
+          "elf",
+          "Okay, Santa. Driving test. Check your mirrors. Signal. Slowly pull out of the stable."
+        ],
+        ["santa", "Ho ho ho, Santa's got this. WHEEEE!"],
+        [
+          "elf",
+          "You hit a snowman! You knocked over a mailbox! You're flying on the wrong side of the sky!"
+        ],
+        ["santa", "Was that a stop sign? I totally thought that was a candy cane."],
+        ["elf", "Santa. You failed."],
+        ["santa", "As if! Whatever. I'm totally Santa."]
+      ],
+      "naughty": [
+        [
+          "elf",
+          "Okay, Santa, the closet computer is picking your Christmas Eve outfit. It chose... a red velvet thong."
+        ],
+        ["santa", "Ugh. As if. Next."],
+        ["elf", "Red velvet... harness? With jingle bells on it?"],
+        ["santa", "Hmm. Mrs. Claus would like that. Save it to favorites. Next!"],
+        ["elf", "It's just a beard. Only a beard. Santa, why is THAT one already in your history?"]
+      ]
+    }
+  },
+  {
+    "id": "tv-081",
+    "category": "tvmovies",
+    "type": "scene",
+    "prompt": "Which movie are the North Pole Players acting out?",
+    "choices": ["Apollo 13", "The Green Mile", "Forrest Gump", "Philadelphia"],
+    "answer": 2,
+    "fact": "Forrest Gump won six Oscars, including Best Picture and Best Actor for Tom Hanks.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "scene": {
+      "sfx": "Park bench in a quiet town square, birds chirping, a bus pulling up with a hiss of brakes",
+      "nice": [
+        ["santa", "Hello. My name's Santa. Santa Claus. Would you like a chocolate?"],
+        ["elf", "Uh, sure. Thanks, mister."],
+        [
+          "santa",
+          "My mama always said, Christmas is like a big bag of presents. You never know which chimney you're gonna get stuck in."
+        ],
+        ["elf", "Okay... my bus is here. I'm gonna go."],
+        [
+          "santa",
+          "One time I just started running. I ran all the way to the South Pole. Then I turned around and ran back. Then I delivered toys."
+        ]
+      ],
+      "naughty": [
+        [
+          "santa",
+          "Hello. My name's Santa. Want a chocolate? Wait. This isn't a box of chocolates. This is a box of wine."
+        ],
+        ["elf", "Santa, it's ten in the morning. And you're on a bus bench."],
+        [
+          "santa",
+          "Mama always said, life is like a box of wine. You never know how much is left until you squeeze the bag."
+        ],
+        ["elf", "Please stop squeezing the bag."],
+        ["santa", "Run, Jingles! RUN! The bus driver's coming over here!"]
+      ]
+    }
+  },
+  {
+    "id": "tv-082",
+    "category": "tvmovies",
+    "type": "scene",
+    "prompt": "Which movie are the North Pole Players acting out?",
+    "choices": ["The Lion King", "Tarzan", "Aladdin", "Pocahontas"],
+    "answer": 0,
+    "fact": "The Lion King was the highest-grossing movie of 1994 worldwide.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "scene": {
+      "sfx": "Wide open savanna, wind over a cliff, a crowd of animals calling and stomping",
+      "nice": [
+        ["santa", "Ho ho ho! Behold, everyone! The newest elf of the North Pole!"],
+        ["elf", "Santa, why am I on the edge of a cliff?"],
+        [
+          "santa",
+          "Hold still. I'm lifting you up so the whole kingdom can see you. Reindeer, bow!"
+        ],
+        ["elf", "Santa, I'm scared of heights!"],
+        [
+          "santa",
+          "Everything the light touches is our kingdom, Jingles. It's mostly snow. But still."
+        ]
+      ],
+      "naughty": [
+        ["santa", "Behold! The heir to the North Pole!"],
+        ["elf", "Santa, you're squeezing me. You're squeezing very, very hard."],
+        ["santa", "Hold still, the reindeer are watching!"],
+        ["elf", "Put me DOWN! You're crushing my... my... jingle bells!"],
+        [
+          "santa",
+          "Everything the light touches is ours, Jingles. Except the liquor cabinet. That belongs to Mrs. Claus."
+        ]
+      ]
+    }
+  },
+  {
+    "id": "tv-083",
+    "category": "tvmovies",
+    "type": "scene",
+    "prompt": "Which movie are the North Pole Players acting out?",
+    "choices": ["Men in Black", "Independence Day", "Wild Wild West", "Mars Attacks!"],
+    "answer": 0,
+    "fact": "Men in Black was based on a little-known comic book series from the early 90's.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "scene": {
+      "sfx": "Quiet suburban night, crickets, a high-pitched electronic charge-up then a bright zap",
+      "nice": [
+        [
+          "santa",
+          "Jingles, those children just saw the reindeer flying. Hand me the flashy thing."
+        ],
+        ["elf", "The flashy thing?"],
+        [
+          "santa",
+          "The memory flashy thing. Kids! Look over here! You did NOT see eight reindeer on your roof. You saw a very large pigeon. Go back to bed."
+        ],
+        ["elf", "Santa, that kid's wearing sunglasses."],
+        ["santa", "Ho... oh. Smart kid. Give him an extra present."]
+      ],
+      "naughty": [
+        ["santa", "Mrs. Claus, look right here at this little light."],
+        ["elf", "Santa, what are you doing with the flashy thing?"],
+        [
+          "santa",
+          "You did NOT see Santa doing the limbo in his underpants at the office party. You did not see the photocopier incident."
+        ],
+        ["elf", "Santa, she was standing right next to the photocopier."],
+        ["santa", "Then flash her again! FLASH HER AGAIN!"]
+      ]
+    }
   }
 ]

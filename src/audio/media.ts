@@ -9,6 +9,7 @@
  *   choice/<questionId>-<n>.mp3    the elf reading answer choice n (original order), Little Elves only
  *   voice/<questionId>.mp3         comic voice reading a "voice" question's script
  *   clips/<file>.mp3               song intros for clip questions
+ *   scene/<questionId>-<nice|naughty>.mp3  a North Pole Players movie scene (voices + sound bed, mixed)
  */
 import lines from "../data/lines.json";
 import naughtyLines from "../data/lines-naughty.json";
@@ -105,6 +106,11 @@ export function ceremonyLine(mode: "nice" | "naughty", key: string): Line | unde
 export const promptUrl = (questionId: string) => byPath.get(`prompt/${questionId}.mp3`);
 export const choiceUrl = (questionId: string, originalIndex: number) =>
   byPath.get(`choice/${questionId}-${originalIndex + 1}.mp3`);
+/** The scene recording for the current mode; Naughty falls back to Nice if it wasn't recorded. */
+export const sceneUrl = (questionId: string) =>
+  (naughty && !kids ? byPath.get(`scene/${questionId}-naughty.mp3`) : undefined) ??
+  byPath.get(`scene/${questionId}-nice.mp3`);
+export const hasScene = (questionId: string) => byPath.has(`scene/${questionId}-nice.mp3`);
 export const voiceUrl = (questionId: string) => byPath.get(`voice/${questionId}.mp3`);
 export const clipUrl = (file: string) => byPath.get(`clips/${file}`);
 export const hasClip = (file: string) => byPath.has(`clips/${file}`);

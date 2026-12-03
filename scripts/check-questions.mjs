@@ -11,7 +11,7 @@ const CATEGORIES = {
   kidslittle: "kl",
   kidsbig: "kb",
 };
-const TYPES = ["mc", "clip", "voice"];
+const TYPES = ["mc", "clip", "voice", "scene"];
 let errors = 0;
 const seen = new Set();
 const fail = (id, msg) => {
@@ -38,6 +38,14 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
     if (!q.prompt) fail(id, "missing prompt");
     if (q.type === "voice" && !q.script) fail(id, "voice question needs script");
     if (q.type === "clip" && !q.audio) fail(id, "clip question needs audio");
+    if (q.type === "scene") {
+      for (const mode of ["nice", "naughty"]) {
+        const lines = q.scene?.[mode];
+        if (!Array.isArray(lines) || !lines.length) fail(id, `scene needs ${mode} lines`);
+        else if (!lines.every(([who, text]) => ["santa", "elf"].includes(who) && text)) fail(id, `bad ${mode} line`);
+      }
+      if (!q.scene?.sfx) fail(id, "scene needs a sound-effect description");
+    }
     if (q.confidence === "check") check++;
   }
   console.log(

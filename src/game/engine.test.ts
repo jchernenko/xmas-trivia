@@ -115,3 +115,19 @@ describe("Snowball and Ask an Elf", () => {
     }
   });
 });
+
+describe("movie scenes", () => {
+  it("a round never gets more than two scenes", async () => {
+    const { pickRound, MAX_SCENES_PER_ROUND } = await import("./engine");
+    const scenes = Array.from({ length: 10 }, (_, i) => ({
+      ...q(`tv-s${i}`),
+      type: "scene" as const,
+    }));
+    const normal = Array.from({ length: 20 }, (_, i) => q(`tv-${i}`));
+    for (let i = 0; i < 50; i++) {
+      const r = pickRound([...scenes, ...normal]);
+      expect(r).toHaveLength(15);
+      expect(r.filter((x) => x.type === "scene").length).toBeLessThanOrEqual(MAX_SCENES_PER_ROUND);
+    }
+  });
+});

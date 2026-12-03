@@ -35,7 +35,10 @@ export const categoryLabel = (c: Category | "all"): string =>
     ? "Overall"
     : (CATEGORIES.find((x) => x.id === c)?.label ?? KIDS.find((x) => x.id === c)?.label ?? c);
 
-export type QuestionType = "mc" | "clip" | "voice";
+export type QuestionType = "mc" | "clip" | "voice" | "scene";
+
+/** A line in a North Pole Players scene: who says it, and what. */
+export type SceneLine = ["santa" | "elf", string];
 
 export interface Question {
   id: string;
@@ -50,6 +53,8 @@ export interface Question {
   /** voice: text read aloud by the AI voice (also shown on screen if the audio is missing) */
   script?: string;
   voiceStyle?: string;
+  /** scene: Santa & MC Jingles act out a famous movie scene (their own words), Nice and Naughty takes. */
+  scene?: { sfx: string; nice: SceneLine[]; naughty: SceneLine[] };
   /** clip: file name inside src/assets/audio/clips */
   audio?: string;
   /** Set when choices are shuffled: the original index of each displayed choice (for per-choice audio). */

@@ -1,5 +1,5 @@
 import { isKids, type Category, type Question } from "../types";
-import { hasClip } from "../audio/media";
+import { hasClip, hasScene } from "../audio/media";
 
 // Every *.json in ./questions is a question bank. A missing bank (e.g. not drafted yet) is fine.
 const banks = import.meta.glob<Question[]>("./questions/*.json", {
@@ -15,6 +15,8 @@ export function playablePool(category: Category, disabled: readonly string[]): Q
     (q) =>
       (category === "mixtape" ? !isKids(q.category) : q.category === category) &&
       !disabled.includes(q.id) &&
-      (q.type !== "clip" || (q.audio !== undefined && hasClip(q.audio))),
+      (q.type !== "clip" || (q.audio !== undefined && hasClip(q.audio))) &&
+      // Scenes only play once they're recorded.
+      (q.type !== "scene" || hasScene(q.id)),
   );
 }

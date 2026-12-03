@@ -22,6 +22,7 @@ Other scripts:
 | `npm run audio:audition`         | Generate one sample line per voice in `scripts/audio-config.json` → `audition/` |
 | `npm run audio:host` | Santa + MC Jingles lines (`src/data/lines.json`) → `src/assets/audio/host/` |
 | `npm run audio:quips` | Question-specific Santa/elf quips (`src/data/quips.json`) → `src/assets/audio/host/` |
+| `npm run audio:scenes` | Record and mix the movie scenes (needs ffmpeg) → `src/assets/audio/scene/` |
 | `npm run audio:questions` | MC Jingles reads every question → `src/assets/audio/prompt/`; comic voices read Music "voice" scripts → `src/assets/audio/voice/` |
 
 Audio scripts skip files that already exist, so re-running only pays for new lines. Delete a file to regenerate it.
@@ -30,6 +31,7 @@ Audio scripts skip files that already exist, so re-running only pays for new lin
 
 - **Questions:** `src/data/questions/<category>.json`. Types: `mc` (multiple choice), `voice` (AI voice reads `script`; shown as text if no recording), `clip` (song intro from `src/assets/audio/clips/<audio>`; skipped until the file exists).
 - **Hosts:** Santa opens each round, interjects (3-in-a-row streak, 3 wrong in a row, halfway) and gives the nice/naughty verdict. His elf MC Jingles reads every question and reacts to answers. Their lines are in `src/data/lines.json`; every line is also shown as a subtitle, which is the fallback when a recording is missing.
+- **🎭 Movie scenes:** Santa and MC Jingles ("the North Pole Players") act out famous movie scenes in their own words, never the real scripts, over a sound-effect bed; players name the movie. Each has a Nice and a Naughty take, stored on the question (`type: "scene"`). At most 2 per round. A scene only appears once recorded with `npm run audio:scenes`, which needs **ffmpeg** installed to mix the voices and sound bed.
 - **Quips:** 38 questions have their own joke (a Nice and a Naughty version) in `src/data/quips.json`. It plays right after the answer, in place of the usual reaction. Record with `npm run audio:quips`.
 - **Kids' Corner:** a 🧸 button on the scoreboard opens two age groups, Little Elves (4–7) and Big Elves (8–12), each with its own questions (`kidslittle.json`, `kidsbig.json`) and scoreboard. Kids' rounds are 10 questions at 25 seconds each, always Nice, with gentle Santa/elf lines (`src/data/lines-kids.json`) and no quips. For Little Elves, MC Jingles reads each answer choice aloud and its button lights up (`src/assets/audio/choice/`).
 - **Snowball:** one random question per round (never the first two or the last) is worth double, announced by Santa.

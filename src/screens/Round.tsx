@@ -12,6 +12,7 @@ import { reactionFor } from "../game/host";
 import {
   choiceUrl,
   clipUrl,
+  sceneUrl,
   pickLine,
   playUrl,
   promptUrl,
@@ -40,6 +41,7 @@ interface RoundProps {
 function questionAudio(q: Question) {
   if (q.type === "voice") return voiceUrl(q.id);
   if (q.type === "clip") return q.audio ? clipUrl(q.audio) : undefined;
+  if (q.type === "scene") return sceneUrl(q.id);
   return promptUrl(q.id);
 }
 
@@ -266,8 +268,20 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
 
         {audio && q.type !== "mc" && (
           <div className="listen">
-            <span className={listening ? "speaker pulse" : "speaker"}>📢</span>
-            <span>{listening ? "Listen up…" : q.type === "clip" ? "Name that tune!" : ""}</span>
+            <span className={listening ? "speaker pulse" : "speaker"}>
+              {q.type === "scene" ? "🎭" : "📢"}
+            </span>
+            <span>
+              {q.type === "scene"
+                ? listening
+                  ? "The North Pole Players present…"
+                  : "Name that movie!"
+                : listening
+                  ? "Listen up…"
+                  : q.type === "clip"
+                    ? "Name that tune!"
+                    : ""}
+            </span>
             {phase === "answering" && (
               <button className="btn" onClick={() => playUrl(audio)}>
                 ↻ Replay
