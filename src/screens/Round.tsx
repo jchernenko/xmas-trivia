@@ -49,7 +49,10 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
   const QUESTION_MS = config.questionMs;
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>("intro");
-  const [intro] = useState(() => pickLine("santa", "intro"));
+  // The show opens with Santa introducing MC Jingles, then MC Jingles saying hello.
+  const [intros] = useState(() => [pickLine("santa", "intro"), pickLine("elf", "intro")]);
+  const [introStep, setIntroStep] = useState(0);
+  const intro = intros[introStep];
   const [msLeft, setMsLeft] = useState(QUESTION_MS);
   const [picked, setPicked] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -87,9 +90,14 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
   // Santa opens the round (skippable). Subtitle-only if his audio isn't recorded yet.
   useEffect(() => {
     if (phase !== "intro") return;
-    playUrl(intro.url, () => setPhase("listening"), readingMs(intro.text));
+    const last = introStep >= intros.length - 1;
+    playUrl(
+      intro.url,
+      () => (last ? setPhase("listening") : setIntroStep((s) => s + 1)),
+      readingMs(intro.text),
+    );
     return stopSpeech;
-  }, [phase, intro]);
+  }, [phase, intro, introStep, intros.length]);
 
   // New question: play its audio, then start the clock.
   useEffect(() => {
@@ -218,8 +226,15 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
   if (phase === "intro") {
     return (
       <div className="screen center">
-        <Win title="SANTA.EXE" icon="🎅" tone="green" className="intro-win">
-          <div className="intro-santa">🎅</div>
+        <Win
+          title={intro.speaker === "santa" ? "SANTA.EXE" : "MC_JINGLES.EXE"}
+          icon={intro.speaker === "santa" ? "🎅" : "🧝"}
+          tone="green"
+          className="intro-win"
+        >
+          <div className="intro-santa" key={introStep}>
+            {intro.speaker === "santa" ? "🎅" : "🧝"}
+          </div>
           <Speech line={intro} big />
           <div className="row-end">
             <button className="btn" onClick={() => setPhase("listening")}>
