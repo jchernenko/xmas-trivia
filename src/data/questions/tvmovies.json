@@ -4,7 +4,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What's the name of the coffee shop where the Friends gang hangs out?",
-    "choices": ["The Max", "Central Perk", "Monk's Café", "The Peach Pit"],
+    "choices": [
+      "The Max",
+      "Central Perk",
+      "Monk's Café",
+      "The Peach Pit"
+    ],
     "answer": 1,
     "fact": "Central Perk manager Gunther carried a secret torch for Rachel for most of the show's ten seasons.",
     "difficulty": "easy",
@@ -15,7 +20,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "On The Fresh Prince, Will moves from West Philadelphia to live with his aunt and uncle in which LA neighborhood?",
-    "choices": ["Malibu", "Compton", "Venice Beach", "Bel-Air"],
+    "choices": [
+      "Malibu",
+      "Compton",
+      "Venice Beach",
+      "Bel-Air"
+    ],
     "answer": 3,
     "fact": "The show's theme song, which tells Will's whole backstory, was written and performed by Will Smith himself.",
     "difficulty": "easy",
@@ -26,7 +36,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What high school did Zack, Kelly, Screech and the gang attend on Saved by the Bell?",
-    "choices": ["West Beverly High", "Sunnydale High", "Ridgemont High", "Bayside High"],
+    "choices": [
+      "West Beverly High",
+      "Sunnydale High",
+      "Ridgemont High",
+      "Bayside High"
+    ],
     "answer": 3,
     "fact": "The gang's favorite after-school hangout was a diner called The Max.",
     "difficulty": "easy",
@@ -37,7 +52,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Which catchphrase belongs to Uncle Jesse on Full House?",
-    "choices": ["\"How rude!\"", "\"Did I do that?\"", "\"Have mercy!\"", "\"Cut it out!\""],
+    "choices": [
+      "\"How rude!\"",
+      "\"Did I do that?\"",
+      "\"Have mercy!\"",
+      "\"Cut it out!\""
+    ],
     "answer": 2,
     "fact": "\"How rude!\" was Stephanie's line, and \"Cut it out!\" belonged to Joey.",
     "difficulty": "easy",
@@ -48,7 +68,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What was the name of Tim \"The Tool Man\" Taylor's TV show on Home Improvement?",
-    "choices": ["Hammer Time", "Tool Time", "This Old House", "Handy Hour"],
+    "choices": [
+      "Hammer Time",
+      "Tool Time",
+      "This Old House",
+      "Handy Hour"
+    ],
     "answer": 1,
     "fact": "Tim's grunting \"Arr arr arr?\" became one of the decade's most imitated TV noises.",
     "difficulty": "easy",
@@ -59,7 +84,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Who is Tommy Pickles' bossy older cousin on Rugrats?",
-    "choices": ["Susie", "Lil", "Dil", "Angelica"],
+    "choices": [
+      "Susie",
+      "Lil",
+      "Dil",
+      "Angelica"
+    ],
     "answer": 3,
     "fact": "Angelica's favorite insult for the babies was a firm \"You dumb babies!\"",
     "difficulty": "easy",
@@ -70,7 +100,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What's the name of the bar where Homer Simpson drinks Duff beer?",
-    "choices": ["Cheers", "Paddy's Pub", "The Drunken Clam", "Moe's Tavern"],
+    "choices": [
+      "Cheers",
+      "Paddy's Pub",
+      "The Drunken Clam",
+      "Moe's Tavern"
+    ],
     "answer": 3,
     "fact": "Bart's prank calls to Moe asking for people like \"Amanda Hugginkiss\" were a running gag.",
     "difficulty": "easy",
@@ -81,7 +116,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Animaniacs' Warner siblings were Yakko, Wakko and who?",
-    "choices": ["Dot", "Babs", "Lulu", "Minerva"],
+    "choices": [
+      "Dot",
+      "Babs",
+      "Lulu",
+      "Minerva"
+    ],
     "answer": 0,
     "fact": "Yakko once sang the names of the world's nations in his song \"Yakko's World.\"",
     "difficulty": "easy",
@@ -92,7 +132,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What is Doug's last name in the Nickelodeon cartoon Doug?",
-    "choices": ["Dinkle", "Pickles", "Funnie", "Arnold"],
+    "choices": [
+      "Dinkle",
+      "Pickles",
+      "Funnie",
+      "Arnold"
+    ],
     "answer": 2,
     "fact": "Doug wrote about his days in a journal and imagined himself as the superhero Quailman.",
     "difficulty": "easy",
@@ -103,7 +148,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What was the name of the diner where the Beverly Hills, 90210 gang hung out?",
-    "choices": ["The Max", "Central Perk", "Arnold's", "The Peach Pit"],
+    "choices": [
+      "The Max",
+      "Central Perk",
+      "Arnold's",
+      "The Peach Pit"
+    ],
     "answer": 3,
     "fact": "The Peach Pit was run by Nat, who served the gang burgers and life advice.",
     "difficulty": "easy",
@@ -114,7 +164,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What did the UFO poster in Fox Mulder's X-Files office say?",
-    "choices": ["The Truth Is Out There", "Trust No One", "I Want to Believe", "We Are Not Alone"],
+    "choices": [
+      "The Truth Is Out There",
+      "Trust No One",
+      "I Want to Believe",
+      "We Are Not Alone"
+    ],
     "answer": 2,
     "fact": "\"The Truth Is Out There\" was the show's tagline; the poster said \"I Want to Believe.\"",
     "difficulty": "easy",
@@ -125,7 +180,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In Buffy the Vampire Slayer, what California town sits on top of a Hellmouth?",
-    "choices": ["Smallville", "Twin Peaks", "Hill Valley", "Sunnydale"],
+    "choices": [
+      "Smallville",
+      "Twin Peaks",
+      "Hill Valley",
+      "Sunnydale"
+    ],
     "answer": 3,
     "fact": "Buffy was a movie first: the 1992 film starred Kristy Swanson in the title role.",
     "difficulty": "easy",
@@ -136,7 +196,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What's Jack's last name in Titanic?",
-    "choices": ["Dawson", "Hockley", "Walker", "Calvert"],
+    "choices": [
+      "Dawson",
+      "Hockley",
+      "Walker",
+      "Calvert"
+    ],
     "answer": 0,
     "fact": "Titanic tied the record for most Oscar wins ever, with 11, including Best Picture.",
     "difficulty": "easy",
@@ -147,7 +212,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What's Cher Horowitz's famous dismissive catchphrase in Clueless?",
-    "choices": ["\"Whatever!\"", "\"As if!\"", "\"Talk to the hand!\"", "\"Not!\""],
+    "choices": [
+      "\"Whatever!\"",
+      "\"As if!\"",
+      "\"Talk to the hand!\"",
+      "\"Not!\""
+    ],
     "answer": 1,
     "fact": "Cher was played by Alicia Silverstone, who became a mid-90s style icon.",
     "difficulty": "easy",
@@ -158,7 +228,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In The Matrix, which pill does Neo take to learn the truth?",
-    "choices": ["Blue", "Red", "Green", "White"],
+    "choices": [
+      "Blue",
+      "Red",
+      "Green",
+      "White"
+    ],
     "answer": 1,
     "fact": "Morpheus offers the choice: blue pill, go back to sleep; red pill, see how deep the rabbit hole goes.",
     "difficulty": "easy",
@@ -169,7 +244,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In Toy Story, what's the name of the boy who owns Woody and Buzz?",
-    "choices": ["Sid", "Billy", "Danny", "Andy"],
+    "choices": [
+      "Sid",
+      "Billy",
+      "Danny",
+      "Andy"
+    ],
     "answer": 3,
     "fact": "Toy Story (1995) was the first feature film made entirely with computer animation.",
     "difficulty": "easy",
@@ -180,7 +260,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In The Lion King, what's the name of Simba's father?",
-    "choices": ["Scar", "Rafiki", "Zazu", "Mufasa"],
+    "choices": [
+      "Scar",
+      "Rafiki",
+      "Zazu",
+      "Mufasa"
+    ],
     "answer": 3,
     "fact": "Mufasa's deep voice belonged to James Earl Jones, who also voiced Darth Vader.",
     "difficulty": "easy",
@@ -191,7 +276,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Finish Forrest Gump's line: \"My momma always said life was like a box of ___.\"",
-    "choices": ["cookies", "chocolates", "crayons", "surprises"],
+    "choices": [
+      "cookies",
+      "chocolates",
+      "crayons",
+      "surprises"
+    ],
     "answer": 1,
     "fact": "It's often misquoted as \"life is like\"; Forrest actually says \"life was like.\"",
     "difficulty": "easy",
@@ -202,7 +292,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In Space Jam, Michael Jordan and the Looney Tunes play basketball against which alien team?",
-    "choices": ["The Monstars", "The Martians", "The Zorgons", "The Toon Squad"],
+    "choices": [
+      "The Monstars",
+      "The Martians",
+      "The Zorgons",
+      "The Toon Squad"
+    ],
     "answer": 0,
     "fact": "The Monstars started as tiny aliens called the Nerdlucks before stealing NBA players' talent.",
     "difficulty": "easy",
@@ -213,7 +308,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What was the name of Ross's pet capuchin monkey on Friends?",
-    "choices": ["Marcel", "Bubbles", "Abu", "Clyde"],
+    "choices": [
+      "Marcel",
+      "Bubbles",
+      "Abu",
+      "Clyde"
+    ],
     "answer": 0,
     "fact": "Marcel ends up in show business, landing a role in the movie Outbreak 2.",
     "difficulty": "easy",
@@ -224,7 +324,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Which Seinfeld character famously shouts \"No soup for you!\"?",
-    "choices": ["Newman", "The Soup Nazi", "Kramer", "Mr. Pitt"],
+    "choices": [
+      "Newman",
+      "The Soup Nazi",
+      "Kramer",
+      "Mr. Pitt"
+    ],
     "answer": 1,
     "fact": "The Soup Nazi was reportedly inspired by a real New York soup vendor, Al Yeganeh.",
     "difficulty": "easy",
@@ -235,7 +340,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What's the name of Phoebe's most famous song on Friends?",
-    "choices": ["\"Stinky Dog\"", "\"Grumpy Cat\"", "\"Smelly Cat\"", "\"Sticky Shoes\""],
+    "choices": [
+      "\"Stinky Dog\"",
+      "\"Grumpy Cat\"",
+      "\"Smelly Cat\"",
+      "\"Sticky Shoes\""
+    ],
     "answer": 2,
     "fact": "Smelly Cat even got a music video in one episode, with Phoebe's vocals dubbed by another singer.",
     "difficulty": "easy",
@@ -246,7 +356,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Who directed Titanic (1997)?",
-    "choices": ["Steven Spielberg", "James Cameron", "Ron Howard", "Robert Zemeckis"],
+    "choices": [
+      "Steven Spielberg",
+      "James Cameron",
+      "Ron Howard",
+      "Robert Zemeckis"
+    ],
     "answer": 1,
     "fact": "Titanic became the first film to earn more than $1 billion at the worldwide box office.",
     "difficulty": "easy",
@@ -257,7 +372,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Which villain hunts Neo in The Matrix, calling him \"Mr. Anderson\"?",
-    "choices": ["Agent Jones", "Agent Smith", "Cypher", "The Architect"],
+    "choices": [
+      "Agent Jones",
+      "Agent Smith",
+      "Cypher",
+      "The Architect"
+    ],
     "answer": 1,
     "fact": "Agent Smith was played by Hugo Weaving, who later played Elrond in The Lord of the Rings.",
     "difficulty": "easy",
@@ -268,7 +388,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Which Fresh Prince character was famous for dancing to Tom Jones's \"It's Not Unusual\"?",
-    "choices": ["Will", "Uncle Phil", "Carlton", "Geoffrey"],
+    "choices": [
+      "Will",
+      "Uncle Phil",
+      "Carlton",
+      "Geoffrey"
+    ],
     "answer": 2,
     "fact": "Tom Jones himself guest-starred on the show, to Carlton's delight.",
     "difficulty": "easy",
@@ -279,7 +404,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Who was the principal of Bayside High on Saved by the Bell?",
-    "choices": ["Mr. Belding", "Mr. Feeny", "Mr. Rooney", "Mr. Hand"],
+    "choices": [
+      "Mr. Belding",
+      "Mr. Feeny",
+      "Mr. Rooney",
+      "Mr. Hand"
+    ],
     "answer": 0,
     "fact": "Mr. Belding greeted students with a cheerful \"Hey, hey, hey! What is going on here?\"",
     "difficulty": "easy",
@@ -290,7 +420,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "On Home Improvement, which neighbor's face was always half-hidden behind the fence?",
-    "choices": ["Al", "Kramer", "Wilson", "Steve Urkel"],
+    "choices": [
+      "Al",
+      "Kramer",
+      "Wilson",
+      "Steve Urkel"
+    ],
     "answer": 2,
     "fact": "Wilson's full face was never shown on the show; he was played by Earl Hindman.",
     "difficulty": "easy",
@@ -317,7 +452,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "According to Timon and Pumbaa in The Lion King, what does \"Hakuna Matata\" mean?",
-    "choices": ["No worries", "Good morning", "Long live the king", "Let's eat"],
+    "choices": [
+      "No worries",
+      "Good morning",
+      "Long live the king",
+      "Let's eat"
+    ],
     "answer": 0,
     "fact": "The song \"Hakuna Matata\" was written by Elton John and Tim Rice.",
     "difficulty": "easy",
@@ -328,7 +468,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "On Animaniacs, what are Pinky and the Brain always trying to do?",
-    "choices": ["Take over the world", "Escape the lab", "Find the cheese", "Get famous"],
+    "choices": [
+      "Take over the world",
+      "Escape the lab",
+      "Find the cheese",
+      "Get famous"
+    ],
     "answer": 0,
     "fact": "Their nightly exchange: \"What are we going to do tonight, Brain?\" \"Same thing we do every night...\"",
     "difficulty": "easy",
@@ -339,7 +484,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What is Kramer's first name on Seinfeld?",
-    "choices": ["Cosmo", "Kenny", "Cosmos", "Kevin"],
+    "choices": [
+      "Cosmo",
+      "Kenny",
+      "Cosmos",
+      "Kevin"
+    ],
     "answer": 0,
     "fact": "Kramer's first name was kept a secret for years until his mother let it slip in front of Jerry and George.",
     "difficulty": "medium",
@@ -350,7 +500,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Jurassic Park is set on a fictional island off the coast of Costa Rica. What's it called?",
-    "choices": ["Isla Nublar", "Isla Sorna", "Skull Island", "Isla Muerta"],
+    "choices": [
+      "Isla Nublar",
+      "Isla Sorna",
+      "Skull Island",
+      "Isla Muerta"
+    ],
     "answer": 0,
     "fact": "Isla Sorna, \"Site B,\" is the second island, featured in The Lost World (1997).",
     "difficulty": "medium",
@@ -361,7 +516,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Wayne's World's public-access show was broadcast from which Illinois town?",
-    "choices": ["Naperville", "Aurora", "Joliet", "Shermer"],
+    "choices": [
+      "Naperville",
+      "Aurora",
+      "Joliet",
+      "Shermer"
+    ],
     "answer": 1,
     "fact": "Wayne's World started as a recurring Saturday Night Live sketch with Mike Myers and Dana Carvey.",
     "difficulty": "medium",
@@ -388,7 +548,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "On Seinfeld, George often claims to work for which fake import/export company?",
-    "choices": ["Kramerica Industries", "Pendant Publishing", "Vandelay Industries", "Initech"],
+    "choices": [
+      "Kramerica Industries",
+      "Pendant Publishing",
+      "Vandelay Industries",
+      "Initech"
+    ],
     "answer": 2,
     "fact": "George claimed Vandelay Industries made latex products when faking a job search for unemployment.",
     "difficulty": "medium",
@@ -415,7 +580,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What is Agent Scully's first name on The X-Files?",
-    "choices": ["Diana", "Dana", "Fox", "Monica"],
+    "choices": [
+      "Diana",
+      "Dana",
+      "Fox",
+      "Monica"
+    ],
     "answer": 1,
     "fact": "Gillian Anderson's Scully is credited with inspiring many women to pursue science careers.",
     "difficulty": "medium",
@@ -426,7 +596,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Who is Buffy's Watcher (and school librarian) in Buffy the Vampire Slayer?",
-    "choices": ["Rupert Giles", "Xander Harris", "Angel", "Principal Snyder"],
+    "choices": [
+      "Rupert Giles",
+      "Xander Harris",
+      "Angel",
+      "Principal Snyder"
+    ],
     "answer": 0,
     "fact": "Giles was played by Anthony Stewart Head, known before Buffy for a series of coffee ads.",
     "difficulty": "medium",
@@ -437,7 +612,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In Pulp Fiction, Vincent and Mia win a twist contest at which restaurant?",
-    "choices": ["Jack Rabbit Slim's", "Big Kahuna Burger", "Monster Joe's", "Hawthorne Grill"],
+    "choices": [
+      "Jack Rabbit Slim's",
+      "Big Kahuna Burger",
+      "Monster Joe's",
+      "Hawthorne Grill"
+    ],
     "answer": 0,
     "fact": "The dance was set to Chuck Berry's \"You Never Can Tell.\"",
     "difficulty": "medium",
@@ -448,7 +628,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Clueless is a loose modern update of which Jane Austen novel?",
-    "choices": ["Pride and Prejudice", "Persuasion", "Emma", "Sense and Sensibility"],
+    "choices": [
+      "Pride and Prejudice",
+      "Persuasion",
+      "Emma",
+      "Sense and Sensibility"
+    ],
     "answer": 2,
     "fact": "Like Emma Woodhouse, Cher is a well-meaning matchmaker who misreads everyone, herself included.",
     "difficulty": "medium",
@@ -459,7 +644,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "On Rugrats, what is Chuckie's last name?",
-    "choices": ["Finster", "Pickles", "DeVille", "Carmichael"],
+    "choices": [
+      "Finster",
+      "Pickles",
+      "DeVille",
+      "Carmichael"
+    ],
     "answer": 0,
     "fact": "Chuckie was raised by his single dad, Chas, who was just as nervous as his son.",
     "difficulty": "medium",
@@ -470,7 +660,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Which Looney Tunes character made her debut in Space Jam (1996)?",
-    "choices": ["Petunia Pig", "Granny", "Lola Bunny", "Penelope Pussycat"],
+    "choices": [
+      "Petunia Pig",
+      "Granny",
+      "Lola Bunny",
+      "Penelope Pussycat"
+    ],
     "answer": 2,
     "fact": "Lola was created for Space Jam as a love interest for Bugs Bunny.",
     "difficulty": "medium",
@@ -481,7 +676,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In The Matrix, what is Neo's real name?",
-    "choices": ["John Anderson", "Thomas Neon", "Keanu Smith", "Thomas Anderson"],
+    "choices": [
+      "John Anderson",
+      "Thomas Neon",
+      "Keanu Smith",
+      "Thomas Anderson"
+    ],
     "answer": 3,
     "fact": "By day Thomas Anderson works as a programmer; by night he's the hacker known as Neo.",
     "difficulty": "medium",
@@ -492,7 +692,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Backstage in Wayne's World, which rock star do Wayne and Garth bow to while chanting \"We're not worthy!\"?",
-    "choices": ["Ozzy Osbourne", "Alice Cooper", "Steven Tyler", "Meat Loaf"],
+    "choices": [
+      "Ozzy Osbourne",
+      "Alice Cooper",
+      "Steven Tyler",
+      "Meat Loaf"
+    ],
     "answer": 1,
     "fact": "Alice Cooper also gives the duo an unexpected history lesson about Milwaukee.",
     "difficulty": "medium",
@@ -503,7 +708,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What's the name of the Banks family's butler on The Fresh Prince of Bel-Air?",
-    "choices": ["Geoffrey", "Jeeves", "Alfred", "Niles"],
+    "choices": [
+      "Geoffrey",
+      "Jeeves",
+      "Alfred",
+      "Niles"
+    ],
     "answer": 0,
     "fact": "Geoffrey was played by Joseph Marcell, who is British, like the character.",
     "difficulty": "medium",
@@ -514,7 +724,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What is Jerry's apartment number on Seinfeld?",
-    "choices": ["3B", "4C", "2D", "5A"],
+    "choices": [
+      "3B",
+      "4C",
+      "2D",
+      "5A"
+    ],
     "answer": 3,
     "fact": "Jerry's address on the show was 129 West 81st Street, on Manhattan's Upper West Side.",
     "difficulty": "hard",
@@ -525,7 +740,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "On Friends, what is Chandler Bing's embarrassing middle name?",
-    "choices": ["Marion", "Leslie", "Muriel", "Shirley"],
+    "choices": [
+      "Marion",
+      "Leslie",
+      "Muriel",
+      "Shirley"
+    ],
     "answer": 2,
     "fact": "Chandler hated Thanksgiving because his parents announced their divorce over Thanksgiving dinner.",
     "difficulty": "hard",
@@ -536,7 +756,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Homer Simpson works as a safety inspector in which sector of the Springfield Nuclear Power Plant?",
-    "choices": ["Sector 5B", "Sector 7G", "Sector 9F", "Sector 3D"],
+    "choices": [
+      "Sector 5B",
+      "Sector 7G",
+      "Sector 9F",
+      "Sector 3D"
+    ],
     "answer": 1,
     "fact": "Despite his job title, Homer is famously the plant's biggest safety hazard.",
     "difficulty": "hard",
@@ -547,7 +772,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What is Lieutenant Dan's last name in Forrest Gump?",
-    "choices": ["Curran", "Blue", "Taylor", "McNamara"],
+    "choices": [
+      "Curran",
+      "Blue",
+      "Taylor",
+      "McNamara"
+    ],
     "answer": 2,
     "fact": "Gary Sinise, who played Lt. Dan, later founded a charity supporting real veterans.",
     "difficulty": "hard",
@@ -558,7 +788,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What is Screech's real first and last name on Saved by the Bell?",
-    "choices": ["Stuart Minkus", "Samuel Powers", "Samuel Diamond", "Steven Powers"],
+    "choices": [
+      "Stuart Minkus",
+      "Samuel Powers",
+      "Samuel Diamond",
+      "Steven Powers"
+    ],
     "answer": 1,
     "fact": "Screech was played by Dustin Diamond, who stayed with the franchise through several spinoffs.",
     "difficulty": "hard",
@@ -569,7 +804,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Which Family Matters neighbor made \"Did I do that?\" a 90s catchphrase?",
-    "choices": ["Eddie Winslow", "Kel Mitchell", "Steve Urkel", "Cory Matthews"],
+    "choices": [
+      "Eddie Winslow",
+      "Kel Mitchell",
+      "Steve Urkel",
+      "Cory Matthews"
+    ],
     "answer": 2,
     "fact": "Urkel was meant to be a one-off guest, but Jaleel White took over the show.",
     "difficulty": "easy",
@@ -580,7 +820,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In Mrs. Doubtfire, what is Mrs. Doubtfire's full first name?",
-    "choices": ["Euphegenia", "Gertrude", "Agatha", "Mildred"],
+    "choices": [
+      "Euphegenia",
+      "Gertrude",
+      "Agatha",
+      "Mildred"
+    ],
     "answer": 0,
     "fact": "Daniel makes up the name on the spot after seeing a newspaper headline: \"Police Doubt Fire Was Accidental.\"",
     "difficulty": "medium",
@@ -591,7 +836,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "On Kenan & Kel, what drink does Kel famously love?",
-    "choices": ["Grape soda", "Root beer", "Cherry Coke", "Orange soda"],
+    "choices": [
+      "Grape soda",
+      "Root beer",
+      "Cherry Coke",
+      "Orange soda"
+    ],
     "answer": 3,
     "fact": "\"Who loves orange soda? Kel loves orange soda! Is it true? I do, I do, I do-o-o!\"",
     "difficulty": "easy",
@@ -602,7 +852,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In Men in Black, what is the flashy device that wipes people's memories?",
-    "choices": ["The Memory Zapper", "The Neuralyzer", "The Flashinator", "The Forget-Me-Stick"],
+    "choices": [
+      "The Memory Zapper",
+      "The Neuralyzer",
+      "The Flashinator",
+      "The Forget-Me-Stick"
+    ],
     "answer": 1,
     "fact": "Agents wear Ray-Bans so the Neuralyzer flash does not wipe their own memories.",
     "difficulty": "easy",
@@ -613,7 +868,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "On Married... with Children, Al Bundy brags about 4 touchdowns in one game for which school?",
-    "choices": ["Polk High", "Shermer High", "Ridgemont High", "West Beverly High"],
+    "choices": [
+      "Polk High",
+      "Shermer High",
+      "Ridgemont High",
+      "West Beverly High"
+    ],
     "answer": 0,
     "fact": "Al never stopped reliving that single 1966 game, usually with his hand down his pants.",
     "difficulty": "medium",
@@ -640,7 +900,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What was the name of the real orca who played Willy in Free Willy?",
-    "choices": ["Shamu", "Keiko", "Tilly", "Luna"],
+    "choices": [
+      "Shamu",
+      "Keiko",
+      "Tilly",
+      "Luna"
+    ],
     "answer": 1,
     "fact": "Fan pressure after the movie got Keiko moved to Iceland and eventually released into the wild.",
     "difficulty": "hard",
@@ -651,7 +916,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What is The Dude's drink of choice in The Big Lebowski?",
-    "choices": ["Old Fashioned", "Rum and Coke", "Tequila Sunrise", "White Russian"],
+    "choices": [
+      "Old Fashioned",
+      "Rum and Coke",
+      "Tequila Sunrise",
+      "White Russian"
+    ],
     "answer": 3,
     "fact": "The Dude drinks about nine White Russians on screen and calls one a \"Caucasian.\"",
     "difficulty": "easy",
@@ -662,7 +932,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What is the name of Martin Crane's dog on Frasier?",
-    "choices": ["Eddie", "Buddy", "Murray", "Rusty"],
+    "choices": [
+      "Eddie",
+      "Buddy",
+      "Murray",
+      "Rusty"
+    ],
     "answer": 0,
     "fact": "Eddie was played by a Jack Russell terrier named Moose, who got more fan mail than most of the cast.",
     "difficulty": "medium",
@@ -673,7 +948,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In Speed, the bus bomb goes off if the bus drops below what speed?",
-    "choices": ["30 mph", "55 mph", "70 mph", "50 mph"],
+    "choices": [
+      "30 mph",
+      "55 mph",
+      "70 mph",
+      "50 mph"
+    ],
     "answer": 3,
     "fact": "Pop quiz, hotshot: Sandra Bullock's Annie drives the bus because the driver got shot.",
     "difficulty": "easy",
@@ -684,7 +964,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What is the last name of the three witch sisters in Hocus Pocus?",
-    "choices": ["Halliwell", "Owens", "Sanderson", "Spellman"],
+    "choices": [
+      "Halliwell",
+      "Owens",
+      "Sanderson",
+      "Spellman"
+    ],
     "answer": 2,
     "fact": "Winifred, Mary and Sarah were played by Bette Midler, Kathy Najimy and Sarah Jessica Parker.",
     "difficulty": "easy",
@@ -695,7 +980,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In Twister, what do the storm chasers name their tornado-sensor device?",
-    "choices": ["Glinda", "Dorothy", "Big Bertha", "Stormchaser"],
+    "choices": [
+      "Glinda",
+      "Dorothy",
+      "Big Bertha",
+      "Stormchaser"
+    ],
     "answer": 1,
     "fact": "It is a nod to The Wizard of Oz, which is playing on TV at Aunt Meg's house.",
     "difficulty": "medium",
@@ -706,7 +996,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What is the name of the masked killer in Scream (1996)?",
-    "choices": ["The Shape", "Leatherface", "The Reaper", "Ghostface"],
+    "choices": [
+      "The Shape",
+      "Leatherface",
+      "The Reaper",
+      "Ghostface"
+    ],
     "answer": 3,
     "fact": "Ghostface was voiced by Roger L. Jackson, who also voiced Mojo Jojo on The Powerpuff Girls.",
     "difficulty": "easy",
@@ -717,7 +1012,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "Who hosted Who Wants to Be a Millionaire when it hit US TV in 1999?",
-    "choices": ["Regis Philbin", "Alex Trebek", "Pat Sajak", "Bob Barker"],
+    "choices": [
+      "Regis Philbin",
+      "Alex Trebek",
+      "Pat Sajak",
+      "Bob Barker"
+    ],
     "answer": 0,
     "fact": "\"Is that your final answer?\" became a catchphrase, and Regis's monochrome shirt-and-tie look sold in stores.",
     "difficulty": "easy",
@@ -728,7 +1028,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "What is Beavis's sugar-crazed alter ego on Beavis and Butt-Head?",
-    "choices": ["Captain Bunghole", "Super Beavis", "The Great Cornholio", "The Mighty Butthole"],
+    "choices": [
+      "Captain Bunghole",
+      "Super Beavis",
+      "The Great Cornholio",
+      "The Mighty Butthole"
+    ],
     "answer": 2,
     "fact": "\"I am the Great Cornholio! I need TP for my bunghole!\"",
     "difficulty": "medium",
@@ -739,7 +1044,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "On Friends, what does Ross keep yelling while moving a couch up the stairs?",
-    "choices": ["\"Lift!\"", "\"Pivot!\"", "\"Turn!\"", "\"Push!\""],
+    "choices": [
+      "\"Lift!\"",
+      "\"Pivot!\"",
+      "\"Turn!\"",
+      "\"Push!\""
+    ],
     "answer": 1,
     "fact": "Chandler finally snaps back: \"Shut up! Shut up! Shut up!\"",
     "difficulty": "easy",
@@ -750,7 +1060,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In Ace Ventura: Pet Detective, what is the kidnapped Miami Dolphins mascot named?",
-    "choices": ["Snowflake", "Flipper", "Bubbles", "Splash"],
+    "choices": [
+      "Snowflake",
+      "Flipper",
+      "Bubbles",
+      "Splash"
+    ],
     "answer": 0,
     "fact": "The kidnapper also grabs quarterback Dan Marino, who plays himself.",
     "difficulty": "hard",
@@ -761,7 +1076,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "On Boy Meets World, who is Cory's teacher, principal and backyard neighbor?",
-    "choices": ["Mr. Turner", "Mr. Belvedere", "Mr. Hand", "Mr. Feeny"],
+    "choices": [
+      "Mr. Turner",
+      "Mr. Belvedere",
+      "Mr. Hand",
+      "Mr. Feeny"
+    ],
     "answer": 3,
     "fact": "William Daniels, who played Feeny, was also the voice of KITT on Knight Rider.",
     "difficulty": "easy",
@@ -772,7 +1092,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In Pulp Fiction, what do they call a Quarter Pounder with Cheese in Paris?",
-    "choices": ["Le Grand Fromage", "Royale with Cheese", "Quarter Royale", "Le Big Cheese"],
+    "choices": [
+      "Le Grand Fromage",
+      "Royale with Cheese",
+      "Quarter Royale",
+      "Le Big Cheese"
+    ],
     "answer": 1,
     "fact": "Because of the metric system: they would not know what a quarter pounder is.",
     "difficulty": "medium",
@@ -783,7 +1108,12 @@
     "category": "tvmovies",
     "type": "mc",
     "prompt": "In Dumb and Dumber, Lloyd and Harry drive across the country in a van shaped like what?",
-    "choices": ["A hot dog", "A cow", "A shaggy dog", "A giant shoe"],
+    "choices": [
+      "A hot dog",
+      "A cow",
+      "A shaggy dog",
+      "A giant shoe"
+    ],
     "answer": 2,
     "fact": "It was the \"Mutt Cutts\" pet-grooming van, and Harry spent his life savings on it.",
     "difficulty": "easy",
@@ -794,7 +1124,12 @@
     "category": "tvmovies",
     "type": "scene",
     "prompt": "Which movie are the North Pole Players acting out?",
-    "choices": ["Waterworld", "Free Willy", "Titanic", "Speed 2: Cruise Control"],
+    "choices": [
+      "Waterworld",
+      "Free Willy",
+      "Titanic",
+      "Speed 2: Cruise Control"
+    ],
     "answer": 2,
     "fact": "Titanic won 11 Oscars, tying the all-time record held by Ben-Hur.",
     "difficulty": "easy",
@@ -802,26 +1137,56 @@
     "scene": {
       "sfx": "Ocean waves against the hull of a large ship at sea, gentle wind, distant creaking wood",
       "nice": [
-        ["elf", "Santa? Why have you dragged me to the very front of this enormous boat?"],
-        ["santa", "Close your eyes. Step up onto the railing. Now hold on to my belly."],
-        ["elf", "This is a safety violation. ...Okay. Fine. I'm doing it."],
-        ["santa", "Now open your arms. Wide. Wider!"],
+        [
+          "elf",
+          "Santa? Why have you dragged me to the very front of this enormous boat?"
+        ],
+        [
+          "santa",
+          "Close your eyes. Step up onto the railing. Now hold on to my belly."
+        ],
+        [
+          "elf",
+          "This is a safety violation. ...Okay. Fine. I'm doing it."
+        ],
+        [
+          "santa",
+          "Now open your arms. Wide. Wider!"
+        ],
         [
           "elf",
           "Santa... I'm FLYING! This is just like the sleigh! Except wet. And it ends sad later."
         ],
-        ["santa", "Shh. Don't think about the iceberg. Nobody ever thinks about the iceberg."]
+        [
+          "santa",
+          "Shh. Don't think about the iceberg. Nobody ever thinks about the iceberg."
+        ]
       ],
       "naughty": [
-        ["elf", "Santa, why are we in the back seat of a car, in the cargo hold of a giant ship?"],
+        [
+          "elf",
+          "Santa, why are we in the back seat of a car, in the cargo hold of a giant ship?"
+        ],
         [
           "santa",
           "Because I want you to draw me, Jingles. Like one of your French elves. Wearing only this hat."
         ],
-        ["elf", "I did not sign up for this. My contract says toys."],
-        ["santa", "Ho ho ho. Now press your hand against the window. Slowly. Dramatically."],
-        ["elf", "It's all steamed up! Santa, it's forty below in here. How is it STEAMED UP?"],
-        ["santa", "Santa runs hot, baby. Santa runs hot."]
+        [
+          "elf",
+          "I did not sign up for this. My contract says toys."
+        ],
+        [
+          "santa",
+          "Ho ho ho. Now press your hand against the window. Slowly. Dramatically."
+        ],
+        [
+          "elf",
+          "It's all steamed up! Santa, it's forty below in here. How is it STEAMED UP?"
+        ],
+        [
+          "santa",
+          "Santa runs hot, baby. Santa runs hot."
+        ]
       ]
     }
   },
@@ -830,7 +1195,12 @@
     "category": "tvmovies",
     "type": "scene",
     "prompt": "Which movie are the North Pole Players acting out?",
-    "choices": ["Jerry Maguire", "The Waterboy", "Tin Cup", "Any Given Sunday"],
+    "choices": [
+      "Jerry Maguire",
+      "The Waterboy",
+      "Tin Cup",
+      "Any Given Sunday"
+    ],
     "answer": 0,
     "fact": "Cuba Gooding Jr. won an Oscar for playing the football player in Jerry Maguire.",
     "difficulty": "easy",
@@ -838,21 +1208,48 @@
     "scene": {
       "sfx": "Busy office ambience, phone line crackle, fax machine in the background",
       "nice": [
-        ["elf", "Santa, I'm your agent. What do I have to do to keep you happy this Christmas?"],
-        ["santa", "It's very simple, Jingles. I want you to yell it. Show me the... COOKIES!"],
-        ["elf", "Show you the cookies?"],
-        ["santa", "Louder! With feeling! SHOW! ME! THE! COOKIES!"],
-        ["elf", "SHOW ME THE COOKIES! ...Can I go home now? The other elves are staring."],
-        ["santa", "Ho ho ho! That's my elf. You complete me."]
+        [
+          "elf",
+          "Santa, I'm your agent. What do I have to do to keep you happy this Christmas?"
+        ],
+        [
+          "santa",
+          "It's very simple, Jingles. I want you to yell it. Show me the... COOKIES!"
+        ],
+        [
+          "elf",
+          "Show you the cookies?"
+        ],
+        [
+          "santa",
+          "Louder! With feeling! SHOW! ME! THE! COOKIES!"
+        ],
+        [
+          "elf",
+          "SHOW ME THE COOKIES! ...Can I go home now? The other elves are staring."
+        ],
+        [
+          "santa",
+          "Ho ho ho! That's my elf. You complete me."
+        ]
       ],
       "naughty": [
         [
           "santa",
           "Mrs. Claus. I came here tonight to say something. Since I met you, I've gained four hundred pounds. You... complete me."
         ],
-        ["elf", "Santa, she's in her bathrobe. She was asleep. It's three in the morning."],
-        ["santa", "Shut up, Jingles, I'm having a moment."],
-        ["elf", "Ma'am, he's had six eggnogs. Just say yes so we can all go to bed."],
+        [
+          "elf",
+          "Santa, she's in her bathrobe. She was asleep. It's three in the morning."
+        ],
+        [
+          "santa",
+          "Shut up, Jingles, I'm having a moment."
+        ],
+        [
+          "elf",
+          "Ma'am, he's had six eggnogs. Just say yes so we can all go to bed."
+        ],
         [
           "elf",
           "...She says you had her at 'four hundred pounds.' Honestly? That's a little disturbing."
@@ -865,7 +1262,12 @@
     "category": "tvmovies",
     "type": "scene",
     "prompt": "Which movie are the North Pole Players acting out?",
-    "choices": ["Notting Hill", "Runaway Bride", "Sleepless in Seattle", "Pretty Woman"],
+    "choices": [
+      "Notting Hill",
+      "Runaway Bride",
+      "Sleepless in Seattle",
+      "Pretty Woman"
+    ],
     "answer": 3,
     "fact": "Pretty Woman was the third highest-grossing movie worldwide in 1990, behind Ghost and Home Alone.",
     "difficulty": "easy",
@@ -877,24 +1279,48 @@
           "elf",
           "Excuse me, sir. I don't think we have anything in your... size. Or your price range. Please leave."
         ],
-        ["santa", "Ho ho... oh. Okay."],
-        ["santa", "Remember me? You wouldn't help me yesterday. You work on commission, right?"],
-        ["elf", "Uh... yes?"],
+        [
+          "santa",
+          "Ho ho... oh. Okay."
+        ],
+        [
+          "santa",
+          "Remember me? You wouldn't help me yesterday. You work on commission, right?"
+        ],
+        [
+          "elf",
+          "Uh... yes?"
+        ],
         [
           "santa",
           "Big mistake. HUGE. Now if you'll excuse me, I have shopping to do. For two billion children."
         ]
       ],
       "naughty": [
-        ["elf", "Santa, why are you standing on Hollywood Boulevard in thigh-high boots?"],
-        ["santa", "The sleigh broke down. Santa needs bus fare."],
-        ["elf", "So you put on FISHNETS?"],
-        ["santa", "Ho ho ho. Somebody rich is going to pull up, and Santa is going to negotiate."],
+        [
+          "elf",
+          "Santa, why are you standing on Hollywood Boulevard in thigh-high boots?"
+        ],
+        [
+          "santa",
+          "The sleigh broke down. Santa needs bus fare."
+        ],
+        [
+          "elf",
+          "So you put on FISHNETS?"
+        ],
+        [
+          "santa",
+          "Ho ho ho. Somebody rich is going to pull up, and Santa is going to negotiate."
+        ],
         [
           "elf",
           "Nobody is paying for— oh no. That car's stopping. Santa, the man says three thousand bucks for the week!"
         ],
-        ["santa", "Tell him Santa doesn't kiss on the mouth. Then get in the car, Jingles."]
+        [
+          "santa",
+          "Tell him Santa doesn't kiss on the mouth. Then get in the car, Jingles."
+        ]
       ]
     }
   },
@@ -903,7 +1329,12 @@
     "category": "tvmovies",
     "type": "scene",
     "prompt": "Which movie are the North Pole Players acting out?",
-    "choices": ["Godzilla", "Jurassic Park", "Congo", "Twister"],
+    "choices": [
+      "Godzilla",
+      "Jurassic Park",
+      "Congo",
+      "Twister"
+    ],
     "answer": 1,
     "fact": "The T. rex's roar in Jurassic Park was built from baby elephant, tiger and alligator sounds.",
     "difficulty": "easy",
@@ -911,21 +1342,48 @@
     "scene": {
       "sfx": "Heavy rain, distant thunder, slow deep booming footsteps getting closer",
       "nice": [
-        ["elf", "Santa, look at your cocoa. The cocoa is... rippling."],
-        ["santa", "Hmm. Something big is coming. Something with very large feet."],
+        [
+          "elf",
+          "Santa, look at your cocoa. The cocoa is... rippling."
+        ],
+        [
+          "santa",
+          "Hmm. Something big is coming. Something with very large feet."
+        ],
         [
           "elf",
           "Is it a dinosaur? Should I hold really still? I heard they can't see you if you hold really still."
         ],
-        ["santa", "No, Jingles. It's worse. It's Rudolph. And he found the cookie jar."],
-        ["elf", "Everybody RUN!"]
+        [
+          "santa",
+          "No, Jingles. It's worse. It's Rudolph. And he found the cookie jar."
+        ],
+        [
+          "elf",
+          "Everybody RUN!"
+        ]
       ],
       "naughty": [
-        ["elf", "Santa. Your eggnog is rippling."],
-        ["santa", "Uh oh. Those footsteps... those are Mrs. Claus's footsteps."],
-        ["elf", "She found the receipts from the office party, didn't she."],
-        ["santa", "Objects in the mirror are angrier than they appear. Jingles, drive! DRIVE!"],
-        ["elf", "Santa, it's a SLEIGH. It doesn't have a mirror. And she is GAINING on us!"]
+        [
+          "elf",
+          "Santa. Your eggnog is rippling."
+        ],
+        [
+          "santa",
+          "Uh oh. Those footsteps... those are Mrs. Claus's footsteps."
+        ],
+        [
+          "elf",
+          "She found the receipts from the office party, didn't she."
+        ],
+        [
+          "santa",
+          "Objects in the mirror are angrier than they appear. Jingles, drive! DRIVE!"
+        ],
+        [
+          "elf",
+          "Santa, it's a SLEIGH. It doesn't have a mirror. And she is GAINING on us!"
+        ]
       ]
     }
   },
@@ -934,7 +1392,12 @@
     "category": "tvmovies",
     "type": "scene",
     "prompt": "Which movie are the North Pole Players acting out?",
-    "choices": ["Total Recall", "The Matrix", "The Fifth Element", "Johnny Mnemonic"],
+    "choices": [
+      "Total Recall",
+      "The Matrix",
+      "The Fifth Element",
+      "Johnny Mnemonic"
+    ],
     "answer": 1,
     "fact": "The Matrix's falling green code was made from Japanese characters in a sushi cookbook.",
     "difficulty": "easy",
@@ -946,19 +1409,40 @@
           "santa",
           "This is your last chance, Jingles. Take the candy cane, and you wake up in your bed believing whatever you want to believe."
         ],
-        ["santa", "Take the peppermint, and I show you just how deep the chimney goes."],
-        ["elf", "Can I have both? I'm on a sugar diet. The diet is sugar."],
-        ["santa", "No. Choose."],
+        [
+          "santa",
+          "Take the peppermint, and I show you just how deep the chimney goes."
+        ],
+        [
+          "elf",
+          "Can I have both? I'm on a sugar diet. The diet is sugar."
+        ],
+        [
+          "santa",
+          "No. Choose."
+        ],
         [
           "elf",
           "Fine. The peppermint. ...Whoa. I know kung fu. Wait, no. I know how to wrap presents. That's way less cool."
         ]
       ],
       "naughty": [
-        ["santa", "Red pill or blue pill, Jingles. Choose wisely."],
-        ["elf", "Santa... that blue one is not from the Matrix. That's from your nightstand."],
-        ["santa", "Ho ho... oh. Then which one did Santa take an hour ago?"],
-        ["elf", "The blue one."],
+        [
+          "santa",
+          "Red pill or blue pill, Jingles. Choose wisely."
+        ],
+        [
+          "elf",
+          "Santa... that blue one is not from the Matrix. That's from your nightstand."
+        ],
+        [
+          "santa",
+          "Ho ho... oh. Then which one did Santa take an hour ago?"
+        ],
+        [
+          "elf",
+          "The blue one."
+        ],
         [
           "santa",
           "Well. That explains the sleigh situation. Somebody call Mrs. Claus. And a doctor. Four hours, Jingles. FOUR HOURS."
@@ -971,7 +1455,12 @@
     "category": "tvmovies",
     "type": "scene",
     "prompt": "Which movie are the North Pole Players acting out?",
-    "choices": ["Con Air", "Broken Arrow", "Die Hard with a Vengeance", "Speed"],
+    "choices": [
+      "Con Air",
+      "Broken Arrow",
+      "Die Hard with a Vengeance",
+      "Speed"
+    ],
     "answer": 3,
     "fact": "To film Speed's bus jump, the crew used a ramp, and the gap was added later with effects.",
     "difficulty": "easy",
@@ -987,20 +1476,44 @@
           "santa",
           "Then we don't slow down. Pop quiz, elf. Two billion houses, one night. What do you do?"
         ],
-        ["elf", "Panic?"],
-        ["santa", "WRONG. You toss the presents down the chimneys. FAST!"],
-        ["elf", "I'm throwing! I'm throwing! Santa, there's a giant gap in the road ahead!"],
-        ["santa", "It's a SLEIGH, Jingles. We fly. Ho ho ho!"]
+        [
+          "elf",
+          "Panic?"
+        ],
+        [
+          "santa",
+          "WRONG. You toss the presents down the chimneys. FAST!"
+        ],
+        [
+          "elf",
+          "I'm throwing! I'm throwing! Santa, there's a giant gap in the road ahead!"
+        ],
+        [
+          "santa",
+          "It's a SLEIGH, Jingles. We fly. Ho ho ho!"
+        ]
       ],
       "naughty": [
-        ["elf", "Santa! Rudolph ate the wrong mushrooms! He won't slow down!"],
-        ["santa", "How fast are we going?"],
-        ["elf", "Fifty! And he keeps yelling that he can see colors with his NOSE!"],
+        [
+          "elf",
+          "Santa! Rudolph ate the wrong mushrooms! He won't slow down!"
+        ],
+        [
+          "santa",
+          "How fast are we going?"
+        ],
+        [
+          "elf",
+          "Fifty! And he keeps yelling that he can see colors with his NOSE!"
+        ],
         [
           "santa",
           "Okay. Nobody panic. If we drop below fifty, Rudolph starts talking about his feelings."
         ],
-        ["elf", "Oh no, anything but that. FLOOR IT!"]
+        [
+          "elf",
+          "Oh no, anything but that. FLOOR IT!"
+        ]
       ]
     }
   },
@@ -1009,7 +1522,12 @@
     "category": "tvmovies",
     "type": "scene",
     "prompt": "Which movie are the North Pole Players acting out?",
-    "choices": ["Wayne's World", "Bill & Ted's Bogus Journey", "Dumb and Dumber", "Tommy Boy"],
+    "choices": [
+      "Wayne's World",
+      "Bill & Ted's Bogus Journey",
+      "Dumb and Dumber",
+      "Tommy Boy"
+    ],
     "answer": 0,
     "fact": "Wayne's World sent Queen's 'Bohemian Rhapsody' to No. 2 on the Billboard Hot 100 in 1992.",
     "difficulty": "easy",
@@ -1017,22 +1535,52 @@
     "scene": {
       "sfx": "Small old car engine idling, cassette tape clicking into a stereo, car rocking",
       "nice": [
-        ["elf", "Santa, pop in the tape. Track five. This is the best part."],
-        ["santa", "Ho ho ho. Ready? Wait for it... wait for it..."],
-        ["elf", "NOW! Headbang! HEADBANG!"],
-        ["santa", "Ho! Ho! Ho! Ho! Santa's hat flew off!"],
-        ["elf", "Party on, Santa!"],
-        ["santa", "Party on, Jingles! Excellent!"]
+        [
+          "elf",
+          "Santa, pop in the tape. Track five. This is the best part."
+        ],
+        [
+          "santa",
+          "Ho ho ho. Ready? Wait for it... wait for it..."
+        ],
+        [
+          "elf",
+          "NOW! Headbang! HEADBANG!"
+        ],
+        [
+          "santa",
+          "Ho! Ho! Ho! Ho! Santa's hat flew off!"
+        ],
+        [
+          "elf",
+          "Party on, Santa!"
+        ],
+        [
+          "santa",
+          "Party on, Jingles! Excellent!"
+        ]
       ],
       "naughty": [
-        ["elf", "Track five, Santa! Headbang! HEADBANG!"],
-        ["santa", "Ho! Ho! Ho! OW. OW. Santa threw out his back."],
-        ["elf", "Are you okay?"],
+        [
+          "elf",
+          "Track five, Santa! Headbang! HEADBANG!"
+        ],
+        [
+          "santa",
+          "Ho! Ho! Ho! OW. OW. Santa threw out his back."
+        ],
+        [
+          "elf",
+          "Are you okay?"
+        ],
         [
           "santa",
           "I'm fine. I'll just do the rest of Christmas Eve like this. Folded. Like a lawn chair."
         ],
-        ["elf", "Should I call Mrs. Claus?"],
+        [
+          "elf",
+          "Should I call Mrs. Claus?"
+        ],
         [
           "santa",
           "No! She'll want to 'help.' Last time she helped, I couldn't sit down for a week. ...Schwing."
@@ -1058,22 +1606,40 @@
     "scene": {
       "sfx": "Ice cracking and thawing, groovy retro lounge atmosphere, hiss of a cryogenic chamber opening",
       "nice": [
-        ["elf", "Santa! You've been frozen in the North Pole ice since 1967! Welcome back!"],
+        [
+          "elf",
+          "Santa! You've been frozen in the North Pole ice since 1967! Welcome back!"
+        ],
         [
           "santa",
           "Ho ho ho! Groovy! Smashing! Now let's find some swinging reindeer and some... wait. What is this?"
         ],
-        ["elf", "It's a phone. It has the whole internet on it."],
-        ["santa", "The internet? Is that like the post office? Oh, behave, little elf!"]
+        [
+          "elf",
+          "It's a phone. It has the whole internet on it."
+        ],
+        [
+          "santa",
+          "The internet? Is that like the post office? Oh, behave, little elf!"
+        ]
       ],
       "naughty": [
-        ["santa", "Jingles. Something terrible has happened. Santa has lost his mojo."],
-        ["elf", "Your what?"],
+        [
+          "santa",
+          "Jingles. Something terrible has happened. Santa has lost his mojo."
+        ],
+        [
+          "elf",
+          "Your what?"
+        ],
         [
           "santa",
           "My MOJO! Someone has stolen it! Without my mojo I'm just a fat man in a velvet suit."
         ],
-        ["elf", "You were always a fat man in a velvet suit."],
+        [
+          "elf",
+          "You were always a fat man in a velvet suit."
+        ],
         [
           "santa",
           "Find it, Jingles! Mrs. Claus has been very patient, and she has a list. And it is NOT a Christmas list. Yeah, baby."
@@ -1086,7 +1652,12 @@
     "category": "tvmovies",
     "type": "scene",
     "prompt": "Which movie are the North Pole Players acting out?",
-    "choices": ["The Mask", "Dumb and Dumber", "Liar Liar", "Ace Ventura: Pet Detective"],
+    "choices": [
+      "The Mask",
+      "Dumb and Dumber",
+      "Liar Liar",
+      "Ace Ventura: Pet Detective"
+    ],
     "answer": 3,
     "fact": "Jim Carrey had three huge hits in 1994: Ace Ventura, The Mask and Dumb and Dumber.",
     "difficulty": "easy",
@@ -1094,26 +1665,44 @@
     "scene": {
       "sfx": "Office door creaking open, a parrot squawking, rustling papers",
       "nice": [
-        ["elf", "Mister Detective, our reindeer is missing! Blitzen! Can you help us?"],
+        [
+          "elf",
+          "Mister Detective, our reindeer is missing! Blitzen! Can you help us?"
+        ],
         [
           "santa",
           "Allllrighty then! I'm on the case. First clue: hoofprints. Second clue: a half-eaten carrot. Third clue..."
         ],
-        ["elf", "What's the third clue?"],
-        ["santa", "Blitzen is standing right behind you, eating your hat. Case closed. Ho ho ho!"]
+        [
+          "elf",
+          "What's the third clue?"
+        ],
+        [
+          "santa",
+          "Blitzen is standing right behind you, eating your hat. Case closed. Ho ho ho!"
+        ]
       ],
       "naughty": [
         [
           "santa",
           "Excuse me, Mrs. Claus. I'd like to ask you a few questions. Actually... my associate will ask you."
         ],
-        ["elf", "Santa, why are you bending over? Santa, no. Santa, NO!"],
-        ["santa", "Hellooo down there, Mrs. Claus! Where's the eggnog?"],
+        [
+          "elf",
+          "Santa, why are you bending over? Santa, no. Santa, NO!"
+        ],
+        [
+          "santa",
+          "Hellooo down there, Mrs. Claus! Where's the eggnog?"
+        ],
         [
           "elf",
           "He's talking out of his butt. He is LITERALLY talking out of his butt. Worst. Christmas. Ever."
         ],
-        ["santa", "Allllrighty then!"]
+        [
+          "santa",
+          "Allllrighty then!"
+        ]
       ]
     }
   },
@@ -1139,24 +1728,48 @@
           "elf",
           "Okay, Santa. Driving test. Check your mirrors. Signal. Slowly pull out of the stable."
         ],
-        ["santa", "Ho ho ho, Santa's got this. WHEEEE!"],
+        [
+          "santa",
+          "Ho ho ho, Santa's got this. WHEEEE!"
+        ],
         [
           "elf",
           "You hit a snowman! You knocked over a mailbox! You're flying on the wrong side of the sky!"
         ],
-        ["santa", "Was that a stop sign? I totally thought that was a candy cane."],
-        ["elf", "Santa. You failed."],
-        ["santa", "As if! Whatever. I'm totally Santa."]
+        [
+          "santa",
+          "Was that a stop sign? I totally thought that was a candy cane."
+        ],
+        [
+          "elf",
+          "Santa. You failed."
+        ],
+        [
+          "santa",
+          "As if! Whatever. I'm totally Santa."
+        ]
       ],
       "naughty": [
         [
           "elf",
           "Okay, Santa, the closet computer is picking your Christmas Eve outfit. It chose... a red velvet thong."
         ],
-        ["santa", "Ugh. As if. Next."],
-        ["elf", "Red velvet... harness? With jingle bells on it?"],
-        ["santa", "Hmm. Mrs. Claus would like that. Save it to favorites. Next!"],
-        ["elf", "It's just a beard. Only a beard. Santa, why is THAT one already in your history?"]
+        [
+          "santa",
+          "Ugh. As if. Next."
+        ],
+        [
+          "elf",
+          "Red velvet... harness? With jingle bells on it?"
+        ],
+        [
+          "santa",
+          "Hmm. Mrs. Claus would like that. Save it to favorites. Next!"
+        ],
+        [
+          "elf",
+          "It's just a beard. Only a beard. Santa, why is THAT one already in your history?"
+        ]
       ]
     }
   },
@@ -1165,7 +1778,12 @@
     "category": "tvmovies",
     "type": "scene",
     "prompt": "Which movie are the North Pole Players acting out?",
-    "choices": ["Apollo 13", "The Green Mile", "Forrest Gump", "Philadelphia"],
+    "choices": [
+      "Apollo 13",
+      "The Green Mile",
+      "Forrest Gump",
+      "Philadelphia"
+    ],
     "answer": 2,
     "fact": "Forrest Gump won six Oscars, including Best Picture and Best Actor for Tom Hanks.",
     "difficulty": "easy",
@@ -1173,13 +1791,22 @@
     "scene": {
       "sfx": "Park bench in a quiet town square, birds chirping, a bus pulling up with a hiss of brakes",
       "nice": [
-        ["santa", "Hello. My name's Santa. Santa Claus. Would you like a chocolate?"],
-        ["elf", "Uh, sure. Thanks, mister."],
+        [
+          "santa",
+          "Hello. My name's Santa. Santa Claus. Would you like a chocolate?"
+        ],
+        [
+          "elf",
+          "Uh, sure. Thanks, mister."
+        ],
         [
           "santa",
           "My mama always said, Christmas is like a big bag of presents. You never know which chimney you're gonna get stuck in."
         ],
-        ["elf", "Okay... my bus is here. I'm gonna go."],
+        [
+          "elf",
+          "Okay... my bus is here. I'm gonna go."
+        ],
         [
           "santa",
           "One time I just started running. I ran all the way to the South Pole. Then I turned around and ran back. Then I delivered toys."
@@ -1190,13 +1817,22 @@
           "santa",
           "Hello. My name's Santa. Want a chocolate? Wait. This isn't a box of chocolates. This is a box of wine."
         ],
-        ["elf", "Santa, it's ten in the morning. And you're on a bus bench."],
+        [
+          "elf",
+          "Santa, it's ten in the morning. And you're on a bus bench."
+        ],
         [
           "santa",
           "Mama always said, life is like a box of wine. You never know how much is left until you squeeze the bag."
         ],
-        ["elf", "Please stop squeezing the bag."],
-        ["santa", "Run, Jingles! RUN! The bus driver's coming over here!"]
+        [
+          "elf",
+          "Please stop squeezing the bag."
+        ],
+        [
+          "santa",
+          "Run, Jingles! RUN! The bus driver's coming over here!"
+        ]
       ]
     }
   },
@@ -1205,7 +1841,12 @@
     "category": "tvmovies",
     "type": "scene",
     "prompt": "Which movie are the North Pole Players acting out?",
-    "choices": ["The Lion King", "Tarzan", "Aladdin", "Pocahontas"],
+    "choices": [
+      "The Lion King",
+      "Tarzan",
+      "Aladdin",
+      "Pocahontas"
+    ],
     "answer": 0,
     "fact": "The Lion King was the highest-grossing movie of 1994 worldwide.",
     "difficulty": "easy",
@@ -1213,23 +1854,44 @@
     "scene": {
       "sfx": "Wide open savanna, wind over a cliff, a crowd of animals calling and stomping",
       "nice": [
-        ["santa", "Ho ho ho! Behold, everyone! The newest elf of the North Pole!"],
-        ["elf", "Santa, why am I on the edge of a cliff?"],
+        [
+          "santa",
+          "Ho ho ho! Behold, everyone! The newest elf of the North Pole!"
+        ],
+        [
+          "elf",
+          "Santa, why am I on the edge of a cliff?"
+        ],
         [
           "santa",
           "Hold still. I'm lifting you up so the whole kingdom can see you. Reindeer, bow!"
         ],
-        ["elf", "Santa, I'm scared of heights!"],
+        [
+          "elf",
+          "Santa, I'm scared of heights!"
+        ],
         [
           "santa",
           "Everything the light touches is our kingdom, Jingles. It's mostly snow. But still."
         ]
       ],
       "naughty": [
-        ["santa", "Behold! The heir to the North Pole!"],
-        ["elf", "Santa, you're squeezing me. You're squeezing very, very hard."],
-        ["santa", "Hold still, the reindeer are watching!"],
-        ["elf", "Put me DOWN! You're crushing my... my... jingle bells!"],
+        [
+          "santa",
+          "Behold! The heir to the North Pole!"
+        ],
+        [
+          "elf",
+          "Santa, you're squeezing me. You're squeezing very, very hard."
+        ],
+        [
+          "santa",
+          "Hold still, the reindeer are watching!"
+        ],
+        [
+          "elf",
+          "Put me DOWN! You're crushing my... my... jingle bells!"
+        ],
         [
           "santa",
           "Everything the light touches is ours, Jingles. Except the liquor cabinet. That belongs to Mrs. Claus."
@@ -1242,7 +1904,12 @@
     "category": "tvmovies",
     "type": "scene",
     "prompt": "Which movie are the North Pole Players acting out?",
-    "choices": ["Men in Black", "Independence Day", "Wild Wild West", "Mars Attacks!"],
+    "choices": [
+      "Men in Black",
+      "Independence Day",
+      "Wild Wild West",
+      "Mars Attacks!"
+    ],
     "answer": 0,
     "fact": "Men in Black was based on a little-known comic book series from the early 90's.",
     "difficulty": "easy",
@@ -1254,23 +1921,111 @@
           "santa",
           "Jingles, those children just saw the reindeer flying. Hand me the flashy thing."
         ],
-        ["elf", "The flashy thing?"],
+        [
+          "elf",
+          "The flashy thing?"
+        ],
         [
           "santa",
           "The memory flashy thing. Kids! Look over here! You did NOT see eight reindeer on your roof. You saw a very large pigeon. Go back to bed."
         ],
-        ["elf", "Santa, that kid's wearing sunglasses."],
-        ["santa", "Ho... oh. Smart kid. Give him an extra present."]
+        [
+          "elf",
+          "Santa, that kid's wearing sunglasses."
+        ],
+        [
+          "santa",
+          "Ho... oh. Smart kid. Give him an extra present."
+        ]
       ],
       "naughty": [
-        ["santa", "Mrs. Claus, look right here at this little light."],
-        ["elf", "Santa, what are you doing with the flashy thing?"],
+        [
+          "santa",
+          "Mrs. Claus, look right here at this little light."
+        ],
+        [
+          "elf",
+          "Santa, what are you doing with the flashy thing?"
+        ],
         [
           "santa",
           "You did NOT see Santa doing the limbo in his underpants at the office party. You did not see the photocopier incident."
         ],
-        ["elf", "Santa, she was standing right next to the photocopier."],
-        ["santa", "Then flash her again! FLASH HER AGAIN!"]
+        [
+          "elf",
+          "Santa, she was standing right next to the photocopier."
+        ],
+        [
+          "santa",
+          "Then flash her again! FLASH HER AGAIN!"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "tv-084",
+    "category": "tvmovies",
+    "type": "scene",
+    "prompt": "Which movie are the North Pole Players acting out?",
+    "choices": [
+      "Volcano",
+      "Dante's Peak",
+      "Twister",
+      "Armageddon"
+    ],
+    "answer": 2,
+    "fact": "Twister was the second highest-grossing movie of 1996, behind Independence Day.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "scene": {
+      "sfx": "Howling tornado wind, debris clattering and banging, a cow mooing as it flies past",
+      "nice": [
+        [
+          "elf",
+          "Santa! The tornado is coming right at us! What do we do?"
+        ],
+        [
+          "santa",
+          "Ho ho ho. We drive INTO it, Jingles. Release the sensors!"
+        ],
+        [
+          "elf",
+          "Santa, there's a cow. There's a COW flying past the sleigh!"
+        ],
+        [
+          "santa",
+          "Another cow. And... that's a reindeer. Wave to Donner!"
+        ],
+        [
+          "elf",
+          "This is the worst Christmas Eve weather EVER!"
+        ],
+        [
+          "santa",
+          "Hang on to the sleigh! It's an F5! Ho ho hoooold on!"
+        ]
+      ],
+      "naughty": [
+        [
+          "elf",
+          "Santa! A giant tornado is sucking up everything in its path!"
+        ],
+        [
+          "santa",
+          "Including my pants! Jingles, my pants just flew away!"
+        ],
+        [
+          "elf",
+          "Oh no. Oh no, no, no. Santa, the cow saw everything."
+        ],
+        [
+          "santa",
+          "Ho ho ho. That cow has seen worse. ...Has it, though?"
+        ],
+        [
+          "elf",
+          "Tie yourself to the pipe, Santa! And for the love of Christmas, face the OTHER way!"
+        ]
       ]
     }
   }
