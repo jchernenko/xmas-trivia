@@ -58,7 +58,7 @@ Audio scripts skip files that already exist, so re-running only pays for new lin
 
 1. Install Node 22 on the PC and copy the repo over.
 2. **Set your own admin PIN** (the default, 1225, is easy to guess): create a file named `.env.local` in the project folder containing one line, `VITE_ADMIN_PIN=` followed by your 4 digits. It's read when the game is built and never committed.
-3. Double-click **`START TRIVIA.bat`**. The first time, it installs everything. Then it starts the game server in its own window (leave it open) and opens Edge full screen on the game.
+3. Double-click **`START TRIVIA.bat`**. If the folder is a Git clone and the PC is online, it first pulls the latest version from GitHub (and reinstalls packages if they changed). Offline, or with local edits, it skips that and uses what's there. The first time, it installs everything. Then it starts the game server in its own window (leave it open) and opens Edge full screen on the game.
    - Manual alternative: `npm start`, then `msedge --kiosk http://localhost:4173 --edge-kiosk-type=fullscreen --autoplay-policy=no-user-gesture-required`.
 4. Quit with a keyboard: Alt+F4 closes Edge, then close the server window.
 

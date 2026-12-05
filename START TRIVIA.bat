@@ -5,6 +5,23 @@ title Totally 90's Xmas Trivia
 cd /d "%~dp0"
 
 where node >nul 2>&1 || (echo Node.js is not installed. Install Node 22 from nodejs.org, then try again. & pause & exit /b 1)
+rem Get the latest version from GitHub (skipped quietly if offline or if files were edited here).
+rem The pull can change this very file, so it then restarts itself from the fresh copy.
+if "%~1"=="--updated" goto updated
+set GIT_TERMINAL_PROMPT=0
+set LOCK_BEFORE=
+where git >nul 2>&1 && if exist .git (
+  echo Checking for updates...
+  for /f %%h in ('git rev-parse HEAD:package-lock.json 2^>nul') do set LOCK_BEFORE=%%h
+  git pull --ff-only --quiet && (echo Got the latest version.) || (echo Could not update, so using the version already here.)
+  call "%~f0" --updated
+  exit /b
+)
+:updated
+set LOCK_AFTER=
+for /f %%h in ('git rev-parse HEAD:package-lock.json 2^>nul') do set LOCK_AFTER=%%h
+if defined LOCK_BEFORE if not "%LOCK_BEFORE%"=="%LOCK_AFTER%" (echo The update needs new packages: installing... & call npm ci || (pause & exit /b 1))
+
 if not exist node_modules (echo First run: installing... & call npm ci || (pause & exit /b 1))
 
 rem Name voices: the ElevenLabs key comes from Infisical (never stored in this folder).
