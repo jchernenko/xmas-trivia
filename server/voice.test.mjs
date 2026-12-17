@@ -56,7 +56,9 @@ describe("name voices", () => {
   it("falls back quietly when ElevenLabs fails or is too slow", async () => {
     const failing = async () => new Response("nope", { status: 500 });
     const hanging = (url, init) =>
-      new Promise((_, reject) => init.signal.addEventListener("abort", () => reject(new Error("timeout"))));
+      new Promise((_, reject) =>
+        init.signal.addEventListener("abort", () => reject(new Error("timeout"))),
+      );
     for (const fetchImpl of [failing, hanging]) {
       const v = createVoice({ dataDir: dir, apiKey: "k", voices, fetchImpl, timeoutMs: 50 });
       v.request("SAM", { kids: false, naughty: false });
@@ -76,20 +78,42 @@ describe("voice endpoints", () => {
     const dist = join(dir, "dist");
     mkdirSync(dist);
     writeFileSync(join(dist, "index.html"), "x");
-    const server = createServer({ distDir: dist, dataDir: join(dir, "data"), voice: { apiKey: "k", voices, fetchImpl: fakeFetch } });
+    const server = createServer({
+      distDir: dist,
+      dataDir: join(dir, "data"),
+      voice: { apiKey: "k", voices, fetchImpl: fakeFetch },
+    });
     await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
     const base = `http://127.0.0.1:${server.address().port}`;
     const H = { "content-type": "application/json", "x-trivia": "1" };
-    const r = await fetch(base + "/api/voice/request", { method: "POST", headers: H, body: JSON.stringify({ name: "DAVE" }) });
+    const r = await fetch(base + "/api/voice/request", {
+      method: "POST",
+      headers: H,
+      body: JSON.stringify({ name: "DAVE" }),
+    });
     expect(r.status).toBe(202);
     await new Promise((ok) => setTimeout(ok, 50));
     const { lines } = await (await fetch(base + "/api/voice/DAVE")).json();
     expect(lines.callout.url).toBe("/voice/DAVE/callout.mp3");
     const audio = await fetch(base + lines.callout.url);
     expect(audio.headers.get("content-type")).toBe("audio/mpeg");
-    const entry = { initials: "DAVE", category: "music", score: 100, correct: 1, at: 1_765_000_000_000 };
-    await fetch(base + "/api/scores", { method: "POST", headers: H, body: JSON.stringify({ entry }) });
-    await fetch(base + "/api/scores/remove", { method: "POST", headers: H, body: JSON.stringify({ entry }) });
+    const entry = {
+      initials: "DAVE",
+      category: "music",
+      score: 100,
+      correct: 1,
+      at: 1_765_000_000_000,
+    };
+    await fetch(base + "/api/scores", {
+      method: "POST",
+      headers: H,
+      body: JSON.stringify({ entry }),
+    });
+    await fetch(base + "/api/scores/remove", {
+      method: "POST",
+      headers: H,
+      body: JSON.stringify({ entry }),
+    });
     expect(existsSync(join(dir, "data", "voices", "DAVE"))).toBe(false);
     server.close();
   });

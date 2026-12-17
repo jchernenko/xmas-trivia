@@ -137,6 +137,19 @@ describe("score server", () => {
     writeFileSync(join(dir, "data", "state.json"), "{not json");
     expect(createStore(join(dir, "data")).get().scores).toEqual([entry]);
   });
+  it("supports range requests so the browser can seek inside audio", async () => {
+    writeFileSync(join(dist, "clip.mp3"), "0123456789");
+    const r = await fetch(base + "/clip.mp3", { headers: { range: "bytes=2-5" } });
+    expect(r.status).toBe(206);
+    expect(r.headers.get("content-range")).toBe("bytes 2-5/10");
+    expect(await r.text()).toBe("2345");
+    const tail = await fetch(base + "/clip.mp3", { headers: { range: "bytes=7-" } });
+    expect(await tail.text()).toBe("789");
+    const whole = await fetch(base + "/clip.mp3");
+    expect(whole.headers.get("accept-ranges")).toBe("bytes");
+    expect(await whole.text()).toBe("0123456789");
+    expect((await fetch(base + "/clip.mp3", { headers: { range: "bytes=50-" } })).status).toBe(416);
+  });
   it("serves the game and never files outside dist", async () => {
     expect(await (await fetch(base + "/")).text()).toContain("game");
     expect((await fetch(base + "/..%2f..%2fetc%2fpasswd")).status).toBe(403);

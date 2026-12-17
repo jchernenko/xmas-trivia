@@ -19,14 +19,23 @@ const SETTINGS = {
  */
 export const TEMPLATES = {
   callout: { speaker: "santa", text: "{name}! Ho ho ho! Congratulations!" },
-  "champion-nice": { speaker: "santa", text: "Ho ho ho! STOP EVERYTHING! {name} just took number one!" },
+  "champion-nice": {
+    speaker: "santa",
+    text: "Ho ho ho! STOP EVERYTHING! {name} just took number one!",
+  },
   "champion-naughty": {
     speaker: "santa",
     text: "Ho ho HOLY CRAP! {name} just took number one! Somebody pour {name} a drink!",
   },
-  "champion-kids": { speaker: "santa", text: "Ho ho ho! WOW! {name} is the new champion! What a superstar!" },
+  "champion-kids": {
+    speaker: "santa",
+    text: "Ho ho ho! WOW! {name} is the new champion! What a superstar!",
+  },
   "kids-praise": { speaker: "santa", text: "Amazing job, {name}! Santa is so proud of you!" },
-  "heckle-1": { speaker: "elf", text: "Hey everybody! {name} is the champ to beat! Who's brave enough to try?" },
+  "heckle-1": {
+    speaker: "elf",
+    text: "Hey everybody! {name} is the champ to beat! Who's brave enough to try?",
+  },
   "heckle-2": {
     speaker: "elf",
     text: "Psst! Somebody tell {name} their score is looking very beatable from here!",
@@ -42,7 +51,14 @@ export function kindsFor({ kids, naughty }) {
 /** Folder-safe version of a valid name: "MARY JO" -> "MARY_JO". */
 export const slug = (name) => name.replace(/[^A-Z]/g, "_");
 
-export function createVoice({ dataDir, apiKey, voices, fetchImpl = globalThis.fetch, timeoutMs = TIMEOUT_MS, log = () => {} }) {
+export function createVoice({
+  dataDir,
+  apiKey,
+  voices,
+  fetchImpl = globalThis.fetch,
+  timeoutMs = TIMEOUT_MS,
+  log = () => {},
+}) {
   const root = join(dataDir, "voices");
   mkdirSync(root, { recursive: true });
   const enabled = Boolean(apiKey && voices?.santa && voices?.elf);
