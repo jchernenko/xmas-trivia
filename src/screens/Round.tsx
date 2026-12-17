@@ -41,6 +41,11 @@ interface RoundProps {
   onDone: (score: number, correct: number) => void;
 }
 
+/** Song clips play a few seconds from a chosen start (the whole file for anything else). */
+const CLIP_SECONDS = 6;
+const clipSegment = (q: Question) =>
+  q.type === "clip" ? { start: q.clipStart ?? 0, length: q.clipLength ?? CLIP_SECONDS } : undefined;
+
 function questionAudio(q: Question) {
   if (q.type === "voice") return voiceUrl(q.id);
   if (q.type === "clip") return q.audio ? clipUrl(q.audio) : undefined;
@@ -130,7 +135,7 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
     };
     const readQuestion = () => {
       setAnnounce(null);
-      if (audio) playUrl(audio, () => readChoice(0));
+      if (audio) playUrl(audio, () => readChoice(0), 0, clipSegment(q));
       else readChoice(0);
     };
     // The Snowball gets Santa's announcement (and a snowy banner) before the question is read.
@@ -313,7 +318,7 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
                     : ""}
             </span>
             {phase === "answering" && (
-              <button className="btn" onClick={() => playUrl(audio)}>
+              <button className="btn" onClick={() => playUrl(audio, undefined, 0, clipSegment(q))}>
                 ↻ Replay
               </button>
             )}

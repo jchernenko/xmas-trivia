@@ -14,3 +14,7 @@ audition/
 
 # Your own scoreboard songs (stay on the kiosk PC, never in Git)
 /music/
+
+# Song clips are real songs: they stay on the kiosk PC, never in Git (the questions do go in Git)
+src/assets/audio/clips/*
+!src/assets/audio/clips/.gitkeep

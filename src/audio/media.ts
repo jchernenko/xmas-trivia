@@ -145,6 +145,7 @@ export function stopSpeech() {
   if (current) {
     current.onended = null;
     current.onerror = null;
+    current.ontimeupdate = null;
     current.pause();
     current = null;
   }
@@ -154,7 +155,19 @@ export function stopSpeech() {
  * Play a file; `done` fires once when it ends or fails. With no file (or muted) it waits
  * `silentMs` instead, so a subtitle-only line still stays up long enough to read.
  */
-export function playUrl(url: string | undefined, done?: () => void, silentMs = 0) {
+/** Play only part of a file: from `start` seconds, for `length` seconds, with a short fade out. */
+export interface Segment {
+  start: number;
+  length: number;
+}
+const FADE_S = 0.6;
+
+export function playUrl(
+  url: string | undefined,
+  done?: () => void,
+  silentMs = 0,
+  segment?: Segment,
+) {
   stopSpeech();
   let finished = false;
   const finish = () => {
@@ -177,6 +190,19 @@ export function playUrl(url: string | undefined, done?: () => void, silentMs = 0
   current = el;
   el.onended = finish;
   el.onerror = finish;
+  if (segment) {
+    // A song clip: jump to the good part, then fade out and stop after a few seconds.
+    const end = segment.start + segment.length;
+    el.currentTime = segment.start;
+    el.ontimeupdate = () => {
+      const left = end - el.currentTime;
+      if (left <= 0) {
+        el.ontimeupdate = null;
+        el.pause();
+        finish();
+      } else if (left < FADE_S) el.volume = volume * (left / FADE_S);
+    };
+  }
   el.play().catch(finish);
 }
 

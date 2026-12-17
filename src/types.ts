@@ -57,6 +57,10 @@ export interface Question {
   scene?: { sfx: string; nice: SceneLine[]; naughty: SceneLine[] };
   /** clip: file name inside src/assets/audio/clips */
   audio?: string;
+  /** clip: second of the song to start playing from (default 0, the intro) */
+  clipStart?: number;
+  /** clip: how many seconds to play (default 6) */
+  clipLength?: number;
   /** Set when choices are shuffled: the original index of each displayed choice (for per-choice audio). */
   choiceOrder?: number[];
 }

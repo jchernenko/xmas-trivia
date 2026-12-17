@@ -38,11 +38,20 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
     if (!q.prompt) fail(id, "missing prompt");
     if (q.type === "voice" && !q.script) fail(id, "voice question needs script");
     if (q.type === "clip" && !q.audio) fail(id, "clip question needs audio");
+    if (q.type === "clip" && q.clipStart !== undefined && !(q.clipStart >= 0))
+      fail(id, "clipStart must be seconds (0 or more)");
+    if (
+      q.type === "clip" &&
+      q.clipLength !== undefined &&
+      !(q.clipLength >= 2 && q.clipLength <= 20)
+    )
+      fail(id, "clipLength must be 2-20 seconds");
     if (q.type === "scene") {
       for (const mode of ["nice", "naughty"]) {
         const lines = q.scene?.[mode];
         if (!Array.isArray(lines) || !lines.length) fail(id, `scene needs ${mode} lines`);
-        else if (!lines.every(([who, text]) => ["santa", "elf"].includes(who) && text)) fail(id, `bad ${mode} line`);
+        else if (!lines.every(([who, text]) => ["santa", "elf"].includes(who) && text))
+          fail(id, `bad ${mode} line`);
       }
       if (!q.scene?.sfx) fail(id, "scene needs a sound-effect description");
     }
