@@ -216,8 +216,7 @@ export function Round({ category, questions, config, onDone, onQuit }: RoundProp
   // Keep playing: the clock picks up with the time it had left.
   const keepPlaying = () => {
     sfx.click();
-    if (Number.isFinite(deadline.current))
-      deadline.current += performance.now() - pausedAt.current;
+    if (Number.isFinite(deadline.current)) deadline.current += performance.now() - pausedAt.current;
     setConfirmQuit(false);
   };
   const quit = () => {
@@ -344,28 +343,39 @@ export function Round({ category, questions, config, onDone, onQuit }: RoundProp
         {announce && <Speech line={announce} />}
         <p className="prompt">{q.prompt}</p>
 
-        {audio && q.type !== "mc" && (
-          <div className="listen">
-            <span className={listening ? "speaker pulse" : "speaker"}>
-              {q.type === "scene" ? "🎭" : "📢"}
-            </span>
+        {/* Song clips: once answered, reveal the song (the question may only ask for the artist). */}
+        {phase === "feedback" && q.type === "clip" && q.clip ? (
+          <div className="listen song-reveal">
+            <span className="speaker">🎵</span>
             <span>
-              {q.type === "scene"
-                ? listening
-                  ? "The North Pole Players present…"
-                  : "Name that movie!"
-                : listening
-                  ? "Listen up…"
-                  : q.type === "clip"
-                    ? "Name that tune!"
-                    : ""}
+              <strong>{q.clip.title}</strong> · {q.clip.artist}
             </span>
-            {phase === "answering" && (
-              <button className="btn" onClick={() => playUrl(audio)}>
-                ↻ Replay
-              </button>
-            )}
           </div>
+        ) : (
+          audio &&
+          q.type !== "mc" && (
+            <div className="listen">
+              <span className={listening ? "speaker pulse" : "speaker"}>
+                {q.type === "scene" ? "🎭" : "📢"}
+              </span>
+              <span>
+                {q.type === "scene"
+                  ? listening
+                    ? "The North Pole Players present…"
+                    : "Name that movie!"
+                  : listening
+                    ? "Listen up…"
+                    : q.type === "clip"
+                      ? "Name that tune!"
+                      : ""}
+              </span>
+              {phase === "answering" && (
+                <button className="btn" onClick={() => playUrl(audio)}>
+                  ↻ Replay
+                </button>
+              )}
+            </div>
+          )
         )}
         {showScript && <blockquote className="notepad">{q.script}</blockquote>}
 

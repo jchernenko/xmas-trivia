@@ -446,8 +446,15 @@ body {
   background: var(--bad);
   color: #fff;
 }
+/* The other choices after answering: dimmed, but still readable from across the room. */
 .answer.dim {
-  opacity: 0.5;
+  opacity: 0.75;
+}
+.answer.dim:disabled {
+  color: #4a4a4a;
+}
+.song-reveal {
+  color: var(--ink);
 }
 .answer:disabled {
   text-shadow: none;
