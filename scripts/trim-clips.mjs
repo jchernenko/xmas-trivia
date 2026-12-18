@@ -7,7 +7,7 @@
 // another shared folder. Songs and clips are never committed (the repo is public).
 //
 //   1. Drop full songs into the songs folder. MP3, M4A, WAV or FLAC. Any name containing the song
-//      title works ("Natalie Imbruglia - Torn (Official).mp3"), or name it after its clip (torn.mp3).
+//      title works ("Natalie Imbruglia - Torn (Official).mp3"; "&" counts as "and"), or name it after its clip (torn.mp3).
 //   2. Run the script. New songs are cut to their intro (clip.start / clip.seconds on the question in
 //      src/data/questions/music.json, default 8 s from the start), faded and levelled so no song is
 //      louder than Santa. Change a question's timing and the next run recuts that clip by itself.
@@ -136,7 +136,12 @@ try {
 
 // Match each song file to a clip: any name containing the title. The longest title wins, so
 // "Stay (I Missed You)" beats a shorter title hidden inside it. The shared folder wins over songs/.
-const simple = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+// "&" counts as "and", so "Sex & Candy" matches "Sex and Candy".
+const simple = (s) =>
+  s
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]/g, "");
 const sources = new Map();
 for (const dir of songDirs) {
   for (const f of existsSync(dir) ? readdirSync(dir).filter((x) => SOURCE.test(x)) : []) {
