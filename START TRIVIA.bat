@@ -32,7 +32,11 @@ rem Name voices: the ElevenLabs key comes from Infisical (never stored in this f
 rem One-time setup on this PC: install the Infisical CLI, then run "infisical login" and
 rem "infisical init" in this folder. Change INFISICAL_ENV if your key is in another environment.
 set INFISICAL_ENV=prod
-where infisical >nul 2>&1 && if exist .infisical.json (
+rem "infisical init" writes .infisical.json (older CLI) or .infisical.yaml (newer CLI).
+set INFISICAL_LINKED=
+if exist .infisical.json set INFISICAL_LINKED=1
+if exist .infisical.yaml set INFISICAL_LINKED=1
+where infisical >nul 2>&1 && if defined INFISICAL_LINKED (
   echo Starting with name voices ^(Infisical, %INFISICAL_ENV%^)...
   start "Trivia server - leave this open" cmd /k infisical run --env=%INFISICAL_ENV% -- npm start
   goto started

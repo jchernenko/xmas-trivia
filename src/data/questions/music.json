@@ -1353,7 +1353,7 @@
     "id": "mus-103",
     "category": "music",
     "type": "clip",
-    "prompt": "Name that tune! This one's by *NSYNC. What's it called?",
+    "prompt": "Name that tune! This one's by N Sync. What's it called?",
     "choices": [
       "Merry Christmas, Happy Holidays",
       "Under My Tree",
