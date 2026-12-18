@@ -1105,38 +1105,38 @@
     }
   },
   {
-    "id": "mus-090",
+    "id": "mus-133",
     "category": "music",
     "type": "clip",
     "prompt": "Name that tune! Who sings this one?",
-    "choices": ["Sugar Ray", "Barenaked Ladies", "Fastball", "Smash Mouth"],
-    "answer": 3,
-    "fact": "All Star was in Mystery Men (1999) before it opened Shrek (2001).",
+    "choices": ["The Bloodhound Gang", "The Offspring", "Sublime", "Smash Mouth"],
+    "answer": 1,
+    "fact": "It's from Americana (1998) and pokes fun at a suburban kid trying way too hard to look tough.",
     "difficulty": "easy",
     "confidence": "high",
-    "song": "all-star",
-    "audio": "all-star.mp3",
+    "song": "pretty-fly",
+    "audio": "pretty-fly.mp3",
     "clip": {
-      "title": "All Star",
-      "artist": "Smash Mouth",
+      "title": "Pretty Fly (for a White Guy)",
+      "artist": "The Offspring",
       "start": 0
     }
   },
   {
-    "id": "mus-091",
+    "id": "mus-134",
     "category": "music",
     "type": "clip",
     "prompt": "Name that tune! Who sings this one?",
-    "choices": ["Aqua", "Eiffel 65", "Vengaboys", "Ace of Base"],
-    "answer": 0,
-    "fact": "Mattel sued over the song and lost. The judge's ruling ended: \"The parties are advised to chill.\"",
+    "choices": ["Third Eye Blind", "Matchbox 20", "Foo Fighters", "Live"],
+    "answer": 2,
+    "fact": "In the video, Tenacious D spike the plane's coffee, and the band members also play most of the passengers and crew.",
     "difficulty": "easy",
     "confidence": "high",
-    "song": "barbie-girl",
-    "audio": "barbie-girl.mp3",
+    "song": "learn-to-fly",
+    "audio": "learn-to-fly.mp3",
     "clip": {
-      "title": "Barbie Girl",
-      "artist": "Aqua",
+      "title": "Learn to Fly",
+      "artist": "Foo Fighters",
       "start": 0
     }
   },
@@ -1372,20 +1372,20 @@
     }
   },
   {
-    "id": "mus-104",
+    "id": "mus-135",
     "category": "music",
     "type": "clip",
-    "prompt": "Name that tune! Who performs this one?",
-    "choices": ["Gipsy Kings", "Los del Río", "Ricky Martin", "Lou Bega"],
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Bob Seger", "Tom Petty and the Heartbreakers", "John Mellencamp", "Bryan Adams"],
     "answer": 1,
-    "fact": "Los del Río were a Spanish duo in their 50s when the Bayside Boys remix made them famous.",
+    "fact": "It was a brand-new song on his 1993 Greatest Hits. Kim Basinger plays the corpse he takes home in the video.",
     "difficulty": "medium",
     "confidence": "high",
-    "song": "macarena",
-    "audio": "macarena.mp3",
+    "song": "mary-janes-last-dance",
+    "audio": "mary-janes-last-dance.mp3",
     "clip": {
-      "title": "Macarena",
-      "artist": "Los del Río",
+      "title": "Mary Jane's Last Dance",
+      "artist": "Tom Petty and the Heartbreakers",
       "start": 0
     }
   },
@@ -1394,12 +1394,7 @@
     "category": "music",
     "type": "clip",
     "prompt": "Name that tune! What's this song called?",
-    "choices": [
-      "Pump Up the Jam",
-      "Rhythm Is a Dancer",
-      "Gonna Make You Sweat",
-      "The Power"
-    ],
+    "choices": ["Pump Up the Jam", "Rhythm Is a Dancer", "Gonna Make You Sweat", "The Power"],
     "answer": 2,
     "fact": "The big \"Everybody dance now!\" voice is Martha Wash, who wasn't credited at first and sued to get her name on it.",
     "difficulty": "medium",
@@ -1548,38 +1543,38 @@
     }
   },
   {
-    "id": "mus-113",
+    "id": "mus-136",
     "category": "music",
     "type": "clip",
     "prompt": "Name that tune! Who sings this one?",
-    "choices": ["Better Than Ezra", "Harvey Danger", "Barenaked Ladies", "Fastball"],
+    "choices": ["Incubus", "311", "Red Hot Chili Peppers", "Sublime"],
     "answer": 2,
-    "fact": "It was their only US No. 1, and it really is about one week since a fight.",
+    "fact": "The first single from Californication (1999), with guitarist John Frusciante back in the band. It won the Grammy for Best Rock Song.",
     "difficulty": "medium",
     "confidence": "high",
-    "song": "one-week",
-    "audio": "one-week.mp3",
+    "song": "scar-tissue",
+    "audio": "scar-tissue.mp3",
     "clip": {
-      "title": "One Week",
-      "artist": "Barenaked Ladies",
+      "title": "Scar Tissue",
+      "artist": "Red Hot Chili Peppers",
       "start": 0
     }
   },
   {
-    "id": "mus-114",
+    "id": "mus-137",
     "category": "music",
     "type": "clip",
-    "prompt": "Name that tune! What's this song called?",
-    "choices": ["Secret Smile", "Sex and Candy", "The Freshmen", "Closing Time"],
-    "answer": 3,
-    "fact": "Singer Dan Wilson has said it's partly about his daughter being born.",
+    "prompt": "Name that tune! What's this Weezer song called?",
+    "choices": ["Undone (The Sweater Song)", "El Scorcho", "Say It Ain't So", "The Good Life"],
+    "answer": 2,
+    "fact": "It's from the 1994 Blue Album. Rivers Cuomo wrote it after finding beer in the fridge brought back his family's history with drinking.",
     "difficulty": "medium",
     "confidence": "high",
-    "song": "closing-time",
-    "audio": "closing-time.mp3",
+    "song": "say-it-aint-so",
+    "audio": "say-it-aint-so.mp3",
     "clip": {
-      "title": "Closing Time",
-      "artist": "Semisonic",
+      "title": "Say It Ain't So",
+      "artist": "Weezer",
       "start": 0
     }
   },
@@ -1602,20 +1597,20 @@
     }
   },
   {
-    "id": "mus-116",
+    "id": "mus-138",
     "category": "music",
     "type": "clip",
-    "prompt": "Name that tune! Who sings this one?",
-    "choices": ["Smash Mouth", "Sugar Ray", "Sublime", "311"],
-    "answer": 1,
-    "fact": "Reggae artist Super Cat is on it. Before Fly, Sugar Ray was a much heavier band.",
+    "prompt": "Name that tune! Who performs this one?",
+    "choices": ["Megadeth", "Pantera", "Godsmack", "Metallica"],
+    "answer": 3,
+    "fact": "It opens their 1997 album ReLoad, and it's still a sports-arena favourite.",
     "difficulty": "medium",
     "confidence": "high",
-    "song": "fly",
-    "audio": "fly.mp3",
+    "song": "fuel",
+    "audio": "fuel.mp3",
     "clip": {
-      "title": "Fly",
-      "artist": "Sugar Ray",
+      "title": "Fuel",
+      "artist": "Metallica",
       "start": 0
     }
   },
@@ -1643,20 +1638,25 @@
     }
   },
   {
-    "id": "mus-118",
+    "id": "mus-139",
     "category": "music",
     "type": "clip",
-    "prompt": "Name that tune! Who sings this one?",
-    "choices": ["Sugar Ray", "Smash Mouth", "Vengaboys", "Len"],
-    "answer": 3,
-    "fact": "Len was a Canadian brother-and-sister act. The song samples Andrea True Connection's \"More, More, More\".",
+    "prompt": "Name that tune! What's this Offspring song called?",
+    "choices": [
+      "Self Esteem",
+      "Come Out and Play",
+      "The Kids Aren't Alright",
+      "Why Don't You Get a Job?"
+    ],
+    "answer": 2,
+    "fact": "The title flips The Who's \"The Kids Are Alright\". Dexter Holland wrote it about kids from his old neighbourhood whose lives went wrong.",
     "difficulty": "hard",
     "confidence": "high",
-    "song": "steal-my-sunshine",
-    "audio": "steal-my-sunshine.mp3",
+    "song": "kids-arent-alright",
+    "audio": "kids-arent-alright.mp3",
     "clip": {
-      "title": "Steal My Sunshine",
-      "artist": "Len",
+      "title": "The Kids Aren't Alright",
+      "artist": "The Offspring",
       "start": 0
     }
   },
@@ -1715,25 +1715,20 @@
     }
   },
   {
-    "id": "mus-122",
+    "id": "mus-140",
     "category": "music",
     "type": "clip",
-    "prompt": "Name that tune! Which movie is this song from?",
-    "choices": [
-      "Home Alone",
-      "The Santa Clause",
-      "Jingle All the Way",
-      "Home Alone 2: Lost in New York"
-    ],
-    "answer": 3,
-    "fact": "Members of Bruce Springsteen's E Street Band play on it.",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Weezer", "Fountains of Wayne", "Foo Fighters", "Toad the Wet Sprocket"],
+    "answer": 2,
+    "fact": "The video spoofs Mentos ads. Fans threw so many Mentos on stage that the band stopped playing it for years.",
     "difficulty": "hard",
     "confidence": "high",
-    "song": "all-alone-on-christmas",
-    "audio": "all-alone-on-christmas.mp3",
+    "song": "big-me",
+    "audio": "big-me.mp3",
     "clip": {
-      "title": "All Alone on Christmas",
-      "artist": "Darlene Love",
+      "title": "Big Me",
+      "artist": "Foo Fighters",
       "start": 0
     }
   },
@@ -1851,43 +1846,38 @@
     }
   },
   {
-    "id": "mus-129",
+    "id": "mus-141",
     "category": "music",
     "type": "clip",
-    "prompt": "Name that tune! Who sings this one?",
-    "choices": ["All-4-One", "Jodeci", "Boyz II Men", "Color Me Badd"],
-    "answer": 2,
-    "fact": "It isn't the old standard: it's an original song from their 1993 album Christmas Interpretations, with Brian McKnight.",
+    "prompt": "Name that tune! Who performs this one?",
+    "choices": ["Marilyn Manson", "Ministry", "Filter", "Nine Inch Nails"],
+    "answer": 3,
+    "fact": "It was written for David Lynch's Lost Highway (1997). They barely played it live until 2009.",
     "difficulty": "hard",
-    "confidence": "check",
-    "song": "let-it-snow",
-    "audio": "let-it-snow.mp3",
+    "confidence": "high",
+    "song": "the-perfect-drug",
+    "audio": "the-perfect-drug.mp3",
     "clip": {
-      "title": "Let It Snow",
-      "artist": "Boyz II Men",
+      "title": "The Perfect Drug",
+      "artist": "Nine Inch Nails",
       "start": 0
     }
   },
   {
-    "id": "mus-130",
+    "id": "mus-142",
     "category": "music",
     "type": "clip",
-    "prompt": "Name that tune! Which movie is this song from?",
-    "choices": [
-      "A Muppet Family Christmas",
-      "Scrooged",
-      "Ernest Saves Christmas",
-      "The Muppet Christmas Carol"
-    ],
-    "answer": 3,
-    "fact": "It's sung by the Ghost of Christmas Present. Paul Williams wrote the songs for the film.",
+    "prompt": "Name that tune! Which movie is this Red Hot Chili Peppers song from?",
+    "choices": ["Wayne's World 2", "Coneheads", "So I Married an Axe Murderer", "Airheads"],
+    "answer": 1,
+    "fact": "A leftover from the Blood Sugar Sex Magik sessions, it came out on the Coneheads soundtrack in 1993.",
     "difficulty": "hard",
     "confidence": "high",
-    "song": "it-feels-like-christmas",
-    "audio": "it-feels-like-christmas.mp3",
+    "song": "soul-to-squeeze",
+    "audio": "soul-to-squeeze.mp3",
     "clip": {
-      "title": "It Feels Like Christmas",
-      "artist": "The Muppet Christmas Carol",
+      "title": "Soul to Squeeze",
+      "artist": "Red Hot Chili Peppers",
       "start": 0
     }
   },
