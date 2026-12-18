@@ -5,11 +5,12 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer } from "./index.mjs";
+import { findMusicDir } from "./music-dir.mjs";
 
 const here = fileURLToPath(new URL("..", import.meta.url));
 const port = Number(process.env.PORT ?? 4173);
 const dataDir = process.env.DATA_DIR ?? join(here, "data");
-const musicDir = process.env.MUSIC_DIR ?? join(here, "music");
+const musicDir = findMusicDir(process.env, join(here, "music"));
 const config = JSON.parse(readFileSync(join(here, "scripts/audio-config.json"), "utf8"));
 const apiKey = process.env.ELEVENLABS_API_KEY;
 
