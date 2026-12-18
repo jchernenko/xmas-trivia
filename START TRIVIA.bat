@@ -24,6 +24,10 @@ if defined LOCK_BEFORE if not "%LOCK_BEFORE%"=="%LOCK_AFTER%" (echo The update n
 
 if not exist node_modules (echo First run: installing... & call npm ci || (pause & exit /b 1))
 
+rem "Name that tune" clips: copy the latest from OneDrive\Xmas Trivia Songs\clips (skipped quietly
+rem if OneDrive isn't here). Songs aren't in GitHub, so this is how the kiosk gets them.
+node scripts\trim-clips.mjs --copy-only
+
 rem Name voices: the ElevenLabs key comes from Infisical (never stored in this folder).
 rem One-time setup on this PC: install the Infisical CLI, then run "infisical login" and
 rem "infisical init" in this folder. Change INFISICAL_ENV if your key is in another environment.

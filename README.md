@@ -24,18 +24,20 @@ Other scripts:
 | `npm run audio:quips` | Question-specific Santa/elf quips (`src/data/quips.json`) → `src/assets/audio/host/` |
 | `npm run audio:scenes` | Record and mix the movie scenes (needs ffmpeg) → `src/assets/audio/scene/` |
 | `npm run audio:questions` | MC Jingles reads every question → `src/assets/audio/prompt/`; comic voices read Music "voice" scripts → `src/assets/audio/voice/` |
-| `npm run audio:clips` | Cut your songs in `songs/` into "Name that tune" intros (needs ffmpeg) → `src/assets/audio/clips/`, and list the songs still missing |
+| `npm run audio:clips` | "Name that tune": cut new songs from `OneDrive\Xmas Trivia Songs` into intros (needs ffmpeg), copy all clips into the game, list the songs still missing |
 
 Audio scripts skip files that already exist, so re-running only pays for new lines. Delete a file to regenerate it.
 
 ## Content
 
 - **Questions:** `src/data/questions/<category>.json`. Types: `mc` (multiple choice), `voice` (AI voice reads `script`; shown as text if no recording), `clip` (song intro from `src/assets/audio/clips/<audio>`; skipped until the file exists), `scene` (see below). Questions about the same song share a `song` key, and a round never asks about the same song twice.
-- **🎵 Name that tune:** 50 Music questions (`type: "clip"`) play an 8-second song intro after MC Jingles asks the question (his lines record with `npm run audio:questions`; until then the prompt just shows on screen): name the song, the artist, the movie it's from, or what it samples. At most 3 per round. The repo is public, so the songs aren't in Git:
-  1. Put your full songs in a `songs/` folder in the game folder (MP3, M4A, WAV or FLAC). Any filename containing the song title works, e.g. `Natalie Imbruglia - Torn (Official Video).mp3`, or name it after the clip (`torn.mp3`).
-  2. Install ffmpeg once (`winget install Gyan.FFmpeg`), then run `npm run audio:clips`. It cuts, fades and levels each intro into `src/assets/audio/clips/` and lists every song still missing, with title and artist.
-  3. To start a clip later in the song (say, at the chorus), set `clip.start` (seconds) on its question in `music.json`, and `clip.seconds` for a length other than 8. Delete that clip and run the script again.
-  4. Copy `src/assets/audio/clips/` to the kiosk PC (or do steps 1–2 there). A question whose clip is missing is simply skipped.
+- **🎵 Name that tune:** 50 Music questions (`type: "clip"`) play an 8-second song intro after MC Jingles asks the question (his lines record with `npm run audio:questions`; until then the prompt just shows on screen): name the song, the artist, the movie it's from, or what it samples. At most 3 per round. The repo is public, so songs never go in Git. They live in **OneDrive**, so every computer signed into it (laptop, PC, kiosk) shares them:
+  1. Drop full songs into `OneDrive\Xmas Trivia Songs\songs` (MP3, M4A, WAV or FLAC). Any filename containing the song title works, e.g. `Natalie Imbruglia - Torn (Official Video).mp3`.
+  2. Run `npm run audio:clips` (cutting needs ffmpeg: `winget install Gyan.FFmpeg`). It cuts, fades and levels each new intro into `OneDrive\Xmas Trivia Songs\clips`, copies every clip into the game (`src/assets/audio/clips/`), and lists the songs still missing, with title and artist.
+  3. Timing: set `clip.start` (seconds into the song) and `clip.seconds` (length, default 8) on the question in `music.json`. The next run recuts any clip whose timing changed (`clips.json` in the clips folder records how each was cut).
+  4. On another computer, `npm run audio:clips` just copies the clips in (no ffmpeg needed unless there's something to cut). `START TRIVIA.bat` does that copy on every start. On the kiosk, right-click the `Xmas Trivia Songs` folder → **Always keep on this device**, so it works offline.
+
+  Without OneDrive, a `songs/` folder in the game folder works the same way (set `TRIVIA_SONGS_HOME` to use another shared folder). A question whose clip is missing is simply skipped.
 - **Hosts:** Santa opens each round, interjects (3-in-a-row streak, 3 wrong in a row, halfway) and gives the nice/naughty verdict. His elf MC Jingles reads every question and reacts to answers. Their lines are in `src/data/lines.json`; every line is also shown as a subtitle, which is the fallback when a recording is missing.
 - **🎭 Movie scenes:** Santa and MC Jingles ("the North Pole Players") act out famous movie scenes in their own words, never the real scripts, over a sound-effect bed; players name the movie. Each has a Nice and a Naughty take, stored on the question (`type: "scene"`). At most 2 per round. A scene only appears once recorded with `npm run audio:scenes`, which needs **ffmpeg** installed to mix the voices and sound bed.
 - **Quips:** 38 questions have their own joke (a Nice and a Naughty version) in `src/data/quips.json`. It plays right after the answer, in place of the usual reaction. Record with `npm run audio:quips`.
@@ -63,10 +65,11 @@ Audio scripts skip files that already exist, so re-running only pays for new lin
 ## At the party (Windows 10 kiosk)
 
 1. Install Node 22 on the PC and copy the repo over.
-2. **Set your own admin PIN** (the default, 1225, is easy to guess): create a file named `.env.local` in the project folder containing one line, `VITE_ADMIN_PIN=` followed by your 4 digits. It's read when the game is built and never committed.
-3. Double-click **`START TRIVIA.bat`**. If the folder is a Git clone and the PC is online, it first pulls the latest version from GitHub (and reinstalls packages if they changed). Offline, or with local edits, it skips that and uses what's there. The first time, it installs everything. Then it starts the game server in its own window (leave it open) and opens Edge full screen on the game.
+2. **Song clips:** sign into OneDrive on the kiosk and set the `Xmas Trivia Songs` folder to **Always keep on this device** (right-click it). `START TRIVIA.bat` copies the clips into the game on every start.
+3. **Set your own admin PIN** (the default, 1225, is easy to guess): create a file named `.env.local` in the project folder containing one line, `VITE_ADMIN_PIN=` followed by your 4 digits. It's read when the game is built and never committed.
+4. Double-click **`START TRIVIA.bat`**. If the folder is a Git clone and the PC is online, it first pulls the latest version from GitHub (and reinstalls packages if they changed). Offline, or with local edits, it skips that and uses what's there. The first time, it installs everything. Then it starts the game server in its own window (leave it open) and opens Edge full screen on the game.
    - Manual alternative: `npm start`, then `msedge --kiosk http://localhost:4173 --edge-kiosk-type=fullscreen --autoplay-policy=no-user-gesture-required`.
-4. Quit with a keyboard: Alt+F4 closes Edge, then close the server window.
+5. Quit with a keyboard: Alt+F4 closes Edge, then close the server window.
 
 **Before guests arrive:** test as much as you like, then open the admin panel and use **🗑️ Reset scores** (it asks to confirm, and keeps a dated backup of what it wiped).
 
