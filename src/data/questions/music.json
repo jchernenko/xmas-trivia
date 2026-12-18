@@ -1101,7 +1101,7 @@
     "clip": {
       "title": "All the Small Things",
       "artist": "Blink-182",
-      "start": 0
+      "start": 88
     }
   },
   {
@@ -1119,7 +1119,7 @@
     "clip": {
       "title": "Pretty Fly (for a White Guy)",
       "artist": "The Offspring",
-      "start": 0
+      "start": 34
     }
   },
   {
@@ -1137,7 +1137,7 @@
     "clip": {
       "title": "Learn to Fly",
       "artist": "Foo Fighters",
-      "start": 0
+      "start": 31
     }
   },
   {
@@ -1155,7 +1155,7 @@
     "clip": {
       "title": "Mambo No. 5",
       "artist": "Lou Bega",
-      "start": 0
+      "start": 8
     }
   },
   {
@@ -1173,7 +1173,7 @@
     "clip": {
       "title": "Space Jam",
       "artist": "Quad City DJ's",
-      "start": 0
+      "start": 22
     }
   },
   {
@@ -1232,21 +1232,22 @@
     }
   },
   {
-    "id": "mus-097",
+    "id": "mus-145",
     "category": "music",
     "type": "clip",
     "prompt": "Name that tune! Who sings this one?",
-    "choices": ["Matchbox 20", "Marcy Playground", "Third Eye Blind", "Tonic"],
-    "answer": 2,
-    "fact": "Behind the sunny \"doo doo doo\" chorus, the lyrics are about crystal meth.",
-    "difficulty": "medium",
+    "choices": ["Semisonic", "Eve 6", "Local H", "Marcy Playground"],
+    "answer": 3,
+    "fact": "It was the band's only big hit, spending weeks at No. 1 on Billboard's Modern Rock chart in 1998.",
+    "difficulty": "hard",
     "confidence": "high",
-    "song": "semi-charmed-life",
-    "audio": "semi-charmed-life.mp3",
+    "song": "sex-and-candy",
+    "audio": "sex-and-candy.mp3",
     "clip": {
-      "title": "Semi-Charmed Life",
-      "artist": "Third Eye Blind",
-      "start": 0
+      "title": "Sex and Candy",
+      "artist": "Marcy Playground",
+      "start": 42,
+      "seconds": 10
     }
   },
   {
@@ -1503,7 +1504,7 @@
     "clip": {
       "title": "Mo Money Mo Problems",
       "artist": "The Notorious B.I.G.",
-      "start": 0
+      "start": 47
     }
   },
   {
@@ -1521,7 +1522,7 @@
     "clip": {
       "title": "Kiss from a Rose",
       "artist": "Seal",
-      "start": 0
+      "start": 76
     }
   },
   {
@@ -1539,7 +1540,7 @@
     "clip": {
       "title": "Informer",
       "artist": "Snow",
-      "start": 0
+      "start": 47
     }
   },
   {
@@ -1575,7 +1576,8 @@
     "clip": {
       "title": "Say It Ain't So",
       "artist": "Weezer",
-      "start": 0
+      "start": 125,
+      "seconds": 10
     }
   },
   {
@@ -1611,7 +1613,7 @@
     "clip": {
       "title": "Fuel",
       "artist": "Metallica",
-      "start": 0
+      "start": 60
     }
   },
   {
@@ -1634,7 +1636,7 @@
     "clip": {
       "title": "Everybody (Backstreet's Back)",
       "artist": "Backstreet Boys",
-      "start": 0
+      "start": 141
     }
   },
   {
@@ -1657,7 +1659,8 @@
     "clip": {
       "title": "The Kids Aren't Alright",
       "artist": "The Offspring",
-      "start": 0
+      "start": 55,
+      "seconds": 10
     }
   },
   {
@@ -1675,7 +1678,7 @@
     "clip": {
       "title": "Flagpole Sitta",
       "artist": "Harvey Danger",
-      "start": 0
+      "start": 41
     }
   },
   {
@@ -1693,7 +1696,7 @@
     "clip": {
       "title": "The Way",
       "artist": "Fastball",
-      "start": 0
+      "start": 80
     }
   },
   {
@@ -1729,25 +1732,26 @@
     "clip": {
       "title": "Big Me",
       "artist": "Foo Fighters",
-      "start": 0
+      "start": 10,
+      "seconds": 10
     }
   },
   {
-    "id": "mus-123",
+    "id": "mus-143",
     "category": "music",
     "type": "clip",
     "prompt": "Name that tune! Who sings this one?",
-    "choices": ["The Smashing Pumpkins", "Pearl Jam", "Stone Temple Pilots", "Weezer"],
-    "answer": 0,
-    "fact": "It's from A Very Special Christmas 3 (1997), a charity album for the Special Olympics.",
+    "choices": ["Toni Braxton", "Mariah Carey", "Celine Dion", "Whitney Houston"],
+    "answer": 2,
+    "fact": "Jim Steinman, who wrote Meat Loaf's biggest hits, wrote it. Meat Loaf finally recorded his own version in 2006.",
     "difficulty": "hard",
     "confidence": "high",
-    "song": "christmastime",
-    "audio": "christmastime.mp3",
+    "song": "its-all-coming-back",
+    "audio": "its-all-coming-back.mp3",
     "clip": {
-      "title": "Christmastime",
-      "artist": "The Smashing Pumpkins",
-      "start": 0
+      "title": "It's All Coming Back to Me Now",
+      "artist": "Celine Dion",
+      "start": 153
     }
   },
   {
@@ -1770,7 +1774,8 @@
     "clip": {
       "title": "Christmas Eve/Sarajevo 12/24",
       "artist": "Trans-Siberian Orchestra",
-      "start": 0
+      "start": 62,
+      "seconds": 10
     }
   },
   {
@@ -1788,24 +1793,24 @@
     "clip": {
       "title": "Here Comes the Hotstepper",
       "artist": "Ini Kamoze",
-      "start": 0
+      "start": 3
     }
   },
   {
-    "id": "mus-126",
+    "id": "mus-144",
     "category": "music",
     "type": "clip",
     "prompt": "Name that tune! Who sings this one?",
-    "choices": ["Jewel", "Paula Cole", "Natalie Merchant", "Lisa Loeb"],
-    "answer": 3,
-    "fact": "Lisa Loeb hit No. 1 without a record deal, and Ethan Hawke directed the video.",
+    "choices": ["Faith Hill", "Shania Twain", "LeAnn Rimes", "Martina McBride"],
+    "answer": 1,
+    "fact": "It was her first No. 1 on the country chart, from The Woman in Me (1995). Her husband at the time, Mutt Lange, produced it. He'd also produced AC/DC and Def Leppard.",
     "difficulty": "hard",
-    "confidence": "check",
-    "song": "stay",
-    "audio": "stay.mp3",
+    "confidence": "high",
+    "song": "any-man-of-mine",
+    "audio": "any-man-of-mine.mp3",
     "clip": {
-      "title": "Stay (I Missed You)",
-      "artist": "Lisa Loeb",
+      "title": "Any Man of Mine",
+      "artist": "Shania Twain",
       "start": 0
     }
   },
@@ -1824,7 +1829,8 @@
     "clip": {
       "title": "Bailamos",
       "artist": "Enrique Iglesias",
-      "start": 0
+      "start": 42,
+      "seconds": 10
     }
   },
   {
@@ -1842,7 +1848,7 @@
     "clip": {
       "title": "I Won't Be Home for Christmas",
       "artist": "Blink-182",
-      "start": 0
+      "start": 72
     }
   },
   {
@@ -1860,7 +1866,7 @@
     "clip": {
       "title": "The Perfect Drug",
       "artist": "Nine Inch Nails",
-      "start": 0
+      "start": 25
     }
   },
   {
@@ -1878,7 +1884,7 @@
     "clip": {
       "title": "Soul to Squeeze",
       "artist": "Red Hot Chili Peppers",
-      "start": 0
+      "start": 68
     }
   },
   {
@@ -1896,7 +1902,7 @@
     "clip": {
       "title": "Good Vibrations",
       "artist": "Marky Mark and the Funky Bunch",
-      "start": 0
+      "start": 48
     }
   },
   {
@@ -1914,7 +1920,8 @@
     "clip": {
       "title": "It Must Have Been Love",
       "artist": "Roxette",
-      "start": 0
+      "start": 53,
+      "seconds": 10
     }
   }
 ]
