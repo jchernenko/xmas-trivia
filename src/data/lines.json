@@ -4,7 +4,7 @@
       "Ho ho ho! Welcome to the North Pole's most radical trivia game! I'm busy checking my list, so here's my head elf. Give it up for... M C Jingles!",
       "Ho ho ho! Fifteen questions stand between you and the nice list. And reading them to you, straight from the workshop... my main elf, M C Jingles!",
       "Well, well, well. Another challenger! Ho ho ho! Jingles, get out here, buddy. Show 'em how we do trivia at the North Pole!",
-      "Ho ho ho! Mrs. Claus says I'm not allowed to host anymore after the Tickle Me Elmo incident. So here's M C Jingles!"
+      "Ho ho ho! Mrs. Claus says I'm not allowed to host anymore after the Tickle Me Elmo incident. <break time=\"0.8s\" /> So here's M C Jingles!"
     ],
     "midway": [
       "Ho ho ho! Halfway there. I'm making a list, and I'm checking it twice.",
@@ -14,12 +14,12 @@
     "streak": [
       "Ho ho ho! Three in a row! Somebody's going on the nice list!",
       "Now that's what I call a Christmas miracle! Keep it rolling!",
-      "Ho ho ho! You're on fire! Not the chimney kind, the good kind."
+      "Ho ho ho! You're on fire! <break time=\"0.6s\" /> Not the chimney kind, the good kind."
     ],
     "cold": [
       "Coal. I'm just saying... coal.",
       "Ho ho... oh no. Three wrong in a row. The reindeer are embarrassed for you.",
-      "Hmm. I'm moving you to the 'needs improvement' list. That's a real list."
+      "Hmm. I'm moving you to the 'needs improvement' list. <break time=\"0.8s\" /> That's a real list."
     ],
     "nice": [
       "Ho ho ho! That was totally awesome! You're going straight to the top of the nice list. Put your name on the board!",
@@ -95,7 +95,7 @@
     "heckle": [
       "Hey you! Yeah, you with the eggnog! Think you can beat the champ? Come prove it!",
       "Psst! Over here! Ten bucks says you can't name Kevin's mean older brother.",
-      "This trivia isn't going to play itself, people! Well... technically it could. But that's sad.",
+      "This trivia isn't going to play itself, people! Well... technically it could. <break time=\"0.8s\" /> But that's sad.",
       "Attention party people! The high score is up for grabs! Step right up!",
       "Kids! Come play Kids' Corner! Santa's watching, and he loves smart cookies!",
       "Is this thing on? Hello? Anybody remember the nineties? Come show me!",

@@ -10,6 +10,9 @@ interface TaskbarProps {
   muted: boolean;
   onVolume: (v: number) => void;
   onMute: (m: boolean) => void;
+  /** Background music on/off (same switch as the admin panel's). */
+  music: boolean;
+  onMusic: (on: boolean) => void;
 }
 
 const speakerIcon = (volume: number, muted: boolean) =>
@@ -98,6 +101,18 @@ export function Taskbar(props: TaskbarProps) {
               }}
             />
             Mute
+          </label>
+          <label className="volume-mute">
+            <input
+              id="volume-music"
+              type="checkbox"
+              checked={props.music}
+              onChange={(e) => {
+                props.onMusic(e.target.checked);
+                keepOpen();
+              }}
+            />
+            Music
           </label>
         </div>
       )}

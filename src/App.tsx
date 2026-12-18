@@ -46,7 +46,8 @@ import {
   type Line,
 } from "./audio/media";
 import { verdictFor } from "./game/host";
-import { refreshMusicVolume } from "./audio/music";
+import { refreshMusicVolume, startMusic, stopMusic } from "./audio/music";
+import { musicPlaysOn } from "./audio/musicScreens";
 import { sfx } from "./audio/sfx";
 import { Admin } from "./screens/Admin";
 import { Ceremony } from "./screens/Ceremony";
@@ -98,6 +99,10 @@ export function App() {
     refreshMusicVolume();
   }, [muted]);
   const [musicOn, setMusicOn] = useState(() => loadMusicOn());
+  const toggleMusic = (on: boolean) => {
+    saveMusicOn(on);
+    setMusicOn(on);
+  };
   const [volume, setVolumeState] = useState(() => loadVolume());
   useEffect(() => setVolume(volume), [volume]);
 
@@ -129,6 +134,13 @@ export function App() {
     setKids(false);
     setScreen({ name: "attract" });
   }, []);
+
+  // Background music plays on the scoreboard and the menus, and fades out when a round starts.
+  const musicWanted = musicOn && musicPlaysOn(screen.name);
+  useEffect(() => {
+    if (musicWanted) void startMusic();
+    else stopMusic();
+  }, [musicWanted]);
 
   // Idle reset (not in admin, so the host can take their time there).
   useEffect(() => {
@@ -192,7 +204,6 @@ export function App() {
             onPlay={goPick}
             onKids={goKids}
             heckles={heckles}
-            music={musicOn}
           />
         )}
         {screen.name === "kids" && (
@@ -295,10 +306,7 @@ export function App() {
               void resetRemoteScores();
             }}
             music={musicOn}
-            onToggleMusic={() => {
-              saveMusicOn(!musicOn);
-              setMusicOn(!musicOn);
-            }}
+            onToggleMusic={() => toggleMusic(!musicOn)}
             heckles={heckles}
             onToggleHeckles={() => {
               saveHeckles(!heckles);
@@ -331,6 +339,8 @@ export function App() {
           setMutedState(m);
         }}
         naughty={naughty}
+        music={musicOn}
+        onMusic={toggleMusic}
       />
     </div>
   );

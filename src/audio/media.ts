@@ -51,6 +51,14 @@ export interface Line {
   url?: string;
 }
 
+/** Lines can hold the voice's pause markers (`<break time="0.8s" />`) for comic timing. They
+ *  shape the recording only; the on-screen subtitle drops them. */
+export const subtitle = (text: string) =>
+  text
+    .replace(/\s*<break\b[^>]*\/>\s*/g, " ")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+
 export function pickLine(speaker: "santa", kind: SantaKind): Line;
 export function pickLine(speaker: "elf", kind: ElfKind): Line;
 export function pickLine(speaker: Speaker, kind: string): Line {
@@ -62,7 +70,7 @@ export function pickLine(speaker: Speaker, kind: string): Line {
   const i = Math.floor(Math.random() * texts.length);
   return withSpeaker({
     speaker,
-    text: texts[i],
+    text: subtitle(texts[i]),
     url: byPath.get(`host/${prefix}${speaker}-${kind}-${i + 1}.mp3`),
   });
 }
@@ -88,7 +96,7 @@ export function quipFor(questionId: string): Line | undefined {
   const mode = naughty ? "naughty" : "nice";
   return withSpeaker({
     speaker: q.speaker,
-    text: q[mode],
+    text: subtitle(q[mode]),
     url: byPath.get(`host/quip-${questionId}-${mode}.mp3`),
   });
 }
@@ -99,7 +107,7 @@ export function ceremonyLine(mode: "nice" | "naughty", key: string): Line | unde
   if (!text) return undefined;
   return withSpeaker({
     speaker: "santa" as Speaker,
-    text,
+    text: subtitle(text),
     url: byPath.get(`host/ceremony-${mode}-${key}.mp3`),
   });
 }
@@ -141,6 +149,20 @@ export const isMuted = () => muted;
 // One shared element for anything spoken or played, so lines never talk over each other.
 let current: HTMLAudioElement | null = null;
 
+/** Whether a voice line is playing out loud, so the background music can dip under it. */
+let speaking = false;
+const speakingListeners = new Set<(on: boolean) => void>();
+function setSpeaking(on: boolean) {
+  if (on === speaking) return;
+  speaking = on;
+  for (const fn of speakingListeners) fn(on);
+}
+/** Get told when a voice line starts and stops playing (the music player uses this). */
+export function onSpeaking(fn: (on: boolean) => void) {
+  speakingListeners.add(fn);
+  return () => speakingListeners.delete(fn);
+}
+
 export function stopSpeech() {
   if (current) {
     current.onended = null;
@@ -148,6 +170,7 @@ export function stopSpeech() {
     current.pause();
     current = null;
   }
+  setSpeaking(false);
 }
 
 /**
@@ -175,9 +198,14 @@ export function playUrl(url: string | undefined, done?: () => void, silentMs = 0
   el.volume = volume;
   el.preservesPitch = true;
   current = el;
-  el.onended = finish;
-  el.onerror = finish;
-  el.play().catch(finish);
+  const ended = () => {
+    if (current === el) setSpeaking(false);
+    finish();
+  };
+  el.onended = ended;
+  el.onerror = ended;
+  setSpeaking(true);
+  el.play().catch(ended);
 }
 
 /** Reading time for a subtitle-only line. */

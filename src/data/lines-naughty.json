@@ -9,16 +9,16 @@
     "midway": [
       "Halfway there! Santa's halfway through his flask, too. Coincidence? Nope.",
       "Halfway done. I've seen reindeer with better aim, and Blitzen is legally blind.",
-      "Ho ho ho, you're doing great, sweetie. Santa's watching. Santa's always watching. That's the creepy part of the job."
+      "Ho ho ho, you're doing great, sweetie. Santa's watching. Santa's always watching. <break time=\"0.8s\" /> That's the creepy part of the job."
     ],
     "streak": [
-      "Three in a row! You're hotter than Mrs. Claus after a hot toddy. Don't tell her I said that.",
+      "Three in a row! You're hotter than Mrs. Claus after a hot toddy. <break time=\"0.7s\" /> Don't tell her I said that.",
       "Ho ho ho! Look at you go! Santa might have to come down YOUR chimney tonight.",
       "Holy shit, a streak! You just went from the naughty list to the naughty-but-talented list."
     ],
     "cold": [
       "Three wrong in a row? Even Rudolph isn't that lit. Put the drink down, champ.",
-      "Coal. A big ol' lump of coal. And honestly? You'd probably screw that up too.",
+      "Coal. A big ol' lump of coal. And honestly? <break time=\"0.7s\" /> You'd probably screw that up too.",
       "Ho ho... no. That was painful. Santa needs another eggnog after that one."
     ],
     "nice": [
@@ -58,7 +58,7 @@
       "Nailed it! First thing you've nailed all year, I bet.",
       "Cheers to you, you drunk little encyclopedia!",
       "Right! Mrs. Claus is impressed. Santa, not so much.",
-      "Oh hell yeah, big brain energy! Take your pants off. Kidding! ...Mostly."
+      "Oh hell yeah, big brain energy! Take your pants off. <break time=\"0.8s\" /> Kidding! <break time=\"0.6s\" /> ...Mostly."
     ],
     "wrong": [
       "As if! Put the drink down, dude.",

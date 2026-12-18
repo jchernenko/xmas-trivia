@@ -1,11 +1,12 @@
-import { getVolume, isMuted, onVolume } from "./media";
+import { getVolume, isMuted, onSpeaking, onVolume } from "./media";
 
 /**
- * Background music for the scoreboard: the songs in the kiosk's `music` folder, shuffled and
- * looped. Plays quietly under everything, dips while MC Jingles heckles, fades out when a game
- * starts. If there's no music folder (or no server), it simply stays silent.
+ * Background music for the scoreboard and menus: the songs in the music folder, shuffled and
+ * looped. Plays quietly, dips whenever Santa or MC Jingles talks, fades out when a game starts.
+ * If there's no music folder (or no server), it simply stays silent.
  */
-const MUSIC_LEVEL = 0.35;
+/** Background level: well under the voices (their full volume is 1). */
+const MUSIC_LEVEL = 0.18;
 const DUCKED = 0.3;
 
 let el: HTMLAudioElement | null = null;
@@ -19,6 +20,21 @@ const level = () => (isMuted() ? 0 : MUSIC_LEVEL * getVolume() * (ducked ? DUCKE
 onVolume(() => {
   if (el && !fade) el.volume = level();
 });
+onSpeaking((on) => duckMusic(on));
+
+/** Browsers block sound until the first tap (the kiosk's Edge is started with autoplay allowed).
+ *  If play is refused, try again on the next tap. */
+function play(a: HTMLAudioElement) {
+  a.play().catch(() => {
+    window.addEventListener(
+      "pointerdown",
+      () => {
+        if (wanted && el === a && a.paused) a.play().catch(() => {});
+      },
+      { once: true },
+    );
+  });
+}
 
 async function loadPlaylist(): Promise<string[]> {
   try {
@@ -44,7 +60,7 @@ function playNext() {
   el.volume = level();
   el.onended = playNext;
   el.onerror = () => window.setTimeout(playNext, 1000);
-  el.play().catch(() => {});
+  play(el);
 }
 
 export async function startMusic() {
@@ -53,7 +69,7 @@ export async function startMusic() {
   fade = 0;
   if (el && !el.ended) {
     el.volume = level();
-    if (el.paused) el.play().catch(() => {});
+    if (el.paused) play(el);
     return;
   }
   if (!playlist.length) playlist = await loadPlaylist();
@@ -76,7 +92,7 @@ export function stopMusic() {
   }, 50);
 }
 
-/** Drop the music under MC Jingles while he talks. */
+/** Drop the music under Santa and MC Jingles while they talk. */
 export function duckMusic(on: boolean) {
   ducked = on;
   if (el && !fade) el.volume = level();

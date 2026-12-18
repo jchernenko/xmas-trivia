@@ -111,7 +111,7 @@ function AdminPanel({
             🎤 Awards ceremony (Naughty)
           </button>
           <button className="btn" onClick={onToggleMusic}>
-            {music ? "🎵 Scoreboard music: ON" : "🎵 Scoreboard music: OFF"}
+            {music ? "🎵 Background music: ON" : "🎵 Background music: OFF"}
           </button>
           <button className="btn" onClick={onToggleHeckles}>
             {heckles ? "📣 Heckles: ON" : "🤫 Heckles: OFF"}
