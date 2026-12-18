@@ -132,6 +132,27 @@ describe("movie scenes", () => {
   });
 });
 
+describe("song clips", () => {
+  it("a round gets at most three clips and never the same song twice", async () => {
+    const { pickRound, MAX_CLIPS_PER_ROUND } = await import("./engine");
+    const clips = Array.from({ length: 10 }, (_, i) => ({
+      ...q(`mus-c${i}`),
+      type: "clip" as const,
+      song: `song-${i}`,
+    }));
+    // A lyric question about each of the same songs.
+    const lyrics = Array.from({ length: 10 }, (_, i) => ({ ...q(`mus-l${i}`), song: `song-${i}` }));
+    const normal = Array.from({ length: 20 }, (_, i) => q(`mus-${i}`));
+    for (let i = 0; i < 50; i++) {
+      const r = pickRound([...clips, ...lyrics, ...normal]);
+      expect(r).toHaveLength(15);
+      expect(r.filter((x) => x.type === "clip").length).toBeLessThanOrEqual(MAX_CLIPS_PER_ROUND);
+      const songs = r.flatMap((x) => (x.song ? [x.song] : []));
+      expect(new Set(songs).size).toBe(songs.length);
+    }
+  });
+});
+
 describe("grown-up round mix", () => {
   const make = (prefix: string, difficulty: "easy" | "medium" | "hard" | "expert", count: number) =>
     Array.from({ length: count }, (_, i) => ({ ...q(`${prefix}-${i}`), difficulty }));

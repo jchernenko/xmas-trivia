@@ -128,10 +128,12 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
       setReading(c.shown);
       playUrl(c.url, () => readChoice(i + 1));
     };
+    const playAudio = () => (audio ? playUrl(audio, () => readChoice(0)) : readChoice(0));
     const readQuestion = () => {
       setAnnounce(null);
-      if (audio) playUrl(audio, () => readChoice(0));
-      else readChoice(0);
+      // Song clips: MC Jingles asks the question ("Name that tune!..."), then the song plays.
+      if (q.type === "clip") playUrl(promptUrl(q.id), playAudio, readingMs(q.prompt));
+      else playAudio();
     };
     // The Snowball gets Santa's announcement (and a snowy banner) before the question is read.
     if (index === snowball || isBlizzard(q)) {

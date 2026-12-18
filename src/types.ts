@@ -55,8 +55,12 @@ export interface Question {
   voiceStyle?: string;
   /** scene: Santa & MC Jingles act out a famous movie scene (their own words), Nice and Naughty takes. */
   scene?: { sfx: string; nice: SceneLine[]; naughty: SceneLine[] };
-  /** clip: file name inside src/assets/audio/clips */
+  /** clip: file name inside src/assets/audio/clips (cut from songs/ by `npm run audio:clips`) */
   audio?: string;
+  /** clip: the song the intro comes from, where it starts (seconds into the full MP3) and its length. */
+  clip?: { title: string; artist: string; start?: number; seconds?: number };
+  /** One key per real song (e.g. "torn"), on any question about it: a round never repeats a song. */
+  song?: string;
   /** Set when choices are shuffled: the original index of each displayed choice (for per-choice audio). */
   choiceOrder?: number[];
 }

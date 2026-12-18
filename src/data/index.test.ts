@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ALL_QUESTIONS, playablePool } from "./index";
-import { hasScene } from "../audio/media";
+import { hasClip, hasScene } from "../audio/media";
 
 describe("playablePool", () => {
   it("Mixtape draws from every question bank", () => {
@@ -11,7 +11,7 @@ describe("playablePool", () => {
     expect(mix.length).toBe(
       ALL_QUESTIONS.filter(
         (q) =>
-          q.type !== "clip" &&
+          (q.type !== "clip" || (q.audio !== undefined && hasClip(q.audio))) &&
           !q.category.startsWith("kids") &&
           (q.type !== "scene" || hasScene(q.id)),
       ).length,

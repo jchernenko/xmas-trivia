@@ -24,12 +24,18 @@ Other scripts:
 | `npm run audio:quips` | Question-specific Santa/elf quips (`src/data/quips.json`) → `src/assets/audio/host/` |
 | `npm run audio:scenes` | Record and mix the movie scenes (needs ffmpeg) → `src/assets/audio/scene/` |
 | `npm run audio:questions` | MC Jingles reads every question → `src/assets/audio/prompt/`; comic voices read Music "voice" scripts → `src/assets/audio/voice/` |
+| `npm run audio:clips` | Cut your songs in `songs/` into "Name that tune" intros (needs ffmpeg) → `src/assets/audio/clips/`, and list the songs still missing |
 
 Audio scripts skip files that already exist, so re-running only pays for new lines. Delete a file to regenerate it.
 
 ## Content
 
-- **Questions:** `src/data/questions/<category>.json`. Types: `mc` (multiple choice), `voice` (AI voice reads `script`; shown as text if no recording), `clip` (song intro from `src/assets/audio/clips/<audio>`; skipped until the file exists).
+- **Questions:** `src/data/questions/<category>.json`. Types: `mc` (multiple choice), `voice` (AI voice reads `script`; shown as text if no recording), `clip` (song intro from `src/assets/audio/clips/<audio>`; skipped until the file exists), `scene` (see below). Questions about the same song share a `song` key, and a round never asks about the same song twice.
+- **🎵 Name that tune:** 50 Music questions (`type: "clip"`) play an 8-second song intro after MC Jingles asks the question (his lines record with `npm run audio:questions`; until then the prompt just shows on screen): name the song, the artist, the movie it's from, or what it samples. At most 3 per round. The repo is public, so the songs aren't in Git:
+  1. Put your full songs in a `songs/` folder in the game folder (MP3, M4A, WAV or FLAC). Any filename containing the song title works, e.g. `Natalie Imbruglia - Torn (Official Video).mp3`, or name it after the clip (`torn.mp3`).
+  2. Install ffmpeg once (`winget install Gyan.FFmpeg`), then run `npm run audio:clips`. It cuts, fades and levels each intro into `src/assets/audio/clips/` and lists every song still missing, with title and artist.
+  3. To start a clip later in the song (say, at the chorus), set `clip.start` (seconds) on its question in `music.json`, and `clip.seconds` for a length other than 8. Delete that clip and run the script again.
+  4. Copy `src/assets/audio/clips/` to the kiosk PC (or do steps 1–2 there). A question whose clip is missing is simply skipped.
 - **Hosts:** Santa opens each round, interjects (3-in-a-row streak, 3 wrong in a row, halfway) and gives the nice/naughty verdict. His elf MC Jingles reads every question and reacts to answers. Their lines are in `src/data/lines.json`; every line is also shown as a subtitle, which is the fallback when a recording is missing.
 - **🎭 Movie scenes:** Santa and MC Jingles ("the North Pole Players") act out famous movie scenes in their own words, never the real scripts, over a sound-effect bed; players name the movie. Each has a Nice and a Naughty take, stored on the question (`type: "scene"`). At most 2 per round. A scene only appears once recorded with `npm run audio:scenes`, which needs **ffmpeg** installed to mix the voices and sound bed.
 - **Quips:** 38 questions have their own joke (a Nice and a Naughty version) in `src/data/quips.json`. It plays right after the answer, in place of the usual reaction. Record with `npm run audio:quips`.
@@ -74,5 +80,3 @@ Audio scripts skip files that already exist, so re-running only pays for new lin
 **Scores are saved to disk** in `data/state.json`: every new score is written straight away, along with disabled questions and the "recently shown" list. They survive Edge crashing or closing (kiosk mode is a private window that forgets its own storage), a closed window and a reboot. A `.bak` copy of the previous version sits next to it, and "Reset scores" first saves a dated `scores-reset-*.json`. If the server is ever unreachable, the game keeps scores in the browser and sends them to the server on the next start. The server only listens on the PC itself (localhost), so nothing else on the Wi-Fi can reach it. To keep the scores after the party, copy the `data/` folder.
 
 **Admin panel:** hold the taskbar clock for 3 seconds, then enter the PIN. From there you can remove a rude or test score, start the awards ceremony, turn heckles off, mute, export or reset scores, and disable a bad question.
-
-Scores live in the kiosk browser's local storage. Export them before clearing browser data.

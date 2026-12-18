@@ -41,7 +41,8 @@
     "answer": 1,
     "fact": "The schoolgirl-outfit concept for the video is widely credited as Britney's own idea.",
     "difficulty": "easy",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "baby-one-more-time"
   },
   {
     "id": "mus-005",
@@ -173,7 +174,8 @@
     "answer": 1,
     "fact": "Three members were Danish, while singer Lene Nystrøm hails from Norway.",
     "difficulty": "medium",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "barbie-girl"
   },
   {
     "id": "mus-017",
@@ -230,7 +232,8 @@
     "answer": 0,
     "fact": "Wannabe was the Spice Girls' debut single and reached No. 1 in the US in 1997.",
     "difficulty": "easy",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "wannabe"
   },
   {
     "id": "mus-022",
@@ -256,7 +259,8 @@
     "answer": 1,
     "fact": "The Bayside Boys remix of Macarena spent 14 weeks at No. 1 on the Billboard Hot 100 in 1996.",
     "difficulty": "easy",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "macarena"
   },
   {
     "id": "mus-024",
@@ -282,7 +286,8 @@
     "answer": 2,
     "fact": "Mattel sued over the song, and the judge dismissed the case in 2002, advising both sides to chill.",
     "difficulty": "easy",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "barbie-girl"
   },
   {
     "id": "mus-026",
@@ -321,7 +326,8 @@
     "answer": 1,
     "fact": "Lou Bega's hit reworked an instrumental mambo originally recorded by bandleader Pérez Prado.",
     "difficulty": "easy",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "mambo-no-5"
   },
   {
     "id": "mus-029",
@@ -334,7 +340,8 @@
     "answer": 0,
     "fact": "Smash Mouth's All Star featured in Mystery Men (1999) before its famous turn in Shrek (2001).",
     "difficulty": "easy",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "all-star"
   },
   {
     "id": "mus-030",
@@ -373,7 +380,8 @@
     "answer": 2,
     "fact": "The Verve lost the song's royalties over a sampled Rolling Stones arrangement, finally regaining them in 2019.",
     "difficulty": "medium",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "bitter-sweet-symphony"
   },
   {
     "id": "mus-033",
@@ -386,7 +394,8 @@
     "answer": 1,
     "fact": "Third Eye Blind's 1997 breakout hit is famous for sounding far sunnier than its subject matter.",
     "difficulty": "medium",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "semi-charmed-life"
   },
   {
     "id": "mus-034",
@@ -412,7 +421,8 @@
     "answer": 3,
     "fact": "Seal's ballad was revived by Batman Forever (1995) and went on to win the Grammy for Record of the Year.",
     "difficulty": "hard",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "kiss-from-a-rose"
   },
   {
     "id": "mus-036",
@@ -445,7 +455,8 @@
     "answer": 3,
     "fact": "'Smooth' spent 12 weeks at No. 1 on the Hot 100 and won three Grammys, including Record of the Year.",
     "difficulty": "easy",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "smooth"
   },
   {
     "id": "mus-039",
@@ -456,7 +467,8 @@
     "answer": 1,
     "fact": "Songwriter Dan Wilson has said the song is secretly also about becoming a father.",
     "difficulty": "easy",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "closing-time"
   },
   {
     "id": "mus-040",
@@ -467,7 +479,8 @@
     "answer": 0,
     "fact": "'Torn' was a cover; before pop stardom Imbruglia was an actress on the Aussie soap 'Neighbours'.",
     "difficulty": "easy",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "torn"
   },
   {
     "id": "mus-041",
@@ -511,7 +524,8 @@
     "answer": 2,
     "fact": "His big brother Donnie was already famous as a member of New Kids on the Block.",
     "difficulty": "easy",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "good-vibrations"
   },
   {
     "id": "mus-045",
@@ -588,7 +602,8 @@
     "answer": 1,
     "fact": "Her neighbor Ethan Hawke passed the song to the film's director, Ben Stiller.",
     "difficulty": "medium",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "stay"
   },
   {
     "id": "mus-052",
@@ -747,7 +762,8 @@
     "answer": 0,
     "fact": "Martha Wash sang the famous hook but wasn't credited at first; she sued and won.",
     "difficulty": "hard",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "gonna-make-you-sweat"
   },
   {
     "id": "mus-066",
@@ -950,5 +966,965 @@
     "fact": "Garth is his middle name: he was born Troyal Garth Brooks in Tulsa.",
     "difficulty": "expert",
     "confidence": "high"
+  },
+  {
+    "id": "mus-083",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! What's this song called?",
+    "choices": ["Wannabe", "Say You'll Be There", "Spice Up Your Life", "2 Become 1"],
+    "answer": 0,
+    "fact": "Wannabe was the Spice Girls' first single, and it hit No. 1 in the US in February 1997.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "song": "wannabe",
+    "audio": "wannabe.mp3",
+    "clip": {
+      "title": "Wannabe",
+      "artist": "Spice Girls",
+      "start": 63
+    }
+  },
+  {
+    "id": "mus-084",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! What's this song called?",
+    "choices": ["Smells Like Teen Spirit", "Come as You Are", "Lithium", "In Bloom"],
+    "answer": 1,
+    "fact": "Its watery guitar riff sounds so much like Killing Joke's \"Eighties\" that Nirvana's label worried about releasing it as a single.",
+    "difficulty": "easy",
+    "confidence": "check",
+    "song": "come-as-you-are",
+    "audio": "come-as-you-are.mp3",
+    "clip": {
+      "title": "Come as You Are",
+      "artist": "Nirvana",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-085",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! What's this song called?",
+    "choices": [
+      "Oops!... I Did It Again",
+      "Sometimes",
+      "...Baby One More Time",
+      "(You Drive Me) Crazy"
+    ],
+    "answer": 2,
+    "fact": "Songwriter Max Martin first offered the song to TLC, who turned it down.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "song": "baby-one-more-time",
+    "audio": "baby-one-more-time.mp3",
+    "clip": {
+      "title": "...Baby One More Time",
+      "artist": "Britney Spears",
+      "start": 17
+    }
+  },
+  {
+    "id": "mus-086",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! What's this song called?",
+    "choices": [
+      "Miss You Most (At Christmas Time)",
+      "Christmas (Baby Please Come Home)",
+      "Underneath the Tree",
+      "All I Want for Christmas Is You"
+    ],
+    "answer": 3,
+    "fact": "Released in 1994, it didn't reach No. 1 on the Hot 100 until December 2019, 25 years later.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "song": "all-i-want-for-christmas",
+    "audio": "all-i-want-for-christmas.mp3",
+    "clip": {
+      "title": "All I Want for Christmas Is You",
+      "artist": "Mariah Carey",
+      "start": 3,
+      "seconds": 10
+    }
+  },
+  {
+    "id": "mus-087",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! What's this song called?",
+    "choices": ["No Scrubs", "Waterfalls", "Creep", "Unpretty"],
+    "answer": 0,
+    "fact": "It was co-written by Kandi Burruss of the group Xscape, and spent four weeks at No. 1 in 1999.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "song": "no-scrubs",
+    "audio": "no-scrubs.mp3",
+    "clip": {
+      "title": "No Scrubs",
+      "artist": "TLC",
+      "start": 117
+    }
+  },
+  {
+    "id": "mus-088",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! What's this song called?",
+    "choices": ["All the Small Things", "What's My Age Again?", "Dammit", "Adam's Song"],
+    "answer": 1,
+    "fact": "In the music video, the band runs naked through the streets of Los Angeles.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "song": "whats-my-age-again",
+    "audio": "whats-my-age-again.mp3",
+    "clip": {
+      "title": "What's My Age Again?",
+      "artist": "Blink-182",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-089",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! What's this song called?",
+    "choices": ["What's My Age Again?", "First Date", "All the Small Things", "Adam's Song"],
+    "answer": 2,
+    "fact": "The video spoofs boy bands like the Backstreet Boys and *NSYNC.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "song": "all-the-small-things",
+    "audio": "all-the-small-things.mp3",
+    "clip": {
+      "title": "All the Small Things",
+      "artist": "Blink-182",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-090",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Sugar Ray", "Barenaked Ladies", "Fastball", "Smash Mouth"],
+    "answer": 3,
+    "fact": "All Star was in Mystery Men (1999) before it opened Shrek (2001).",
+    "difficulty": "easy",
+    "confidence": "high",
+    "song": "all-star",
+    "audio": "all-star.mp3",
+    "clip": {
+      "title": "All Star",
+      "artist": "Smash Mouth",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-091",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Aqua", "Eiffel 65", "Vengaboys", "Ace of Base"],
+    "answer": 0,
+    "fact": "Mattel sued over the song and lost. The judge's ruling ended: \"The parties are advised to chill.\"",
+    "difficulty": "easy",
+    "confidence": "high",
+    "song": "barbie-girl",
+    "audio": "barbie-girl.mp3",
+    "clip": {
+      "title": "Barbie Girl",
+      "artist": "Aqua",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-092",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Ricky Martin", "Lou Bega", "Enrique Iglesias", "Marc Anthony"],
+    "answer": 1,
+    "fact": "It reworks a 1949 instrumental by mambo bandleader Pérez Prado.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "song": "mambo-no-5",
+    "audio": "mambo-no-5.mp3",
+    "clip": {
+      "title": "Mambo No. 5",
+      "artist": "Lou Bega",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-093",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who performs this one?",
+    "choices": ["Tag Team", "69 Boyz", "Quad City DJ's", "C+C Music Factory"],
+    "answer": 2,
+    "fact": "The same group had the hit \"C'mon N' Ride It (The Train)\" that same year, 1996.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "song": "space-jam",
+    "audio": "space-jam.mp3",
+    "clip": {
+      "title": "Space Jam",
+      "artist": "Quad City DJ's",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-094",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who performs this one?",
+    "choices": ["Hootie & the Blowfish", "Gin Blossoms", "Toad the Wet Sprocket", "The Rembrandts"],
+    "answer": 3,
+    "fact": "The Friends theme started as a short TV jingle. Radio stations played it so much that the band recorded a full version.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "song": "ill-be-there-for-you",
+    "audio": "ill-be-there-for-you.mp3",
+    "clip": {
+      "title": "I'll Be There for You",
+      "artist": "The Rembrandts",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-095",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["B*Witched", "S Club 7", "All Saints", "Steps"],
+    "answer": 0,
+    "fact": "The Irish group, including twins Edele and Keavy Lynch, had their first four UK singles all go to No. 1.",
+    "difficulty": "easy",
+    "confidence": "high",
+    "song": "cest-la-vie",
+    "audio": "cest-la-vie.mp3",
+    "clip": {
+      "title": "C'est la Vie",
+      "artist": "B*Witched",
+      "start": 0,
+      "seconds": 10
+    }
+  },
+  {
+    "id": "mus-096",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! What's this song called?",
+    "choices": ["Big Mistake", "Torn", "Wishing I Was There", "You Were Meant for Me"],
+    "answer": 1,
+    "fact": "Torn was a cover: the American band Ednaswap recorded it first.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "torn",
+    "audio": "torn.mp3",
+    "clip": {
+      "title": "Torn",
+      "artist": "Natalie Imbruglia",
+      "start": 82
+    }
+  },
+  {
+    "id": "mus-097",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Matchbox 20", "Marcy Playground", "Third Eye Blind", "Tonic"],
+    "answer": 2,
+    "fact": "Behind the sunny \"doo doo doo\" chorus, the lyrics are about crystal meth.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "semi-charmed-life",
+    "audio": "semi-charmed-life.mp3",
+    "clip": {
+      "title": "Semi-Charmed Life",
+      "artist": "Third Eye Blind",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-098",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Oasis", "Blur", "Radiohead", "The Verve"],
+    "answer": 3,
+    "fact": "The famous strings sample an orchestral version of a Rolling Stones song.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "bitter-sweet-symphony",
+    "audio": "bitter-sweet-symphony.mp3",
+    "clip": {
+      "title": "Bitter Sweet Symphony",
+      "artist": "The Verve",
+      "start": 80,
+      "seconds": 10
+    }
+  },
+  {
+    "id": "mus-099",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Sixpence None the Richer", "The Cardigans", "Paula Cole", "Natalie Merchant"],
+    "answer": 0,
+    "fact": "It became a hit after it played in the 1999 teen movie She's All That.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "kiss-me",
+    "audio": "kiss-me.mp3",
+    "clip": {
+      "title": "Kiss Me",
+      "artist": "Sixpence None the Richer",
+      "start": 0,
+      "seconds": 10
+    }
+  },
+  {
+    "id": "mus-100",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["No Doubt", "The Cranberries", "Garbage", "The Cardigans"],
+    "answer": 1,
+    "fact": "Dolores O'Riordan wrote it after a 1993 IRA bombing in Warrington, England, killed two children.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "zombie",
+    "audio": "zombie.mp3",
+    "clip": {
+      "title": "Zombie",
+      "artist": "The Cranberries",
+      "start": 142
+    }
+  },
+  {
+    "id": "mus-101",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Which movie is this song from?",
+    "choices": [
+      "James and the Giant Peach",
+      "Hocus Pocus",
+      "The Nightmare Before Christmas",
+      "The Santa Clause"
+    ],
+    "answer": 2,
+    "fact": "Composer Danny Elfman is also Jack Skellington's singing voice.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "whats-this",
+    "audio": "whats-this.mp3",
+    "clip": {
+      "title": "What's This?",
+      "artist": "Danny Elfman",
+      "start": 21,
+      "seconds": 10
+    }
+  },
+  {
+    "id": "mus-102",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Which movie is this song from?",
+    "choices": ["Jingle All the Way", "The Santa Clause", "Miracle on 34th Street", "Home Alone"],
+    "answer": 3,
+    "fact": "John Williams also wrote the music for Star Wars, Jaws and Jurassic Park.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "somewhere-in-my-memory",
+    "audio": "somewhere-in-my-memory.mp3",
+    "clip": {
+      "title": "Somewhere in My Memory",
+      "artist": "John Williams",
+      "start": 0,
+      "seconds": 11
+    }
+  },
+  {
+    "id": "mus-103",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! This one's by *NSYNC. What's it called?",
+    "choices": [
+      "Merry Christmas, Happy Holidays",
+      "Under My Tree",
+      "Home for Christmas",
+      "The Christmas Song"
+    ],
+    "answer": 0,
+    "fact": "It's from *NSYNC's 1998 holiday album, Home for Christmas.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "merry-christmas-happy-holidays",
+    "audio": "merry-christmas-happy-holidays.mp3",
+    "clip": {
+      "title": "Merry Christmas, Happy Holidays",
+      "artist": "*NSYNC",
+      "start": 35
+    }
+  },
+  {
+    "id": "mus-104",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who performs this one?",
+    "choices": ["Gipsy Kings", "Los del Río", "Ricky Martin", "Lou Bega"],
+    "answer": 1,
+    "fact": "Los del Río were a Spanish duo in their 50s when the Bayside Boys remix made them famous.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "macarena",
+    "audio": "macarena.mp3",
+    "clip": {
+      "title": "Macarena",
+      "artist": "Los del Río",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-105",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! What's this song called?",
+    "choices": [
+      "Pump Up the Jam",
+      "Rhythm Is a Dancer",
+      "Gonna Make You Sweat",
+      "The Power"
+    ],
+    "answer": 2,
+    "fact": "The big \"Everybody dance now!\" voice is Martha Wash, who wasn't credited at first and sued to get her name on it.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "gonna-make-you-sweat",
+    "audio": "gonna-make-you-sweat.mp3",
+    "clip": {
+      "title": "Gonna Make You Sweat (Everybody Dance Now)",
+      "artist": "C+C Music Factory",
+      "start": 0,
+      "seconds": 10
+    }
+  },
+  {
+    "id": "mus-106",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Usher", "Ginuwine", "Tevin Campbell", "Montell Jordan"],
+    "answer": 3,
+    "fact": "It spent seven weeks at No. 1 in 1995 and is built on a sample of Slick Rick's \"Children's Story\".",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "this-is-how-we-do-it",
+    "audio": "this-is-how-we-do-it.mp3",
+    "clip": {
+      "title": "This Is How We Do It",
+      "artist": "Montell Jordan",
+      "start": 57,
+      "seconds": 10
+    }
+  },
+  {
+    "id": "mus-107",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Blackstreet", "Dru Hill", "Jodeci", "112"],
+    "answer": 0,
+    "fact": "Dr. Dre raps on it, and the piano comes from Bill Withers' \"Grandma's Hands\".",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "no-diggity",
+    "audio": "no-diggity.mp3",
+    "clip": {
+      "title": "No Diggity",
+      "artist": "Blackstreet",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-108",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Which movie is this song from?",
+    "choices": ["Deep Impact", "Armageddon", "Titanic", "Twister"],
+    "answer": 1,
+    "fact": "Steven Tyler's daughter, Liv Tyler, stars in the movie.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "i-dont-want-to-miss-a-thing",
+    "audio": "i-dont-want-to-miss-a-thing.mp3",
+    "clip": {
+      "title": "I Don't Want to Miss a Thing",
+      "artist": "Aerosmith",
+      "start": 125,
+      "seconds": 10
+    }
+  },
+  {
+    "id": "mus-109",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! What's this song called?",
+    "choices": ["Maria Maria", "Oye Como Va", "Smooth", "The Game of Love"],
+    "answer": 2,
+    "fact": "It spent 12 weeks at No. 1 and won Grammys for Record and Song of the Year.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "smooth",
+    "audio": "smooth.mp3",
+    "clip": {
+      "title": "Smooth",
+      "artist": "Santana",
+      "start": 175,
+      "seconds": 25
+    }
+  },
+  {
+    "id": "mus-110",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! This song borrows a famous older hit. Which one?",
+    "choices": [
+      "Upside Down (Diana Ross)",
+      "Super Freak (Rick James)",
+      "Le Freak (Chic)",
+      "I'm Coming Out (Diana Ross)"
+    ],
+    "answer": 3,
+    "fact": "It came out months after Biggie's death and hit No. 1 in August 1997.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "mo-money-mo-problems",
+    "audio": "mo-money-mo-problems.mp3",
+    "clip": {
+      "title": "Mo Money Mo Problems",
+      "artist": "The Notorious B.I.G.",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-111",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Which movie is this song from?",
+    "choices": ["Batman Forever", "Batman & Robin", "The Crow", "Judge Dredd"],
+    "answer": 0,
+    "fact": "Seal wrote it years before it was a hit. The movie gave it a second life.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "kiss-from-a-rose",
+    "audio": "kiss-from-a-rose.mp3",
+    "clip": {
+      "title": "Kiss from a Rose",
+      "artist": "Seal",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-112",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Shaggy", "Snow", "Ini Kamoze", "Vanilla Ice"],
+    "answer": 1,
+    "fact": "Snow is from Toronto. Informer spent seven weeks at No. 1 in 1993.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "informer",
+    "audio": "informer.mp3",
+    "clip": {
+      "title": "Informer",
+      "artist": "Snow",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-113",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Better Than Ezra", "Harvey Danger", "Barenaked Ladies", "Fastball"],
+    "answer": 2,
+    "fact": "It was their only US No. 1, and it really is about one week since a fight.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "one-week",
+    "audio": "one-week.mp3",
+    "clip": {
+      "title": "One Week",
+      "artist": "Barenaked Ladies",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-114",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! What's this song called?",
+    "choices": ["Secret Smile", "Sex and Candy", "The Freshmen", "Closing Time"],
+    "answer": 3,
+    "fact": "Singer Dan Wilson has said it's partly about his daughter being born.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "closing-time",
+    "audio": "closing-time.mp3",
+    "clip": {
+      "title": "Closing Time",
+      "artist": "Semisonic",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-115",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Matchbox 20", "Third Eye Blind", "Counting Crows", "Goo Goo Dolls"],
+    "answer": 0,
+    "fact": "Rob Thomas wrote it about his mother's battle with cancer.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "3am",
+    "audio": "3am.mp3",
+    "clip": {
+      "title": "3AM",
+      "artist": "Matchbox 20",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-116",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Smash Mouth", "Sugar Ray", "Sublime", "311"],
+    "answer": 1,
+    "fact": "Reggae artist Super Cat is on it. Before Fly, Sugar Ray was a much heavier band.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "fly",
+    "audio": "fly.mp3",
+    "clip": {
+      "title": "Fly",
+      "artist": "Sugar Ray",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-117",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! What's this song called?",
+    "choices": [
+      "Larger than Life",
+      "As Long as You Love Me",
+      "Everybody (Backstreet's Back)",
+      "Quit Playing Games (with My Heart)"
+    ],
+    "answer": 2,
+    "fact": "In the video, the band are stuck in a haunted house, each dressed as a different movie monster.",
+    "difficulty": "medium",
+    "confidence": "high",
+    "song": "backstreets-back",
+    "audio": "backstreets-back.mp3",
+    "clip": {
+      "title": "Everybody (Backstreet's Back)",
+      "artist": "Backstreet Boys",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-118",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Sugar Ray", "Smash Mouth", "Vengaboys", "Len"],
+    "answer": 3,
+    "fact": "Len was a Canadian brother-and-sister act. The song samples Andrea True Connection's \"More, More, More\".",
+    "difficulty": "hard",
+    "confidence": "high",
+    "song": "steal-my-sunshine",
+    "audio": "steal-my-sunshine.mp3",
+    "clip": {
+      "title": "Steal My Sunshine",
+      "artist": "Len",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-119",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Harvey Danger", "Marcy Playground", "Eve 6", "Nerf Herder"],
+    "answer": 0,
+    "fact": "The Seattle band's hit later became the theme song of the British sitcom Peep Show.",
+    "difficulty": "hard",
+    "confidence": "high",
+    "song": "flagpole-sitta",
+    "audio": "flagpole-sitta.mp3",
+    "clip": {
+      "title": "Flagpole Sitta",
+      "artist": "Harvey Danger",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-120",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Semisonic", "Fastball", "Tonic", "Marcy Playground"],
+    "answer": 1,
+    "fact": "It was inspired by an elderly Texas couple who went missing on a road trip in 1997.",
+    "difficulty": "hard",
+    "confidence": "high",
+    "song": "the-way",
+    "audio": "the-way.mp3",
+    "clip": {
+      "title": "The Way",
+      "artist": "Fastball",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-121",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Sixpence None the Richer", "Ace of Base", "The Cardigans", "Garbage"],
+    "answer": 2,
+    "fact": "The Swedish band's hit took off after it played in Romeo + Juliet (1996).",
+    "difficulty": "hard",
+    "confidence": "high",
+    "song": "lovefool",
+    "audio": "lovefool.mp3",
+    "clip": {
+      "title": "Lovefool",
+      "artist": "The Cardigans",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-122",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Which movie is this song from?",
+    "choices": [
+      "Home Alone",
+      "The Santa Clause",
+      "Jingle All the Way",
+      "Home Alone 2: Lost in New York"
+    ],
+    "answer": 3,
+    "fact": "Members of Bruce Springsteen's E Street Band play on it.",
+    "difficulty": "hard",
+    "confidence": "high",
+    "song": "all-alone-on-christmas",
+    "audio": "all-alone-on-christmas.mp3",
+    "clip": {
+      "title": "All Alone on Christmas",
+      "artist": "Darlene Love",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-123",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["The Smashing Pumpkins", "Pearl Jam", "Stone Temple Pilots", "Weezer"],
+    "answer": 0,
+    "fact": "It's from A Very Special Christmas 3 (1997), a charity album for the Special Olympics.",
+    "difficulty": "hard",
+    "confidence": "high",
+    "song": "christmastime",
+    "audio": "christmastime.mp3",
+    "clip": {
+      "title": "Christmastime",
+      "artist": "The Smashing Pumpkins",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-124",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! This one's by the Trans-Siberian Orchestra. What's it called?",
+    "choices": [
+      "Wizards in Winter",
+      "Christmas Eve/Sarajevo 12/24",
+      "Christmas Canon",
+      "A Mad Russian's Christmas"
+    ],
+    "answer": 1,
+    "fact": "It mixes \"God Rest Ye Merry Gentlemen\" and \"Carol of the Bells\", and tells of a cellist playing in war-torn Sarajevo.",
+    "difficulty": "hard",
+    "confidence": "high",
+    "song": "christmas-eve-sarajevo",
+    "audio": "christmas-eve-sarajevo.mp3",
+    "clip": {
+      "title": "Christmas Eve/Sarajevo 12/24",
+      "artist": "Trans-Siberian Orchestra",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-125",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Shaggy", "Snow", "Ini Kamoze", "Shabba Ranks"],
+    "answer": 2,
+    "fact": "It hit No. 1 in December 1994 after appearing on a fashion-movie soundtrack, Prêt-à-Porter.",
+    "difficulty": "hard",
+    "confidence": "high",
+    "song": "hotstepper",
+    "audio": "hotstepper.mp3",
+    "clip": {
+      "title": "Here Comes the Hotstepper",
+      "artist": "Ini Kamoze",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-126",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Jewel", "Paula Cole", "Natalie Merchant", "Lisa Loeb"],
+    "answer": 3,
+    "fact": "Lisa Loeb hit No. 1 without a record deal, and Ethan Hawke directed the video.",
+    "difficulty": "hard",
+    "confidence": "check",
+    "song": "stay",
+    "audio": "stay.mp3",
+    "clip": {
+      "title": "Stay (I Missed You)",
+      "artist": "Lisa Loeb",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-127",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! This song was on which movie's soundtrack?",
+    "choices": ["Wild Wild West", "The Mask of Zorro", "Men in Black", "Desperado"],
+    "answer": 0,
+    "fact": "Bailamos was Enrique Iglesias' first big English-language hit, reaching No. 1 in 1999.",
+    "difficulty": "hard",
+    "confidence": "high",
+    "song": "bailamos",
+    "audio": "bailamos.mp3",
+    "clip": {
+      "title": "Bailamos",
+      "artist": "Enrique Iglesias",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-128",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["Green Day", "Blink-182", "The Offspring", "Sum 41"],
+    "answer": 1,
+    "fact": "It's about a guy who gets arrested for attacking Christmas carolers.",
+    "difficulty": "hard",
+    "confidence": "check",
+    "song": "i-wont-be-home-for-christmas",
+    "audio": "i-wont-be-home-for-christmas.mp3",
+    "clip": {
+      "title": "I Won't Be Home for Christmas",
+      "artist": "Blink-182",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-129",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who sings this one?",
+    "choices": ["All-4-One", "Jodeci", "Boyz II Men", "Color Me Badd"],
+    "answer": 2,
+    "fact": "It isn't the old standard: it's an original song from their 1993 album Christmas Interpretations, with Brian McKnight.",
+    "difficulty": "hard",
+    "confidence": "check",
+    "song": "let-it-snow",
+    "audio": "let-it-snow.mp3",
+    "clip": {
+      "title": "Let It Snow",
+      "artist": "Boyz II Men",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-130",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Which movie is this song from?",
+    "choices": [
+      "A Muppet Family Christmas",
+      "Scrooged",
+      "Ernest Saves Christmas",
+      "The Muppet Christmas Carol"
+    ],
+    "answer": 3,
+    "fact": "It's sung by the Ghost of Christmas Present. Paul Williams wrote the songs for the film.",
+    "difficulty": "hard",
+    "confidence": "high",
+    "song": "it-feels-like-christmas",
+    "audio": "it-feels-like-christmas.mp3",
+    "clip": {
+      "title": "It Feels Like Christmas",
+      "artist": "The Muppet Christmas Carol",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-131",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! Who performs this one? (Hint: not the Beach Boys!)",
+    "choices": ["Marky Mark and the Funky Bunch", "C+C Music Factory", "Snap!", "Technotronic"],
+    "answer": 0,
+    "fact": "It hit No. 1 in October 1991. Marky Mark is actor Mark Wahlberg.",
+    "difficulty": "hard",
+    "confidence": "high",
+    "song": "good-vibrations",
+    "audio": "good-vibrations.mp3",
+    "clip": {
+      "title": "Good Vibrations",
+      "artist": "Marky Mark and the Funky Bunch",
+      "start": 0
+    }
+  },
+  {
+    "id": "mus-132",
+    "category": "music",
+    "type": "clip",
+    "prompt": "Name that tune! This song was a hit from which movie?",
+    "choices": ["Ghost", "Pretty Woman", "Sleepless in Seattle", "The Bodyguard"],
+    "answer": 1,
+    "fact": "It started out as a 1987 Christmas single, \"Christmas for the Broken Hearted\", before it was reworked for the movie.",
+    "difficulty": "hard",
+    "confidence": "high",
+    "song": "it-must-have-been-love",
+    "audio": "it-must-have-been-love.mp3",
+    "clip": {
+      "title": "It Must Have Been Love",
+      "artist": "Roxette",
+      "start": 0
+    }
   }
 ]

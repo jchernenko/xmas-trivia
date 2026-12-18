@@ -14,3 +14,8 @@ audition/
 
 # Your own scoreboard songs (stay on the kiosk PC, never in Git)
 /music/
+
+# "Name that tune": your full songs, and the intros cut from them (copyrighted, public repo)
+/songs/
+/src/assets/audio/clips/*
+!/src/assets/audio/clips/.gitkeep

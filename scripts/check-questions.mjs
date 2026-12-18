@@ -1,8 +1,9 @@
 // Validates every question bank in src/data/questions. Run: npm run check:questions
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const dir = new URL("../src/data/questions/", import.meta.url).pathname;
+const dir = fileURLToPath(new URL("../src/data/questions/", import.meta.url));
 const CATEGORIES = {
   general: "gen",
   tvmovies: "tv",
@@ -14,6 +15,7 @@ const CATEGORIES = {
 const TYPES = ["mc", "clip", "voice", "scene"];
 let errors = 0;
 const seen = new Set();
+const clipFiles = new Set();
 const fail = (id, msg) => {
   errors++;
   console.error(`  ✗ ${id}: ${msg}`);
@@ -37,7 +39,15 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
     else pos[q.answer]++;
     if (!q.prompt) fail(id, "missing prompt");
     if (q.type === "voice" && !q.script) fail(id, "voice question needs script");
-    if (q.type === "clip" && !q.audio) fail(id, "clip question needs audio");
+    if (q.type === "clip") {
+      if (!/^[a-z0-9-]+\.mp3$/.test(q.audio ?? "")) fail(id, "clip needs audio like torn.mp3");
+      if (!q.clip?.title || !q.clip?.artist) fail(id, "clip needs clip.title and clip.artist");
+      const secs = q.clip?.seconds;
+      if (secs !== undefined && !(secs >= 3 && secs <= 30)) fail(id, "clip.seconds should be 3-30");
+      if (q.song !== q.audio?.replace(/\.mp3$/, "")) fail(id, "clip's song key must match its audio file");
+      clipFiles.has(q.audio) ? fail(id, `audio ${q.audio} used twice`) : clipFiles.add(q.audio);
+    }
+    if (q.song !== undefined && !/^[a-z0-9-]+$/.test(q.song)) fail(id, "song key: lowercase-with-dashes");
     if (q.type === "scene") {
       for (const mode of ["nice", "naughty"]) {
         const lines = q.scene?.[mode];

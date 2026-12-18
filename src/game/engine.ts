@@ -1,4 +1,4 @@
-import { isKids, type Category, type Question } from "../types";
+import { isKids, type Category, type Question, type QuestionType } from "../types";
 
 export const ROUND_LENGTH = 15;
 /** Santa's halfway check-in comes after this (0-based) question: after question 8 of 15. */
@@ -48,12 +48,14 @@ export function shuffleChoices(q: Question, rng: Rng = Math.random): Question {
   };
 }
 
-/**
- * Pick a round. Questions seen recently (by earlier players) are only used once the fresh ones run
- * out, so back-to-back players at a party mostly get different questions.
- */
 /** Movie scenes run ~30 s, so a round gets at most this many. */
 export const MAX_SCENES_PER_ROUND = 2;
+/** "Name that tune" song clips: a few per round, so Music doesn't turn into all clips. */
+export const MAX_CLIPS_PER_ROUND = 3;
+const TYPE_CAPS: Partial<Record<QuestionType, number>> = {
+  scene: MAX_SCENES_PER_ROUND,
+  clip: MAX_CLIPS_PER_ROUND,
+};
 
 export type Difficulty = "easy" | "medium" | "hard" | "expert";
 export type Mix = Record<Difficulty, number>;
@@ -89,14 +91,20 @@ export function pickRound(
     ...recentIds.map((id) => list.find((q) => q.id === id)).filter((q): q is Question => !!q),
   ];
   const used = new Set<string>();
-  let scenes = 0;
+  const perType = new Map<QuestionType, number>();
+  // A round never asks about the same song twice (e.g. a song clip and a lyric question).
+  const songs = new Set<string>();
   const take = (list: readonly Question[], count: number): Question[] => {
     const out: Question[] = [];
     for (const q of freshFirst(list)) {
       if (out.length >= count) break;
       if (used.has(q.id)) continue;
-      if (q.type === "scene" && scenes >= MAX_SCENES_PER_ROUND) continue;
-      if (q.type === "scene") scenes++;
+      const cap = TYPE_CAPS[q.type];
+      const ofType = perType.get(q.type) ?? 0;
+      if (cap !== undefined && ofType >= cap) continue;
+      if (q.song && songs.has(q.song)) continue;
+      perType.set(q.type, ofType + 1);
+      if (q.song) songs.add(q.song);
       used.add(q.id);
       out.push(q);
     }

@@ -16,7 +16,8 @@
     "audio:questions": "infisical run --env=dev -- node scripts/gen-audio.mjs questions",
     "audio:quips": "infisical run --env=dev -- node scripts/gen-audio.mjs quips",
     "serve": "node server/start.mjs",
-    "audio:scenes": "infisical run --env=dev -- node scripts/gen-audio.mjs scenes"
+    "audio:scenes": "infisical run --env=dev -- node scripts/gen-audio.mjs scenes",
+    "audio:clips": "node scripts/trim-clips.mjs"
   },
   "dependencies": {
     "@fontsource/press-start-2p": "^5.3.0",

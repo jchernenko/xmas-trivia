@@ -541,7 +541,8 @@
     "answer": 1,
     "fact": "It's on her album Merry Christmas, and it earns millions in royalties every holiday season.",
     "difficulty": "easy",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "all-i-want-for-christmas"
   },
   {
     "id": "xmas-035",
@@ -557,7 +558,8 @@
     "answer": 3,
     "fact": "It took 25 years, mostly thanks to streaming.",
     "difficulty": "medium",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "all-i-want-for-christmas"
   },
   {
     "id": "xmas-036",
@@ -573,7 +575,8 @@
     "answer": 2,
     "fact": "Afanasieff co-wrote and produced many of Mariah's 90s hits.",
     "difficulty": "hard",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "all-i-want-for-christmas"
   },
   {
     "id": "xmas-037",
@@ -589,7 +592,8 @@
     "answer": 3,
     "fact": "It's the rock version of \"Carol of the Bells\" made famous by countless 90s light shows.",
     "difficulty": "medium",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "christmas-eve-sarajevo"
   },
   {
     "id": "xmas-038",
@@ -941,7 +945,8 @@
     "answer": 0,
     "fact": "It appeared on their 1998 holiday album, Home for Christmas.",
     "difficulty": "easy",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "merry-christmas-happy-holidays"
   },
   {
     "id": "xmas-060",
@@ -1683,6 +1688,7 @@
     "answer": 2,
     "fact": "Williams also scored Home Alone 2, his collaboration with Chris Columbus continuing on Harry Potter.",
     "difficulty": "expert",
-    "confidence": "high"
+    "confidence": "high",
+    "song": "somewhere-in-my-memory"
   }
 ]
