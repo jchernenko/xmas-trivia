@@ -177,7 +177,9 @@ if (cmd === "voices") {
         parts.forEach(([, who], i) => {
           graph += `[${i}:a]${who === "santa" ? `atempo=${SANTA_RATE},` : ""}aresample=44100,apad=pad_dur=0.35[l${i}];`;
         });
-        graph += parts.map((_, i) => `[l${i}]`).join("") + `concat=n=${parts.length}:v=0:a=1,adelay=900|900,apad=pad_dur=1[v]`;
+        graph +=
+          parts.map((_, i) => `[l${i}]`).join("") +
+          `concat=n=${parts.length}:v=0:a=1,adelay=900|900,apad=pad_dur=1[v]`;
         if (hasBed) {
           graph += `;[${parts.length}:a]volume=0.22,afade=t=in:d=1[bed];[v][bed]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,loudnorm=I=-16:TP=-1.5[m]`;
         } else graph += `;[v]loudnorm=I=-16:TP=-1.5[m]`;

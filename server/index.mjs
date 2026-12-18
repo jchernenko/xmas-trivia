@@ -21,6 +21,35 @@ const TYPES = {
 };
 const MAX_BODY = 64 * 1024;
 
+/**
+ * Send a file, honouring a single HTTP Range request. Browsers need ranges to seek inside audio,
+ * e.g. to start a song clip at its chorus instead of the beginning.
+ */
+function sendFile(req, res, path, type, cache) {
+  const size = statSync(path).size;
+  const headers = { "content-type": type, "cache-control": cache, "accept-ranges": "bytes" };
+  const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? "");
+  if (!m || (!m[1] && !m[2])) {
+    res.writeHead(200, { ...headers, "content-length": size });
+    if (req.method === "HEAD") return res.end();
+    return createReadStream(path).pipe(res);
+  }
+  // "bytes=500-" (from 500), "bytes=500-999", or "bytes=-500" (the last 500).
+  let start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
+  let end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+  if (start >= size || start > end) {
+    res.writeHead(416, { "content-range": `bytes */${size}` });
+    return res.end();
+  }
+  res.writeHead(206, {
+    ...headers,
+    "content-range": `bytes ${start}-${end}/${size}`,
+    "content-length": end - start + 1,
+  });
+  if (req.method === "HEAD") return res.end();
+  createReadStream(path, { start, end }).pipe(res);
+}
+
 function send(res, status, body) {
   res.writeHead(status, { "content-type": "application/json", "cache-control": "no-store" });
   res.end(JSON.stringify(body));
@@ -49,7 +78,12 @@ function readJson(req) {
 }
 
 const MUSIC_FILE = /^[^/\\]{1,200}\.(mp3|m4a|ogg|wav)$/i;
-const MUSIC_TYPES = { ".mp3": "audio/mpeg", ".m4a": "audio/mp4", ".ogg": "audio/ogg", ".wav": "audio/wav" };
+const MUSIC_TYPES = {
+  ".mp3": "audio/mpeg",
+  ".m4a": "audio/mp4",
+  ".ogg": "audio/ogg",
+  ".wav": "audio/wav",
+};
 
 export function createServer({ distDir, dataDir, musicDir, voice: voiceOptions = {} }) {
   const store = createStore(dataDir);
@@ -94,7 +128,10 @@ export function createServer({ distDir, dataDir, musicDir, voice: voiceOptions =
       return send(res, 200, { scores });
     }
     if (req.method === "POST" && path === "/api/voice/request") {
-      const ok = voice.request(String(body.name ?? ""), { kids: !!body.kids, naughty: !!body.naughty });
+      const ok = voice.request(String(body.name ?? ""), {
+        kids: !!body.kids,
+        naughty: !!body.naughty,
+      });
       return send(res, ok ? 202 : 200, { queued: ok, enabled: voice.enabled });
     }
     if (req.method === "POST" && path === "/api/scores/reset") {
@@ -125,8 +162,7 @@ export function createServer({ distDir, dataDir, musicDir, voice: voiceOptions =
     if (!existsSync(target)) return send(res, 500, { error: "Run npm run build first." });
     const type = TYPES[extname(target)] ?? "application/octet-stream";
     const cache = rel.startsWith("assets") ? "public, max-age=31536000, immutable" : "no-cache";
-    res.writeHead(200, { "content-type": type, "cache-control": cache });
-    createReadStream(target).pipe(res);
+    sendFile(req, res, target, type, cache);
   }
 
   return httpServer((req, res) => {
@@ -143,15 +179,13 @@ export function createServer({ distDir, dataDir, musicDir, voice: voiceOptions =
       if (!MUSIC_FILE.test(name) || name.startsWith(".") || !existsSync(p)) {
         return send(res, 404, { error: "not found" });
       }
-      res.writeHead(200, { "content-type": MUSIC_TYPES[extname(name).toLowerCase()], "cache-control": "no-cache" });
-      return createReadStream(p).pipe(res);
+      return sendFile(req, res, p, MUSIC_TYPES[extname(name).toLowerCase()], "no-cache");
     }
     const voiceFile = path.match(/^\/voice\/([^/]+)\/([^/]+)$/);
     if (voiceFile && req.method === "GET") {
       const p = voice.file(voiceFile[1], voiceFile[2]);
       if (!p) return send(res, 404, { error: "not found" });
-      res.writeHead(200, { "content-type": "audio/mpeg", "cache-control": "no-cache" });
-      return createReadStream(p).pipe(res);
+      return sendFile(req, res, p, "audio/mpeg", "no-cache");
     }
     if (path.startsWith("/api/")) {
       api(req, res, path).catch(() => send(res, 500, { error: "server error" }));
