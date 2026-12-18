@@ -51,7 +51,15 @@
       "That's phat. With a P H!",
       "Whoomp! There it is!",
       "Cowabunga, dude!",
-      "Oh snap! Nailed it!"
+      "Oh snap! Nailed it!",
+      "Schwing!",
+      "Totally tubular!",
+      "That's off the hook, yo!",
+      "You go, girl! Or guy! You go, whoever!",
+      "Fresh to death!",
+      "Bodacious! Like, totally bodacious!",
+      "Word to your mother! That's right!",
+      "Score! You're so money and you don't even know it!"
     ],
     "wrong": [
       "As if!",
@@ -59,12 +67,25 @@
       "Psych! Wrong answer!",
       "Don't have a cow, man.",
       "Oof. Not even close, dude.",
-      "Eat my shorts! That's wrong!"
+      "Eat my shorts! That's wrong!",
+      "Not even! That's wrong.",
+      "Whatever! Wrong answer.",
+      "Bogus, dude. Totally bogus.",
+      "Major buzzkill. That's not it.",
+      "Swing and a miss, homie!",
+      "Wrong! Somebody call the Psychic Friends Network.",
+      "Is that your final answer? 'Cause it's wrong.",
+      "D'oh! So close... ish."
     ],
     "timeout": [
       "Hello? McFly? Time's up!",
       "Too slow, yo! Time's up!",
-      "Earth to player! Time's up!"
+      "Earth to player! Time's up!",
+      "Time's up! Did your pager go off?",
+      "Buffering... buffering... time's up!",
+      "Slower than a dial-up modem! Time's up!",
+      "No Tamagotchi breaks! Time's up!",
+      "Clock's out, dude. Be kind, rewind!"
     ],
     "lifeline": [
       "Psst! I'll get rid of two wrong ones. You owe me a cookie.",

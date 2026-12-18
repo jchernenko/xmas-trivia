@@ -50,7 +50,15 @@
       "Damn! Somebody's a smart drunk!",
       "Nailed it! Like Santa nails Mrs. Claus on Christmas Eve! ...Too far? Too far.",
       "Whoomp! There it is!",
-      "Look at you, you sexy genius!"
+      "Look at you, you sexy genius!",
+      "Hell yes! Somebody pour this genius a shot!",
+      "Damn, you're smarter than you look. And you look pretty damn good.",
+      "Correct! Brains AND a nice ass? Merry Christmas to me.",
+      "Show-off. Sexy, sexy show-off.",
+      "Nailed it! First thing you've nailed all year, I bet.",
+      "Cheers to you, you drunk little encyclopedia!",
+      "Right! Mrs. Claus is impressed. Santa, not so much.",
+      "Oh hell yeah, big brain energy! Take your pants off. Kidding! ...Mostly."
     ],
     "wrong": [
       "As if! Put the drink down, dude.",
@@ -58,12 +66,25 @@
       "Wrong! Did you go to school, or just to the bar?",
       "Oof. That was dumber than a reindeer's ass.",
       "Psych! Wrong, dumbass!",
-      "Nope! Drink!"
+      "Nope! Drink!",
+      "Wrong! Dumber than eggnog and tequila.",
+      "Nope. Even the reindeer knew that one, and they eat yellow snow.",
+      "Wrong! Bless your heart, and your empty, empty head.",
+      "Oh honey, no. Cut them off, bartender!",
+      "Not even close! Was that the vodka talking?",
+      "Wrong! That's going on the naughty list. In Sharpie.",
+      "Ouch. That answer just ruined Christmas.",
+      "Wrong! Go sit on Santa's lap and think about what you did."
     ],
     "timeout": [
       "Hello? McFly? Did you pass out?",
       "Time's up! Too busy checking out the bartender?",
-      "Earth to drunk person! Time's up!"
+      "Earth to drunk person! Time's up!",
+      "Time's up! Did you fall asleep in the eggnog?",
+      "Stop texting your ex and answer the damn question! Time's up!",
+      "Too slow! That's what she said.",
+      "Tick tock, drunky. Time's up.",
+      "Time's up! Were you even awake for that one?"
     ],
     "lifeline": [
       "Fine, I'll help. Two wrong answers, gone. Now you owe me a body shot.",
