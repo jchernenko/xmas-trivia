@@ -994,7 +994,7 @@
     "answer": 1,
     "fact": "Its watery guitar riff sounds so much like Killing Joke's \"Eighties\" that Nirvana's label worried about releasing it as a single.",
     "difficulty": "easy",
-    "confidence": "check",
+    "confidence": "high",
     "song": "come-as-you-are",
     "audio": "come-as-you-are.mp3",
     "clip": {
@@ -1842,7 +1842,7 @@
     "answer": 1,
     "fact": "It's about a guy who gets arrested for attacking Christmas carolers.",
     "difficulty": "hard",
-    "confidence": "check",
+    "confidence": "high",
     "song": "i-wont-be-home-for-christmas",
     "audio": "i-wont-be-home-for-christmas.mp3",
     "clip": {
