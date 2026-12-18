@@ -228,6 +228,7 @@ export function App() {
             category={screen.category}
             questions={screen.questions}
             config={screen.config}
+            onQuit={home}
             onDone={(score, correct) => {
               const verdict = verdictFor(correct, screen.questions.length);
               playUrl(verdict.url, undefined, readingMs(verdict.text));

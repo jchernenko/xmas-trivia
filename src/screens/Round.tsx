@@ -39,6 +39,8 @@ interface RoundProps {
   questions: Question[];
   config: RoundConfig;
   onDone: (score: number, correct: number) => void;
+  /** The player quit mid-round (after confirming): nothing is saved. */
+  onQuit: () => void;
 }
 
 function questionAudio(q: Question) {
@@ -48,7 +50,7 @@ function questionAudio(q: Question) {
   return promptUrl(q.id);
 }
 
-export function Round({ category, questions, config, onDone }: RoundProps) {
+export function Round({ category, questions, config, onDone, onQuit }: RoundProps) {
   const QUESTION_MS = config.questionMs;
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<Phase>("intro");
@@ -74,6 +76,9 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
   const [lifelineUsed, setLifelineUsed] = useState(false);
   const [removed, setRemoved] = useState<number[]>([]);
   const [elfHelp, setElfHelp] = useState<Line | null>(null);
+  /** The "quit this round?" pop-up is open: the clock is frozen and the round doesn't advance. */
+  const [confirmQuit, setConfirmQuit] = useState(false);
+  const pausedAt = useRef(0);
   const deadline = useRef(Infinity);
   const answered = useRef(false);
   const streak = useRef({ right: 0, wrong: 0 });
@@ -191,9 +196,9 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
     [q, index, questions.length, questionMs, isSnowball, blizzard],
   );
 
-  // Countdown.
+  // Countdown (frozen while the quit pop-up is open).
   useEffect(() => {
-    if (phase !== "answering") return;
+    if (phase !== "answering" || confirmQuit) return;
     const id = window.setInterval(() => {
       const left = Math.max(0, deadline.current - performance.now());
       setMsLeft(left);
@@ -201,7 +206,44 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
       if (left <= 0) answer(null);
     }, 100);
     return () => window.clearInterval(id);
-  }, [phase, answer]);
+  }, [phase, answer, confirmQuit]);
+
+  const openQuit = () => {
+    sfx.click();
+    pausedAt.current = performance.now();
+    setConfirmQuit(true);
+  };
+  // Keep playing: the clock picks up with the time it had left.
+  const keepPlaying = () => {
+    sfx.click();
+    if (Number.isFinite(deadline.current))
+      deadline.current += performance.now() - pausedAt.current;
+    setConfirmQuit(false);
+  };
+  const quit = () => {
+    stopSpeech();
+    sfx.click();
+    onQuit();
+  };
+  const quitDialog = confirmQuit && (
+    <div className="quit-overlay" role="dialog" aria-modal="true" aria-label="Quit this round?">
+      <Win title="QUIT.EXE" icon="🚪" tone="navy" className="quit-win">
+        <p className="quit-text">
+          🎅 Leaving already?
+          <br />
+          Your score for this round won't count.
+        </p>
+        <div className="row-end">
+          <button className="btn" onClick={keepPlaying}>
+            Keep playing
+          </button>
+          <button className="btn danger" onClick={quit}>
+            Quit round
+          </button>
+        </div>
+      </Win>
+    </div>
+  );
 
   // Ask an Elf (once per round, while the clock runs): two wrong answers disappear.
   const askElf = () => {
@@ -227,11 +269,11 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
     return () => window.clearTimeout(id);
   }, [phase, index]);
   useEffect(() => {
-    if (phase === "feedback" && minTimeUp && speechDone) {
+    if (phase === "feedback" && minTimeUp && speechDone && !confirmQuit) {
       const id = window.setTimeout(next, 600);
       return () => window.clearTimeout(id);
     }
-  }, [phase, minTimeUp, speechDone, next]);
+  }, [phase, minTimeUp, speechDone, next, confirmQuit]);
 
   if (phase === "intro") {
     return (
@@ -247,11 +289,15 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
           </div>
           <Speech line={intro} big />
           <div className="row-end">
+            <button className="btn" onClick={openQuit}>
+              ✕ Quit
+            </button>
             <button className="btn" onClick={() => setPhase("listening")}>
               Skip ▸
             </button>
           </div>
         </Win>
+        {quitDialog}
       </div>
     );
   }
@@ -357,6 +403,9 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
               🧝 {lifelineUsed ? "Elf used" : "Ask an Elf (50/50)"}
             </button>
             {elfHelp && <Speech line={elfHelp} />}
+            <button className="btn quit-btn" onClick={openQuit}>
+              ✕ Quit
+            </button>
           </div>
         )}
         {phase !== "feedback" && <div className="feedback placeholder" aria-hidden />}
@@ -375,6 +424,7 @@ export function Round({ category, questions, config, onDone }: RoundProps) {
           </div>
         )}
       </Win>
+      {quitDialog}
     </div>
   );
 }
