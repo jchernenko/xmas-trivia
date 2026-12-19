@@ -227,7 +227,13 @@ if (cmd === "voices") {
         if (q.category === "kidslittle" || q.category === "kidsbig") {
           mkdirSync(choiceDir, { recursive: true });
           for (const [i, c] of q.choices.entries()) {
-            const text = c.replace(/^[^\p{L}\p{N}]+/u, "").trim();
+            // Little Elves answers are "emoji word(s)": drop the whole first token, so a number
+            // emoji like "2️⃣ Two" isn't read as "2 Two". Big Elves answers have no emoji.
+            const text = (
+              q.category === "kidslittle"
+                ? c.replace(/^\S+\s+/, "")
+                : c.replace(/^[^\p{L}\p{N}]+/u, "")
+            ).trim();
             await tts(voice, text, join(choiceDir, `${q.id}-${i + 1}.mp3`), STYLE_SETTINGS.reader);
           }
         }
