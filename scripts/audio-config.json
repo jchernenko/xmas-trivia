@@ -2,7 +2,8 @@
   "model": "eleven_multilingual_v2",
   "voices": {
     "santa": "miOYKewB8xd44lXxU1yw",
-    "elf": "7zoixx2reelPHqsL6WsW"
+    "elf": "7zoixx2reelPHqsL6WsW",
+    "singer": "iGIiZJ3dsHolzsKcPyHy"
   },
   "styleVoices": {
     "deadpan": "SAz9YHcvj6GT2YYXdXww",
@@ -11,7 +12,13 @@
     "trailer": "FF7KdobWPaiR0vkcALHF"
   },
   "auditionVoices": [
-    { "id": "MDLAMJ0jxkpYkjXbmG4t", "name": "Santa-JerryB" },
-    { "id": "miOYKewB8xd44lXxU1yw", "name": "Santa-Carter" }
+    {
+      "id": "MDLAMJ0jxkpYkjXbmG4t",
+      "name": "Santa-JerryB"
+    },
+    {
+      "id": "miOYKewB8xd44lXxU1yw",
+      "name": "Santa-Carter"
+    }
   ]
 }

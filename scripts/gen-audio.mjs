@@ -38,6 +38,8 @@ const STYLE_SETTINGS = {
   host: { stability: 0.35, similarity_boost: 0.8, style: 0.6 },
   santa: { stability: 0.35, similarity_boost: 0.8, style: 0.6 },
   elf: { stability: 0.3, similarity_boost: 0.8, style: 0.7 },
+  // Santa's singing voice: loose and expressive so it actually carries a tune.
+  singer: { stability: 0.3, similarity_boost: 0.8, style: 0.8 },
   reader: { stability: 0.5, similarity_boost: 0.8, style: 0.4 },
   deadpan: { stability: 0.9, similarity_boost: 0.8, style: 0 },
   butler: { stability: 0.75, similarity_boost: 0.8, style: 0.2 },

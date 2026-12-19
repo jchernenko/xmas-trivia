@@ -110,5 +110,16 @@
       "M C Jingles in the house, and I am three eggnogs deep. If I slur a question, that's a you problem. Let's go!",
       "Alright, you beautiful disaster. I ask, you answer, Santa judges. Hit me!"
     ]
+  },
+  "singer": {
+    "perfect": [
+      "Fifteen for fifteen, you show-off, you nerd! The smartest damn elf that Santa's ever heard! Ho ho ho!",
+      "Deck the halls with perfect scores, fa la la la la, la la la la! Santa wants to buy you drinks, and maybe something more! Fa la la la la!"
+    ],
+    "coal": [
+      "Coal, coal, coal... you're getting coooal. You suck at this game, and now everyone knows. Ho ho ho!",
+      "Silent night, painful night, you got barely anything right. Go get a drink and sit in the corner... Merry Christmas, you disaster!",
+      "Jingle bells, your score's a mess, you really blew it, damn! Go get a drink and try again, you sad little lamb!"
+    ]
   }
 }

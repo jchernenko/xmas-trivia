@@ -72,5 +72,7 @@ describe("speaker speed", () => {
     const { SPEAKER_RATE } = await import("./media");
     expect(SPEAKER_RATE.santa).toBeGreaterThan(1);
     expect(SPEAKER_RATE.elf).toBe(1);
+    // Speeding up the singing would wreck the tune.
+    expect(SPEAKER_RATE.singer).toBe(1);
   });
 });

@@ -121,5 +121,17 @@
       "What's up, party people! M C Jingles here. I ask 'em, you answer 'em. Don't have a cow, man. Here we go!",
       "Booyah! M C Jingles on the mic! Quick tip: you can answer while I'm still reading. Ready? Let's get jiggy!"
     ]
+  },
+  "singer": {
+    "perfect": [
+      "Fifteen for fifteen, oh what a sight! You're the smartest elf at the party tonight! Ho ho ho!",
+      "Deck the halls with perfect scores, fa la la la la, la la la la! Nobody's been this smart before, fa la la la la, la la la la!",
+      "Jingle bells, you're really swell, you got them all just right! Santa's proud, so sing it loud, you're a genius tonight!"
+    ],
+    "coal": [
+      "Coal, coal, coal... you're getting coooal. A lump in your stocking is all that you've got. Coal, coal, coal... ho ho... not.",
+      "Silent night, lonely night, you got hardly any right. Santa checked his list once more... yep. Still coal.",
+      "Oh Christmas tree, oh Christmas tree, how wrong your answers be-ee! Oh Christmas tree, oh Christmas tree... there's always next year for thee!"
+    ]
   }
 }

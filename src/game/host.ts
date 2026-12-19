@@ -70,12 +70,29 @@ export const VERDICT_HEADING: Record<Verdict, string> = {
   coal: "🪨 COAL 🪨",
 };
 
+/** How often a coal round gets Santa's sung coal carol instead of a spoken line. A perfect
+ *  score is rare, so it always gets the serenade. */
+export const COAL_SONG_RATE = 1 / 3;
+
+/** Whether Santa sings this verdict (his singing voice) instead of speaking it. */
+export const singsVerdict = (tier: Verdict, rng: () => number = Math.random) =>
+  tier === "perfect" || (tier === "coal" && rng() < COAL_SONG_RATE);
+
 /** Santa's end-of-round verdict. Kids keep their gentle two-way nice/naughty lines. */
-export function verdictFor(correct: number, total: number, kids = false) {
+export function verdictFor(
+  correct: number,
+  total: number,
+  kids = false,
+  rng: () => number = Math.random,
+) {
   if (kids) {
     const kind = total > 0 && correct / total >= NICE_SHARE ? "nice" : "naughty";
     return { line: pickLine("santa", kind as SantaKind), heading: null };
   }
   const tier = verdictTier(correct, total);
-  return { line: pickLine("santa", tier), heading: VERDICT_HEADING[tier] };
+  const line =
+    singsVerdict(tier, rng) && (tier === "perfect" || tier === "coal")
+      ? pickLine("singer", tier)
+      : pickLine("santa", tier);
+  return { line, heading: VERDICT_HEADING[tier] };
 }

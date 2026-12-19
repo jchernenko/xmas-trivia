@@ -3,6 +3,7 @@ import type { Line } from "../audio/media";
 const WHO = {
   santa: { icon: "🎅", name: "Santa" },
   elf: { icon: "🧝", name: "MC Jingles" },
+  singer: { icon: "🎅🎵", name: "Santa (singing)" },
 };
 
 /** A subtitle for whatever Santa or the elf is saying (useful at a loud party, and the fallback

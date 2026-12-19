@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MIDWAY_INDEX } from "./engine";
-import { chooseReaction, VERDICT_HEADING, verdictTier } from "./host";
+import { chooseReaction, singsVerdict, VERDICT_HEADING, verdictTier } from "./host";
 import nice from "../data/lines.json";
 import naughty from "../data/lines-naughty.json";
 import kidLines from "../data/lines-kids.json";
@@ -75,5 +75,25 @@ describe("verdict lines", () => {
   });
   it("every tier has a heading", () => {
     for (const t of tiers) expect(VERDICT_HEADING[t]).toBeTruthy();
+  });
+});
+
+describe("singing verdicts", () => {
+  it("always sings a perfect score", () => {
+    expect(singsVerdict("perfect", () => 0.99)).toBe(true);
+  });
+  it("sings coal about a third of the time", () => {
+    expect(singsVerdict("coal", () => 0.1)).toBe(true);
+    expect(singsVerdict("coal", () => 0.5)).toBe(false);
+  });
+  it("never sings the middle levels", () => {
+    for (const t of ["great", "good", "close"] as const)
+      expect(singsVerdict(t, () => 0)).toBe(false);
+  });
+  it("has songs in both modes", () => {
+    for (const set of [nice, naughty]) {
+      expect(set.singer.perfect.length).toBeGreaterThan(0);
+      expect(set.singer.coal.length).toBeGreaterThan(0);
+    }
   });
 });

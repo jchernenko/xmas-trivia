@@ -28,13 +28,14 @@ const byPath = new Map(
   Object.entries(files).map(([path, url]) => [path.replace("../assets/audio/", ""), url]),
 );
 
-export type Speaker = "santa" | "elf";
+/** "singer" is Santa's singing voice (a separate ElevenLabs voice), for the end-of-round songs. */
+export type Speaker = "santa" | "elf" | "singer";
 
 /**
  * Playback speed per speaker. Santa's voice is slow, so he's played faster; the browser keeps
  * his pitch, so he still sounds like Santa. Change the number here to taste (1 = as recorded).
  */
-export const SPEAKER_RATE: Record<Speaker, number> = { santa: 1.2, elf: 1 };
+export const SPEAKER_RATE: Record<Speaker, number> = { santa: 1.2, elf: 1, singer: 1 };
 
 /** Remembers who speaks each recording, so playUrl() can use the right speed. */
 const rateFor = new Map<string, number>();
@@ -44,6 +45,7 @@ export function withSpeaker<T extends { speaker: Speaker; url?: string }>(line: 
 }
 export type SantaKind = keyof typeof lines.santa;
 export type ElfKind = keyof typeof lines.elf;
+export type SingerKind = keyof typeof lines.singer;
 
 export interface Line {
   speaker: Speaker;
@@ -61,10 +63,14 @@ export const subtitle = (text: string) =>
 
 export function pickLine(speaker: "santa", kind: SantaKind): Line;
 export function pickLine(speaker: "elf", kind: ElfKind): Line;
+export function pickLine(speaker: "singer", kind: SingerKind): Line;
 export function pickLine(speaker: Speaker, kind: string): Line {
   // Kids' Corner beats everything; then Naughty; then the clean set. A set missing a kind falls back.
   const set = kids ? kidLines : naughty ? naughtyLines : null;
-  const special = set ? (set[speaker] as Record<string, string[]>)[kind] : undefined;
+  // (Kids' lines have no singer, so a set may lack the speaker too.)
+  const special = (set as Record<string, Record<string, string[]> | undefined> | null)?.[speaker]?.[
+    kind
+  ];
   const texts = special?.length ? special : (lines[speaker] as Record<string, string[]>)[kind];
   const prefix = special?.length ? (kids ? "kids-" : "naughty-") : "";
   const i = Math.floor(Math.random() * texts.length);

@@ -670,8 +670,12 @@ body {
   font-family: var(--pixel);
   font-size: 0.55em;
 }
-.speech-santa .speech-who {
+.speech-santa .speech-who,
+.speech-singer .speech-who {
   color: var(--red-a);
+}
+.speech-singer {
+  font-style: italic;
 }
 .speech-elf .speech-who {
   color: var(--green-a);
