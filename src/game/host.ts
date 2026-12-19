@@ -18,6 +18,16 @@ export interface AnswerContext {
 /** How often MC Jingles reacts when Santa has nothing to say. */
 export const ELF_REACTION_RATE = 0.6;
 
+/** The clock goes red (and MC Jingles may hurry them up) with this much time left. */
+export const LOW_TIME_MS = 5000;
+/** How often MC Jingles says "Tick tock!" when the clock runs low: often enough to be funny,
+ *  not every question. */
+export const HURRY_RATE = 0.4;
+/** Whether MC Jingles hurries the player on this question. Never on the Blizzard finale, which
+ *  stays tense and quiet. */
+export const shouldHurry = (blizzard: boolean, rng: () => number = Math.random) =>
+  !blizzard && rng() < HURRY_RATE;
+
 export type Reaction =
   | { speaker: "santa"; kind: "streak" | "cold" | "midway" }
   | { speaker: "elf"; kind: "correct" | "wrong" | "timeout" }

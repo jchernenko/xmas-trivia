@@ -223,8 +223,8 @@ if (cmd === "voices") {
       } else {
         const voice = need(config.voices.elf, "voices.elf");
         await tts(voice, q.prompt, join(promptDir, `${q.id}.mp3`), STYLE_SETTINGS.reader);
-        // Little Elves: each answer choice is read aloud too (emoji stripped).
-        if (q.category === "kidslittle") {
+        // Kids' Corner (both age groups): each answer choice is read aloud too (emoji stripped).
+        if (q.category === "kidslittle" || q.category === "kidsbig") {
           mkdirSync(choiceDir, { recursive: true });
           for (const [i, c] of q.choices.entries()) {
             const text = c.replace(/^[^\p{L}\p{N}]+/u, "").trim();

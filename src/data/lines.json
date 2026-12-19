@@ -125,6 +125,14 @@
       "Story time! Santa's gonna describe a 90's song, super literally. You tell me which song it is!",
       "Okay, Santa's got a song stuck in his head, but he can only describe it. Listen up, then name that song!",
       "Heads up! Santa's about to explain a 90's song the long way. You guess which one!"
+    ],
+    "hurry": [
+      "Tick tock!",
+      "Clock's tickin'!",
+      "Five seconds, dude!",
+      "Hurry up! Santa's waiting!",
+      "Come on, come on!",
+      "Final answer?!"
     ]
   },
   "singer": {

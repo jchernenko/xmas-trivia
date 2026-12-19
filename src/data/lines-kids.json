@@ -55,6 +55,12 @@
     "intro": [
       "Hi friend! I'm M C Jingles, Santa's helper! I'll read every question to you. Just tap the answer you think is right. Ready? Let's go!",
       "Yay, a new player! I'm M C Jingles! Listen carefully, take your time, and have fun! Here comes question one!"
+    ],
+    "hurry": [
+      "Hurry, hurry!",
+      "Quick, pick one!",
+      "Almost out of time!",
+      "You can do it, pick one!"
     ]
   }
 }

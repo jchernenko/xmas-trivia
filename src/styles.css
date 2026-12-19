@@ -385,6 +385,33 @@ body {
 .seg.on {
   background: var(--navy-a);
 }
+/* Last 5 seconds: red, pulsing, with a big countdown over the bar. */
+.progress {
+  position: relative;
+}
+.progress.low .seg.on {
+  background: var(--red-a);
+  animation: low-pulse 0.5s steps(2, jump-none) infinite alternate;
+}
+.low-count {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--pixel);
+  font-size: 18px;
+  color: #fff;
+  text-shadow:
+    2px 2px 0 #000,
+    -1px -1px 0 #000;
+  pointer-events: none;
+}
+@keyframes low-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
 .prompt {
   font-size: 1.9em;
   line-height: 1.15;
@@ -1091,7 +1118,8 @@ body {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .round-win.blizzard {
+  .round-win.blizzard,
+  .progress.low .seg.on {
     animation: none;
   }
 }

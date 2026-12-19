@@ -18,12 +18,12 @@ export interface RoundConfig {
   kids: boolean;
 }
 
-/** Grown-ups: 15 questions, 15 s. Kids: 10 questions, 25 s; the little ones hear the choices read. */
+/** Grown-ups: 15 questions, 15 s. Kids: 10 questions, 25 s, and MC Jingles reads them the answers too. */
 export function roundConfig(category: Category): RoundConfig {
   if (!isKids(category)) {
     return { length: ROUND_LENGTH, questionMs: QUESTION_MS, readChoices: false, kids: false };
   }
-  return { length: 10, questionMs: 25_000, readChoices: category === "kidslittle", kids: true };
+  return { length: 10, questionMs: 25_000, readChoices: true, kids: true };
 }
 
 type Rng = () => number;

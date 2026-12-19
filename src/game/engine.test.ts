@@ -83,7 +83,7 @@ describe("roundConfig", () => {
       readChoices: true,
       kids: true,
     });
-    expect(roundConfig("kidsbig")).toMatchObject({ length: 10, readChoices: false, kids: true });
+    expect(roundConfig("kidsbig")).toMatchObject({ length: 10, readChoices: true, kids: true });
   });
   it("shuffled choices remember their original order", () => {
     const s = shuffleChoices(q("x"));

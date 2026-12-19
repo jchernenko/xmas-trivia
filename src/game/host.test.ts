@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MIDWAY_INDEX } from "./engine";
-import { chooseReaction, singsVerdict, VERDICT_HEADING, verdictTier } from "./host";
+import { chooseReaction, shouldHurry, singsVerdict, VERDICT_HEADING, verdictTier } from "./host";
 import nice from "../data/lines.json";
 import naughty from "../data/lines-naughty.json";
 import kidLines from "../data/lines-kids.json";
@@ -95,5 +95,18 @@ describe("singing verdicts", () => {
       expect(set.singer.perfect.length).toBeGreaterThan(0);
       expect(set.singer.coal.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("low-time hurry", () => {
+  it("hurries on some questions, not all", () => {
+    expect(shouldHurry(false, () => 0.1)).toBe(true);
+    expect(shouldHurry(false, () => 0.9)).toBe(false);
+  });
+  it("never hurries the Blizzard finale", () => {
+    expect(shouldHurry(true, () => 0)).toBe(false);
+  });
+  it("has hurry lines for nice, naughty and kids", () => {
+    for (const set of [nice, naughty, kidLines]) expect(set.elf.hurry.length).toBeGreaterThan(0);
   });
 });

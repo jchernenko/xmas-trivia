@@ -11,7 +11,7 @@ import {
   SNOWBALL_MULTIPLIER,
   type RoundConfig,
 } from "../game/engine";
-import { reactionFor } from "../game/host";
+import { LOW_TIME_MS, reactionFor, shouldHurry } from "../game/host";
 import {
   choiceUrl,
   clipUrl,
@@ -81,6 +81,8 @@ export function Round({ category, questions, config, onDone, onQuit }: RoundProp
   const pausedAt = useRef(0);
   const deadline = useRef(Infinity);
   const answered = useRef(false);
+  /** The low-time moment has happened for this question (so the hurry line comes once at most). */
+  const hurried = useRef(false);
   const streak = useRef({ right: 0, wrong: 0 });
   const q = questions[index];
   const isSnowball = index === snowball;
@@ -121,6 +123,7 @@ export function Round({ category, questions, config, onDone, onQuit }: RoundProp
     setElfHelp(null);
     setAnnounce(null);
     answered.current = false;
+    hurried.current = false;
     deadline.current = Infinity;
     setPhase("listening");
     // Once answered (or moved on), nothing still queued for this question may run: no more
@@ -230,11 +233,21 @@ export function Round({ category, questions, config, onDone, onQuit }: RoundProp
     const id = window.setInterval(() => {
       const left = Math.max(0, deadline.current - performance.now());
       setMsLeft(left);
-      if (left <= 5000 && Math.ceil(left / 1000) !== Math.ceil((left + 100) / 1000)) sfx.tick();
+      if (left <= LOW_TIME_MS && Math.ceil(left / 1000) !== Math.ceil((left + 100) / 1000))
+        sfx.tick();
+      // Running low: sometimes MC Jingles hurries them along (once per question).
+      if (left <= LOW_TIME_MS && left > 0 && !hurried.current) {
+        hurried.current = true;
+        if (shouldHurry(blizzard)) {
+          const line = pickLine("elf", "hurry");
+          setAnnounce(line);
+          playUrl(line.url, () => setAnnounce(null), readingMs(line.text));
+        }
+      }
       if (left <= 0) answer(null);
     }, 100);
     return () => window.clearInterval(id);
-  }, [phase, answer, confirmQuit]);
+  }, [phase, answer, confirmQuit, blizzard]);
 
   const openQuit = () => {
     sfx.click();
@@ -332,6 +345,8 @@ export function Round({ category, questions, config, onDone, onQuit }: RoundProp
   const segments = 20;
   const filled = Math.ceil((msLeft / questionMs) * segments);
   const listening = phase === "listening";
+  // Last few seconds: the bar goes red and pulses, with a big countdown on it.
+  const low = phase === "answering" && msLeft > 0 && msLeft <= LOW_TIME_MS;
 
   return (
     <div className="screen center">
@@ -356,10 +371,15 @@ export function Round({ category, questions, config, onDone, onQuit }: RoundProp
           </>
         }
       >
-        <div className="progress" aria-label="time left">
+        <div className={low ? "progress low" : "progress"} aria-label="time left">
           {Array.from({ length: segments }, (_, i) => (
             <span key={i} className={i < (listening ? segments : filled) ? "seg on" : "seg"} />
           ))}
+          {low && (
+            <span className="low-count" aria-live="assertive">
+              ⏰ {Math.ceil(msLeft / 1000)}
+            </span>
+          )}
         </div>
 
         {isSnowball && <div className="snowball-banner">❄️ SNOWBALL! DOUBLE POINTS ❄️</div>}
