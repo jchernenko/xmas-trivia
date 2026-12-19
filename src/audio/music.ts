@@ -16,6 +16,34 @@ let ducked = false;
 let fade = 0;
 let wanted = false;
 
+/** Where the music was, so a page reload or kiosk restart carries on instead of starting the
+ *  mix over from the top. Saved every few seconds and whenever it pauses. */
+const SPOT_KEY = "xmas-trivia.music-spot";
+interface Spot {
+  track: string;
+  time: number;
+}
+function saveSpot() {
+  if (!el || !playlist.length) return;
+  const track = playlist[(index - 1 + playlist.length) % playlist.length];
+  try {
+    localStorage.setItem(SPOT_KEY, JSON.stringify({ track, time: el.currentTime } satisfies Spot));
+  } catch {
+    /* storage full or blocked: just start from the top next time */
+  }
+}
+function savedSpot(): Spot | null {
+  try {
+    const s = JSON.parse(localStorage.getItem(SPOT_KEY) ?? "null") as Spot | null;
+    return s && typeof s.track === "string" && Number.isFinite(s.time) ? s : null;
+  } catch {
+    return null;
+  }
+}
+window.setInterval(() => {
+  if (el && !el.paused) saveSpot();
+}, 5000);
+
 const level = () => (isMuted() ? 0 : MUSIC_LEVEL * getVolume() * (ducked ? DUCKED : 1));
 onVolume(() => {
   if (el && !fade) el.volume = level();
@@ -51,14 +79,19 @@ async function loadPlaylist(): Promise<string[]> {
   }
 }
 
-function playNext() {
+function playNext(resumeAt = 0) {
   if (!wanted || !playlist.length) return;
   const track = playlist[index % playlist.length];
   index++;
-  el?.pause();
+  if (el) {
+    el.onpause = null; // moving on to the next song isn't a spot to come back to
+    el.pause();
+  }
   el = new Audio(`/music/${encodeURIComponent(track)}`);
+  if (resumeAt > 0) el.currentTime = resumeAt;
   el.volume = level();
-  el.onended = playNext;
+  el.onpause = saveSpot;
+  el.onended = () => playNext();
   el.onerror = () => window.setTimeout(playNext, 1000);
   play(el);
 }
@@ -72,7 +105,16 @@ export async function startMusic() {
     if (el.paused) play(el);
     return;
   }
-  if (!playlist.length) playlist = await loadPlaylist();
+  if (!playlist.length) {
+    playlist = await loadPlaylist();
+    // First start since the page loaded: carry on from where the music was last time.
+    const spot = savedSpot();
+    const at = spot ? playlist.indexOf(spot.track) : -1;
+    if (at >= 0) {
+      index = at;
+      return playNext(spot!.time);
+    }
+  }
   playNext();
 }
 
