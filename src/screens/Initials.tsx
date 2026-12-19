@@ -14,10 +14,13 @@ export function Initials({
   correct,
   total,
   verdict,
+  heading,
   lastName,
   onSave,
 }: {
   verdict: Line;
+  /** How the round went ("🪨 COAL 🪨"), for grown-up rounds; kids get none. */
+  heading?: string | null;
   score: number;
   correct: number;
   total: number;
@@ -52,6 +55,7 @@ export function Initials({
         <p className="big-score">
           {score} <small>points</small>
         </p>
+        {heading && <div className="verdict-heading">{heading}</div>}
         <Speech line={verdict} />
         <p className="sub">
           {correct} of {total} correct. Type your name for the scoreboard:

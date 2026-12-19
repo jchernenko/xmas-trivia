@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { MIDWAY_INDEX } from "./engine";
-import { chooseReaction } from "./host";
+import { chooseReaction, VERDICT_HEADING, verdictTier } from "./host";
+import nice from "../data/lines.json";
+import naughty from "../data/lines-naughty.json";
+import kidLines from "../data/lines-kids.json";
 
 const ctx = (o: Partial<Parameters<typeof chooseReaction>[0]>) => ({
   index: 1,
@@ -39,5 +42,38 @@ describe("chooseReaction", () => {
       "timeout",
     );
     expect(chooseReaction(ctx({}), never)).toBeNull();
+  });
+});
+
+describe("verdictTier", () => {
+  it("grades a 15-question round from perfect down to coal", () => {
+    expect(verdictTier(15, 15)).toBe("perfect");
+    expect(verdictTier(14, 15)).toBe("great");
+    expect(verdictTier(12, 15)).toBe("great");
+    expect(verdictTier(11, 15)).toBe("good");
+    expect(verdictTier(9, 15)).toBe("good");
+    expect(verdictTier(8, 15)).toBe("close");
+    expect(verdictTier(6, 15)).toBe("close");
+    expect(verdictTier(5, 15)).toBe("coal");
+    expect(verdictTier(0, 15)).toBe("coal");
+  });
+  it("treats an empty round as coal", () => {
+    expect(verdictTier(0, 0)).toBe("coal");
+  });
+});
+
+describe("verdict lines", () => {
+  const tiers = ["perfect", "great", "good", "close", "coal"] as const;
+  it("has lines for every tier in both modes", () => {
+    for (const set of [nice, naughty])
+      for (const t of tiers)
+        expect((set.santa as Record<string, string[]>)[t]?.length).toBeGreaterThan(0);
+  });
+  it("kids keep their own nice/naughty verdicts", () => {
+    expect(kidLines.santa.nice.length).toBeGreaterThan(0);
+    expect(kidLines.santa.naughty.length).toBeGreaterThan(0);
+  });
+  it("every tier has a heading", () => {
+    for (const t of tiers) expect(VERDICT_HEADING[t]).toBeTruthy();
   });
 });

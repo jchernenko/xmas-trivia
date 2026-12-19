@@ -509,6 +509,12 @@ body {
   margin: 0.2em 0;
   color: var(--red-a);
 }
+.verdict-heading {
+  font-family: var(--pixel);
+  font-size: clamp(16px, 1.8vw, 30px);
+  color: var(--green-a);
+  margin: 0 0 0.4em;
+}
 .big-score small {
   font-family: var(--term);
   font-size: 0.6em;

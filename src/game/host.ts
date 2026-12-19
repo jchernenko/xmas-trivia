@@ -1,4 +1,4 @@
-import { pickLine, quipFor, type Line } from "../audio/media";
+import { pickLine, quipFor, type Line, type SantaKind } from "../audio/media";
 import { midwayIndex, NICE_SHARE, ROUND_LENGTH } from "./engine";
 
 export interface AnswerContext {
@@ -46,6 +46,36 @@ export function reactionFor(ctx: AnswerContext): Line | null {
   return r.speaker === "santa" ? pickLine("santa", r.kind) : pickLine("elf", r.kind);
 }
 
-/** Santa's end-of-round verdict. */
-export const verdictFor = (correct: number, total: number) =>
-  pickLine("santa", total > 0 && correct / total >= NICE_SHARE ? "nice" : "naughty");
+/** How a grown-up round went, from a perfect score down to coal. Nice list starts at NICE_SHARE. */
+export type Verdict = "perfect" | "great" | "good" | "close" | "coal";
+export const GREAT_SHARE = 0.8;
+export const CLOSE_SHARE = 0.4;
+
+export function verdictTier(correct: number, total: number): Verdict {
+  if (total <= 0) return "coal";
+  const share = correct / total;
+  if (correct >= total) return "perfect";
+  if (share >= GREAT_SHARE) return "great";
+  if (share >= NICE_SHARE) return "good";
+  if (share >= CLOSE_SHARE) return "close";
+  return "coal";
+}
+
+/** The heading shown with Santa's verdict on the name screen. */
+export const VERDICT_HEADING: Record<Verdict, string> = {
+  perfect: "🏆 PERFECT SCORE! 🏆",
+  great: "⭐ TOP OF THE NICE LIST ⭐",
+  good: "🎄 NICE LIST 🎄",
+  close: "😬 SO CLOSE 😬",
+  coal: "🪨 COAL 🪨",
+};
+
+/** Santa's end-of-round verdict. Kids keep their gentle two-way nice/naughty lines. */
+export function verdictFor(correct: number, total: number, kids = false) {
+  if (kids) {
+    const kind = total > 0 && correct / total >= NICE_SHARE ? "nice" : "naughty";
+    return { line: pickLine("santa", kind as SantaKind), heading: null };
+  }
+  const tier = verdictTier(correct, total);
+  return { line: pickLine("santa", tier), heading: VERDICT_HEADING[tier] };
+}

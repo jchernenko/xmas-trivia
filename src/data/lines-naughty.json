@@ -1,9 +1,9 @@
 {
   "santa": {
     "intro": [
-      "Ho ho ho! Welcome, you beautiful drunk idiots. Santa's had six eggnogs and not one of them was a virgin. Jingles! Get your tiny ass out here!",
+      "Ho ho ho! Welcome, you beautiful idiots. Santa's had six eggnogs and not one of them was a virgin. Jingles! Get your tiny ass out here!",
       "Ho ho hoes! I mean... ho ho ho. Mrs. Claus left me for the Easter Bunny, so I'm hosting tonight. Here's my elf, M C Jingles. Be gentle, he's short and sensitive.",
-      "Well, well, well. Look who stumbled over. Santa knows when you've been drinking, and honey, it's been a lot. Jingles, read 'em the damn questions!",
+      "Well, well, well. Look who wandered over. Santa knows when you've been sober, and honey, that's a problem. Jingles, ask 'em the damn questions!",
       "Ho ho ho! You know what they say about a man with a big sack. ...Presents. It's full of presents. M C Jingles, take it away!"
     ],
     "midway": [
@@ -17,17 +17,9 @@
       "Holy shit, a streak! You just went from the naughty list to the naughty-but-talented list."
     ],
     "cold": [
-      "Three wrong in a row? Even Rudolph isn't that lit. Put the drink down, champ.",
+      "Three wrong in a row? Even Rudolph isn't that lost. Go get a drink, champ. You've earned it.",
       "Coal. A big ol' lump of coal. And honestly? <break time=\"0.7s\" /> You'd probably screw that up too.",
       "Ho ho... no. That was painful. Santa needs another eggnog after that one."
-    ],
-    "nice": [
-      "Ho ho ho! Damn, you're smart AND you're drunk? That's my kind of elf. Nice list, baby! Put your name on the board.",
-      "Hot damn! Straight to the top of the nice list. Santa's proud. Santa's also hammered. Enter your name!"
-    ],
-    "naughty": [
-      "Ho ho ho... oh honey, no. That was a hot mess. Naughty list. Enter your name so we can all laugh at it later.",
-      "Wow. Just wow. You're getting coal, a breathalyzer, and a ride home. Enter your name."
     ],
     "champion": [
       "Ho ho HOLY CRAP! We have a NEW CHAMPION! Somebody pour this genius a drink!",
@@ -41,13 +33,35 @@
     "blizzard": [
       "Ho ho holy crap, it's a BLIZZARD! The hardest question we've got. Triple points. No pressure, you beautiful disaster.",
       "Last one, and it's a BLIZZARD! Even Mrs. Claus got this one wrong, and she's never wrong. Triple points!"
+    ],
+    "perfect": [
+      "Fifteen for fifteen?! Okay, who's cheating? <break time=\"0.8s\" /> Seriously, somebody check their pockets. Enter your name, you beautiful nerd.",
+      "A perfect score! Ho ho holy shit! Somebody pour this genius a drink. Put your name up!"
+    ],
+    "great": [
+      "Ho ho ho! Damn, smart AND good-looking? That's my kind of elf. Nice list, baby! Put your name on the board.",
+      "Hot damn! Straight to the top of the nice list. Santa's proud. Santa's also hammered. Enter your name!"
+    ],
+    "good": [
+      "You squeaked onto the nice list. Don't tell Mrs. Claus how. Enter your name.",
+      "Nice list... barely. Like a gas station gift card: technically a present. Put your name up."
+    ],
+    "close": [
+      "Ooh. Naughty list, but the fun end of it. Go grab a drink and try again. Enter your name.",
+      "So close! And yet, <break time=\"0.8s\" /> so very, very far. Kinda like your ex. Enter your name."
+    ],
+    "coal": [
+      "Ho ho ho... oh honey, no. That was a hot mess. Naughty list. Enter your name so we can all laugh at it later.",
+      "Wow. Just wow. You're getting coal this year. Go get a drink, you clearly need one. Enter your name.",
+      "I've seen smarter answers from a Furby. <break time=\"0.8s\" /> A broken Furby. Put your name up there, so everyone knows who to blame.",
+      "That score is so low, the reindeer are holding an intervention. Grab a drink and enter your name."
     ]
   },
   "elf": {
     "correct": [
       "Booyah, bitches!",
       "Oh hell yeah! All that and a bag of chips!",
-      "Damn! Somebody's a smart drunk!",
+      "Damn! Somebody get this genius a drink!",
       "Nailed it! Like Santa nails Mrs. Claus on Christmas Eve! ...Too far? Too far.",
       "Whoomp! There it is!",
       "Look at you, you sexy genius!",
@@ -56,12 +70,12 @@
       "Correct! Brains AND a nice ass? Merry Christmas to me.",
       "Show-off. Sexy, sexy show-off.",
       "Nailed it! First thing you've nailed all year, I bet.",
-      "Cheers to you, you drunk little encyclopedia!",
+      "Cheers to you, you little encyclopedia!",
       "Right! Mrs. Claus is impressed. Santa, not so much.",
       "Oh hell yeah, big brain energy! Take your pants off. <break time=\"0.8s\" /> Kidding! <break time=\"0.6s\" /> ...Mostly."
     ],
     "wrong": [
-      "As if! Put the drink down, dude.",
+      "As if! Somebody get this person a drink. They need it.",
       "Talk to the hand, 'cause the brain sure ain't listening.",
       "Wrong! Did you go to school, or just to the bar?",
       "Oof. That was dumber than a reindeer's ass.",
@@ -71,7 +85,7 @@
       "Nope. Even the reindeer knew that one, and they eat yellow snow.",
       "Wrong! Bless your heart, and your empty, empty head.",
       "Oh honey, no. Cut them off, bartender!",
-      "Not even close! Was that the vodka talking?",
+      "Not even close! Maybe some vodka would help?",
       "Wrong! That's going on the naughty list. In Sharpie.",
       "Ouch. That answer just ruined Christmas.",
       "Wrong! Go sit on Santa's lap and think about what you did."
@@ -79,11 +93,11 @@
     "timeout": [
       "Hello? McFly? Did you pass out?",
       "Time's up! Too busy checking out the bartender?",
-      "Earth to drunk person! Time's up!",
+      "Earth to contestant! Time's up! Go grab a drink and wake up.",
       "Time's up! Did you fall asleep in the eggnog?",
       "Stop texting your ex and answer the damn question! Time's up!",
       "Too slow! That's what she said.",
-      "Tick tock, drunky. Time's up.",
+      "Tick tock, sleepyhead. Time's up.",
       "Time's up! Were you even awake for that one?"
     ],
     "lifeline": [
@@ -94,7 +108,7 @@
     "intro": [
       "Thanks, fat man. Yo, it's M C Jingles, and yes, I'm short. Fifteen questions. Try not to embarrass yourself. Here we go!",
       "M C Jingles in the house, and I am three eggnogs deep. If I slur a question, that's a you problem. Let's go!",
-      "Alright, you beautiful drunk disaster. I ask, you answer, Santa judges. Hit me!"
+      "Alright, you beautiful disaster. I ask, you answer, Santa judges. Hit me!"
     ]
   }
 }

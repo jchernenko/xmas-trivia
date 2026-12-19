@@ -77,6 +77,7 @@ type Screen =
       correct: number;
       total: number;
       verdict: Line;
+      heading: string | null;
     }
   | { name: "results"; entry: ScoreEntry; champion: Line | null }
   | { name: "admin" }
@@ -230,7 +231,11 @@ export function App() {
             config={screen.config}
             onQuit={home}
             onDone={(score, correct) => {
-              const verdict = verdictFor(correct, screen.questions.length);
+              const { line: verdict, heading } = verdictFor(
+                correct,
+                screen.questions.length,
+                isKids(screen.category),
+              );
               playUrl(verdict.url, undefined, readingMs(verdict.text));
               setScreen({
                 name: "initials",
@@ -239,6 +244,7 @@ export function App() {
                 correct,
                 total: screen.questions.length,
                 verdict,
+                heading,
               });
             }}
           />
@@ -249,6 +255,7 @@ export function App() {
             correct={screen.correct}
             total={screen.total}
             verdict={screen.verdict}
+            heading={screen.heading}
             lastName={lastName}
             onSave={(initials) => {
               setLastName(initials);
