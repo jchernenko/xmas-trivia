@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import clean from "../data/lines.json";
 import naughty from "../data/lines-naughty.json";
 import { pickLine, setNaughty, subtitle } from "./media";
@@ -74,5 +74,68 @@ describe("speaker speed", () => {
     expect(SPEAKER_RATE.elf).toBe(1);
     // Speeding up the singing would wreck the tune.
     expect(SPEAKER_RATE.singer).toBe(1);
+  });
+});
+
+describe("playUrl when speech is stopped", () => {
+  /** A stand-in for the browser's Audio: play() stays pending until the test settles it. */
+  class FakeAudio {
+    static last: FakeAudio;
+    onended: (() => void) | null = null;
+    onerror: (() => void) | null = null;
+    playbackRate = 1;
+    volume = 1;
+    preservesPitch = true;
+    reject!: (e: Error) => void;
+    constructor(public src: string) {
+      FakeAudio.last = this;
+    }
+    play() {
+      return new Promise<void>((_, reject) => (this.reject = reject));
+    }
+    // Like a real browser: pausing before play() starts rejects the pending play().
+    pause() {
+      this.reject(new Error("AbortError: play() was interrupted by a call to pause()"));
+    }
+  }
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("does not carry on to the next step when an answer cuts the line off", async () => {
+    vi.stubGlobal("Audio", FakeAudio);
+    const { playUrl, stopSpeech } = await import("./media");
+    const done = vi.fn();
+    playUrl("heads-up.mp3", done);
+    stopSpeech();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(done).not.toHaveBeenCalled();
+  });
+
+  it("does not carry on when a new line replaces it", async () => {
+    vi.stubGlobal("Audio", FakeAudio);
+    const { playUrl } = await import("./media");
+    const done = vi.fn();
+    playUrl("first.mp3", done);
+    playUrl("second.mp3");
+    await new Promise((r) => setTimeout(r, 0));
+    expect(done).not.toHaveBeenCalled();
+  });
+
+  it("still carries on when a line plays to the end", async () => {
+    vi.stubGlobal("Audio", FakeAudio);
+    const { playUrl } = await import("./media");
+    const done = vi.fn();
+    playUrl("line.mp3", done);
+    FakeAudio.last.onended?.();
+    expect(done).toHaveBeenCalledOnce();
+  });
+
+  it("still carries on when a file fails to play on its own", async () => {
+    vi.stubGlobal("Audio", FakeAudio);
+    const { playUrl } = await import("./media");
+    const done = vi.fn();
+    playUrl("broken.mp3", done);
+    FakeAudio.last.reject(new Error("NotSupportedError"));
+    await new Promise((r) => setTimeout(r, 0));
+    expect(done).toHaveBeenCalledOnce();
   });
 });

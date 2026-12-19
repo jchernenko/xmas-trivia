@@ -92,6 +92,8 @@ export function Round({ category, questions, config, onDone, onQuit }: RoundProp
   const showScript = q.type === "voice" && !audio;
 
   const startAnswering = useCallback(() => {
+    // Already answered while the voices were still going: the clock must not start.
+    if (answered.current) return;
     setReading(null);
     deadline.current = performance.now() + questionMs;
     setMsLeft(questionMs);
@@ -121,20 +123,30 @@ export function Round({ category, questions, config, onDone, onQuit }: RoundProp
     answered.current = false;
     deadline.current = Infinity;
     setPhase("listening");
+    // Once answered (or moved on), nothing still queued for this question may run: no more
+    // voices, and above all no restarting the clock.
+    let left = false;
+    const over = () => left || answered.current;
     // Little Elves hear the question, then each answer (its button lights up as it's read).
     const choices =
       config.readChoices && q.choiceOrder
         ? q.choiceOrder.map((orig, shown) => ({ shown, url: choiceUrl(q.id, orig) }))
         : [];
     const readChoice = (i: number) => {
+      if (over()) return;
       const c = choices[i];
       if (!c) return startAnswering();
       if (!c.url) return readChoice(i + 1);
       setReading(c.shown);
       playUrl(c.url, () => readChoice(i + 1));
     };
-    const playAudio = () => (audio ? playUrl(audio, () => readChoice(0)) : readChoice(0));
+    const playAudio = () => {
+      if (over()) return;
+      if (audio) playUrl(audio, () => readChoice(0));
+      else readChoice(0);
+    };
     const readQuestion = () => {
+      if (over()) return;
       setAnnounce(null);
       // Song clips: MC Jingles asks the question ("Name that tune!..."), then the song plays.
       if (q.type === "clip") playUrl(promptUrl(q.id), playAudio, readingMs(q.prompt));
@@ -145,6 +157,7 @@ export function Round({ category, questions, config, onDone, onQuit }: RoundProp
         playUrl(
           heads.url,
           () => {
+            if (over()) return;
             setAnnounce(null);
             playAudio();
           },
@@ -159,7 +172,10 @@ export function Round({ category, questions, config, onDone, onQuit }: RoundProp
       sfx.startup();
       playUrl(line.url, readQuestion, readingMs(line.text));
     } else readQuestion();
-    return stopSpeech;
+    return () => {
+      left = true;
+      stopSpeech();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- run once per question, not per phase
   }, [index, phase === "intro"]);
 

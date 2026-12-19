@@ -210,7 +210,11 @@ export function playUrl(url: string | undefined, done?: () => void, silentMs = 0
   el.preservesPitch = true;
   current = el;
   const ended = () => {
-    if (current === el) setSpeaking(false);
+    // Stopped or replaced (an answer, a new line): that's not "finished", so don't run what was
+    // meant to come next. Otherwise a fast answer let a cut-off line carry on to the next voice
+    // and restart the clock. (Pausing before play() starts rejects play(), landing here too.)
+    if (current !== el) return;
+    setSpeaking(false);
     finish();
   };
   el.onended = ended;
