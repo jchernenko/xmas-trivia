@@ -126,7 +126,12 @@ export const sceneUrl = (questionId: string) =>
   (naughty && !kids ? byPath.get(`scene/${questionId}-naughty.mp3`) : undefined) ??
   byPath.get(`scene/${questionId}-nice.mp3`);
 export const hasScene = (questionId: string) => byPath.has(`scene/${questionId}-nice.mp3`);
-export const voiceUrl = (questionId: string) => byPath.get(`voice/${questionId}.mp3`);
+/** A "song described" question. Santa reads these, so they play at his speed. */
+export function voiceUrl(questionId: string) {
+  const url = byPath.get(`voice/${questionId}.mp3`);
+  if (url) rateFor.set(url, SPEAKER_RATE.santa);
+  return url;
+}
 export const clipUrl = (file: string) => byPath.get(`clips/${file}`);
 export const hasClip = (file: string) => byPath.has(`clips/${file}`);
 

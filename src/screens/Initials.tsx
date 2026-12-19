@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Win } from "../components/Win";
 import { sfx } from "../audio/sfx";
 import { Speech } from "../components/Speech";
-import type { Line } from "../audio/media";
+import { playUrl, readingMs, type Line } from "../audio/media";
 import { cleanName, isFamilyFriendly, isValidName, NAME_MAX } from "../game/names";
 
 // QWERTY, so grown-ups find letters fast; kids get the same big keys.
@@ -28,6 +28,12 @@ export function Initials({
   lastName?: string;
   onSave: (name: string) => void;
 }) {
+  // Santa's verdict plays once the round screen has closed (closing it stops all speech, so
+  // starting the line any earlier cuts it off).
+  useEffect(() => {
+    playUrl(verdict.url, undefined, readingMs(verdict.text));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per name screen
+  }, []);
   const [text, setText] = useState(lastName ?? "");
   const [problem, setProblem] = useState("");
   const type = (k: string) => {

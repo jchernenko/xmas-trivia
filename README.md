@@ -23,7 +23,7 @@ Other scripts:
 | `npm run audio:host` | Santa + MC Jingles lines (`src/data/lines.json`) → `src/assets/audio/host/` |
 | `npm run audio:quips` | Question-specific Santa/elf quips (`src/data/quips.json`) → `src/assets/audio/host/` |
 | `npm run audio:scenes` | Record and mix the movie scenes (needs ffmpeg) → `src/assets/audio/scene/` |
-| `npm run audio:questions` | MC Jingles reads every question → `src/assets/audio/prompt/`; comic voices read Music "voice" scripts → `src/assets/audio/voice/` |
+| `npm run audio:questions` | MC Jingles reads every question → `src/assets/audio/prompt/`; Santa reads Music "voice" scripts (in the question's style) → `src/assets/audio/voice/` |
 | `npm run audio:clips` | "Name that tune": cut new songs from `OneDrive\Xmas Trivia Songs` into intros (needs ffmpeg), copy all clips into the game, list the songs still missing |
 
 Audio scripts skip files that already exist, so re-running only pays for new lines. Delete a file to regenerate it.
@@ -53,7 +53,7 @@ Audio scripts skip files that already exist, so re-running only pays for new lin
 - **Volume:** tap the 🔊 speaker in the taskbar for a volume slider, a Mute box and a Music box (background music on/off, same as the admin panel switch). It controls every sound, including the music, and is remembered. The music plays on the scoreboard and the menus, quietly under the voices, and fades out when a round starts.
 - **Pause for effect:** put `<break time="0.8s" />` in a host line, quip or ceremony line for a beat before a punchline (up to about 3 s). It shapes the recording only; subtitles drop it. Delete that line's MP3 and re-run its `npm run audio:*` script to re-record it.
 - **Nice / Naughty mode:** players pick it on the category screen. Switching to Naughty asks a quick grown-up math question (a 2-to-5 times table, e.g. 4 × 3). It resets to Nice whenever the kiosk returns to the scoreboard, and a 😈 shows in the taskbar while it's on. It swaps Santa and MC Jingles to the R-rated lines in `src/data/lines-naughty.json` (questions don't change).
-- **Voices:** set `voices.santa`, `voices.elf` and `styleVoices` in `scripts/audio-config.json`.
+- **Voices:** set `voices.santa`, `voices.elf` and `voices.singer` in `scripts/audio-config.json`. Santa also reads the "song described" questions; their `voiceStyle` (dramatic, deadpan, butler, trailer) only changes his delivery. (`styleVoices` is no longer used.)
 - **Running the audio scripts in a Claude Code cloud session:** prefix with `NODE_USE_ENV_PROXY=1` so Node's `fetch` goes through the sandbox proxy, and set `ELEVENLABS_API_KEY=proxy-injected`. The proxy supplies the real key.
 
 ## Env vars

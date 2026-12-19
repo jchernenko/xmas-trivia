@@ -216,7 +216,9 @@ if (cmd === "voices") {
   for (const f of readdirSync(qdir).filter((x) => x.endsWith(".json"))) {
     for (const q of JSON.parse(readFileSync(join(qdir, f), "utf8"))) {
       if (q.type === "voice") {
-        const voice = need(config.styleVoices[q.voiceStyle], `styleVoices.${q.voiceStyle}`);
+        // Santa describes every song himself; the question's style (dramatic, deadpan, ...)
+        // only changes how he delivers it.
+        const voice = need(config.voices.santa, "voices.santa");
         await tts(voice, q.script, join(voiceDir, `${q.id}.mp3`), STYLE_SETTINGS[q.voiceStyle]);
       } else {
         const voice = need(config.voices.elf, "voices.elf");

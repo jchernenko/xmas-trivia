@@ -37,8 +37,6 @@ import {
 } from "./game/remote";
 import {
   pickLine,
-  playUrl,
-  readingMs,
   setKids,
   setMuted,
   setVolume,
@@ -236,7 +234,7 @@ export function App() {
                 screen.questions.length,
                 isKids(screen.category),
               );
-              playUrl(verdict.url, undefined, readingMs(verdict.text));
+              // The name screen plays it: the round screen stops all speech as it closes.
               setScreen({
                 name: "initials",
                 category: screen.category,
